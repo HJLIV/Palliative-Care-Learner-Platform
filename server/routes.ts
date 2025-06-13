@@ -65,6 +65,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin routes
+  app.get("/api/admin/progress", async (req, res) => {
+    try {
+      const allProgress = await storage.getAllLearningProgress();
+      res.json(allProgress);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get all progress data" });
+    }
+  });
+
+  app.get("/api/admin/users", async (req, res) => {
+    try {
+      const allUsers = await storage.getAllUsers();
+      res.json(allUsers);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get all users" });
+    }
+  });
+
+  app.post("/api/admin/increment-attempt/:learnerName", async (req, res) => {
+    try {
+      const { learnerName } = req.params;
+      await storage.incrementQuizAttempt(learnerName);
+      res.json({ message: "Attempt count incremented successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to increment attempt count" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
