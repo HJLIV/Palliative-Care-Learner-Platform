@@ -16,18 +16,28 @@ export default function Admin() {
   // Check if user is already authenticated from localStorage
   useEffect(() => {
     const adminAuth = localStorage.getItem('livaware-admin-auth');
-    if (adminAuth === 'true') {
+    const authTime = localStorage.getItem('livaware-admin-auth-time');
+    const currentTime = Date.now();
+    const sessionDuration = 24 * 60 * 60 * 1000; // 24 hours
+    
+    if (adminAuth === 'true' && authTime && (currentTime - parseInt(authTime)) < sessionDuration) {
       setIsAuthenticated(true);
+    } else {
+      // Clear expired session
+      localStorage.removeItem('livaware-admin-auth');
+      localStorage.removeItem('livaware-admin-auth-time');
     }
   }, []);
 
   const handleLogin = () => {
     localStorage.setItem('livaware-admin-auth', 'true');
+    localStorage.setItem('livaware-admin-auth-time', Date.now().toString());
     setIsAuthenticated(true);
   };
 
   const handleLogout = () => {
     localStorage.removeItem('livaware-admin-auth');
+    localStorage.removeItem('livaware-admin-auth-time');
     setIsAuthenticated(false);
   };
 
