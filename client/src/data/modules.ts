@@ -94,7 +94,7 @@ export const modules: Module[] = [
         <div class="space-y-4">
           <div class="border-2 border-red-200 rounded-lg p-4 bg-red-50">
             <h5 class="font-semibold text-red-800 mb-2">Cancer Trajectory (Typical 20% of deaths)</h5>
-            <p class="text-red-700 text-sm mb-2">Characterized by relatively high function until rapid decline in final weeks/months.</p>
+            <p class="text-red-700 text-sm mb-2">Characterised by relatively high function until rapid decline in final weeks/months.</p>
             <div class="text-xs text-red-600 space-y-1">
               <p><strong>Prognostic Indicators:</strong> Progressive weight loss >10%, performance status decline, disease progression despite treatment</p>
               <p><strong>Timeline:</strong> Often 2-6 months from diagnosis of advanced disease</p>
@@ -107,7 +107,7 @@ export const modules: Module[] = [
             <div class="text-xs text-orange-600 space-y-1">
               <p><strong>Examples:</strong> Heart failure, COPD, chronic kidney disease, liver disease</p>
               <p><strong>Challenges:</strong> Uncertain prognosis, frequent hospital admissions</p>
-              <p><strong>Management:</strong> Optimize medical management, advance care planning, rehabilitation</p>
+              <p><strong>Management:</strong> Optimise medical management, advance care planning, rehabilitation</p>
             </div>
           </div>
           <div class="border-2 border-blue-200 rounded-lg p-4 bg-blue-50">
@@ -159,7 +159,7 @@ export const modules: Module[] = [
       <div class="bg-red-50 border-l-4 border-red-600 p-6 mb-6">
         <h4 class="text-lg font-semibold text-red-800 mb-2">Fundamental Pain Principles</h4>
         <p class="text-red-700 mb-2">
-          "Pain is what the patient says hurts" - Pain is a complex, subjective experience requiring comprehensive assessment and individualized treatment.
+          "Pain is what the patient says hurts" - Pain is a complex, subjective experience requiring comprehensive assessment and individualised treatment.
         </p>
         <p class="text-red-600 text-sm">
           <strong>Total Pain Concept:</strong> Physical, psychological, social, and spiritual dimensions must all be addressed for effective pain management.
@@ -205,7 +205,7 @@ export const modules: Module[] = [
               <div>
                 <p><strong>Somatic Pain:</strong></p>
                 <ul class="ml-4 space-y-1">
-                  <li>• Well-localized, aching, gnawing</li>
+                  <li>• Well-localised, aching, gnawing</li>
                   <li>• Bone, muscle, joint involvement</li>
                   <li>• Examples: bone metastases, arthritis</li>
                   <li>• Treatment: NSAIDs, opioids effective</li>
@@ -214,7 +214,7 @@ export const modules: Module[] = [
               <div>
                 <p><strong>Visceral Pain:</strong></p>
                 <ul class="ml-4 space-y-1">
-                  <li>• Poorly localized, cramping, squeezing</li>
+                  <li>• Poorly localised, cramping, squeezing</li>
                   <li>• Hollow viscus or solid organ</li>
                   <li>• Examples: bowel obstruction, liver capsule</li>
                   <li>• Treatment: Opioids, antispasmodics</li>
