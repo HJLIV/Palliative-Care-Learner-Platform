@@ -4,7 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/utils";
-import { Users, BookOpen, Trophy, Calendar, RotateCcw } from "lucide-react";
+import { Users, BookOpen, Trophy, Calendar, RotateCcw, ArrowLeft } from "lucide-react";
+import { Link } from "wouter";
 import { type LearningProgress } from "@shared/schema";
 
 export default function Admin() {
@@ -49,12 +50,23 @@ export default function Admin() {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-6">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
-            Admin Dashboard
-          </h1>
-          <p className="text-slate-600 dark:text-slate-400">
-            World Class Care Training Analytics
-          </p>
+          <div className="flex items-center justify-between mb-4">
+            <Link href="/">
+              <Button variant="outline" className="flex items-center gap-2">
+                <ArrowLeft className="w-4 h-4" />
+                Back to Training
+              </Button>
+            </Link>
+            <div className="flex-1 text-center">
+              <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
+                Admin Dashboard
+              </h1>
+              <p className="text-slate-600 dark:text-slate-400">
+                World Class Care Training Analytics
+              </p>
+            </div>
+            <div className="w-[140px]"></div> {/* Spacer for centered alignment */}
+          </div>
         </div>
 
         {/* Summary Cards */}
