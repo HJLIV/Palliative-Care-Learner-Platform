@@ -8,7 +8,7 @@ import QuizResults from "@/components/QuizResults";
 import CertificateModal from "@/components/CertificateModal";
 import { useProgress } from "@/hooks/useProgress";
 import { Heart } from "lucide-react";
-import livawareLogo from "@/assets/livaware-logo.svg";
+import livawareLogo from "@/assets/livaware-logo.png";
 import livaware_marque from "@/assets/livaware-marque.svg";
 
 export default function Home() {

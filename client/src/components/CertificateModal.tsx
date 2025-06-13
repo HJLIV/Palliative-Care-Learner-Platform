@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Heart, IdCard, Download, X } from "lucide-react";
-import livawareLogo from "@/assets/livaware-logo.svg";
+import livawareLogo from "@/assets/livaware-logo.png";
 import livaware_marque from "@/assets/livaware-marque.svg";
 
 interface CertificateModalProps {

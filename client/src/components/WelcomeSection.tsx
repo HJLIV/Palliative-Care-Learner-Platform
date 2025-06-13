@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GraduationCap, Play, Check } from "lucide-react";
-import livawareLogo from "@/assets/livaware-logo.svg";
+import livawareLogo from "@/assets/livaware-logo.png";
 
 interface WelcomeSectionProps {
   onStartLearning: (name: string) => void;
