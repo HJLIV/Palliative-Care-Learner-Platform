@@ -31,16 +31,15 @@ export default function Admin() {
     setIsAuthenticated(false);
   };
 
-  if (!isAuthenticated) {
-    return <AdminLogin onLogin={handleLogin} />;
-  }
+  // Always call hooks at the top level
   const { data: progressData, isLoading: progressLoading } = useQuery<LearningProgress[]>({
     queryKey: ['/api/admin/progress'],
     queryFn: async () => {
       const response = await fetch('/api/admin/progress');
       if (!response.ok) throw new Error('Failed to fetch progress data');
       return response.json();
-    }
+    },
+    enabled: isAuthenticated // Only run query when authenticated
   });
 
   const { data: usersData, isLoading: usersLoading } = useQuery({
@@ -49,8 +48,13 @@ export default function Admin() {
       const response = await fetch('/api/admin/users');
       if (!response.ok) throw new Error('Failed to fetch users data');
       return response.json();
-    }
+    },
+    enabled: isAuthenticated // Only run query when authenticated
   });
+
+  if (!isAuthenticated) {
+    return <AdminLogin onLogin={handleLogin} />;
+  }
 
   if (progressLoading || usersLoading) {
     return (
