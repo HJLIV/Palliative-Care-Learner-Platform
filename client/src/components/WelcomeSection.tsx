@@ -29,7 +29,7 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
               <GraduationCap className="text-white" size={32} />
             </div>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Palliative Care Training Platform</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Palliative Care E-Learning Platform</h2>
           <p className="text-lg text-gray-600 mb-6 max-w-3xl mx-auto">
             Comprehensive training in palliative and end of life care principles. Master evidence-based approaches to pain management, symptom control, advance care planning, and compassionate care delivery.
           </p>
