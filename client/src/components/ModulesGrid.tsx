@@ -58,7 +58,7 @@ export default function ModulesGrid({ completedModules, onOpenModule, onStartQui
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
           <h3 className="text-2xl font-bold text-gray-900 mb-4">Ready for Assessment</h3>
           <p className="text-gray-600 mb-6">
-            Congratulations! You've completed all 10 modules. Take the final assessment to earn your certificate.
+            Congratulations! You've completed all 8 modules. Take the final assessment to earn your certificate.
           </p>
           <Button onClick={onStartQuiz} className="bg-green-500 hover:bg-green-600">
             Start Final Assessment

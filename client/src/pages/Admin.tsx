@@ -80,7 +80,7 @@ export default function Admin() {
   }
 
   const totalLearners = progressData?.length || 0;
-  const completedLearners = progressData?.filter(p => (p.completedModules as number[])?.length === 10) || [];
+  const completedLearners = progressData?.filter(p => (p.completedModules as number[])?.length === 8) || [];
   const passedQuiz = progressData?.filter(p => p.quizScore && p.quizScore >= 13) || [];
   const scoresArray = progressData?.filter(p => p.quizScore).map(p => p.quizScore!) || [];
   const averageScore = scoresArray.length > 0 ? scoresArray.reduce((sum, score) => sum + score, 0) / scoresArray.length : 0;
