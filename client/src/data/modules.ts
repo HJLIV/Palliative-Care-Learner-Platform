@@ -1,4 +1,4 @@
-import { Users, Eye, Star, Shield, Handshake, MessageCircle, Home, UserShield, RefreshCw, Rocket } from "lucide-react";
+import { Users, Eye, Star, Shield, Handshake, MessageCircle, Home, UserCheck, RefreshCw, Rocket } from "lucide-react";
 
 export interface Module {
   id: number;
@@ -460,7 +460,7 @@ export const modules: Module[] = [
     title: "Ownership of Outcomes",
     subtitle: "No Passing the Buck",
     description: "We take complete responsibility for patient outcomes within our sphere of influence.",
-    icon: UserShield,
+    icon: UserCheck,
     content: `
       <h3 class="text-2xl font-bold text-gray-900 mb-6">Ownership of Outcomes</h3>
       <div class="mb-6">
