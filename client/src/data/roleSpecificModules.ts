@@ -1649,3 +1649,76 @@ export const roleModules: RoleModule[] = [
       </div>
     `,
     carerContent: `
+      <h3 class="text-2xl font-bold text-gray-900 mb-6">End-of-Life Care - Providing Comfort</h3>
+      
+      <div class="bg-pink-50 border-l-4 border-pink-600 p-6 mb-6">
+        <h4 class="text-lg font-semibold text-pink-800 mb-2">Supporting People at the End of Life</h4>
+        <p class="text-pink-700 mb-2">
+          Your role in end-of-life care is to provide comfort, dignity, and support to both the person and their family during this sacred time.
+        </p>
+        <p class="text-pink-600 text-sm">
+          <strong>Remember:</strong> Every person deserves to be treated with respect and compassion in their final days.
+        </p>
+      </div>
+
+      <div class="mb-8">
+        <h4 class="text-xl font-semibold text-gray-900 mb-4">Recognizing When Death is Near</h4>
+        <div class="bg-blue-50 p-4 rounded-lg">
+          <h5 class="font-semibold text-blue-800 mb-2">Physical Changes You Might Notice</h5>
+          <ul class="text-blue-700 text-sm space-y-1 ml-4">
+            <li>• Breathing may become irregular or have long pauses</li>
+            <li>• Skin might feel cool or change color</li>
+            <li>• Person may sleep more and be less responsive</li>
+            <li>• Appetite and thirst may decrease significantly</li>
+            <li>• They might seem confused or talk to people who aren't there</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <h4 class="text-xl font-semibold text-gray-900 mb-4">Providing Comfort Care</h4>
+        <div class="space-y-4">
+          <div class="bg-green-50 p-4 rounded-lg">
+            <h5 class="font-semibold text-green-800 mb-2">Ways to Provide Comfort</h5>
+            <ul class="text-green-700 text-sm space-y-1 ml-4">
+              <li>• Keep the person clean and comfortable</li>
+              <li>• Change position gently to prevent pressure sores</li>
+              <li>• Keep their mouth moist with small ice chips or mouth swabs</li>
+              <li>• Play their favorite music or read to them</li>
+              <li>• Hold their hand or provide gentle touch if they find it comforting</li>
+              <li>• Speak to them normally - they may still hear you</li>
+            </ul>
+          </div>
+
+          <div class="bg-yellow-50 p-4 rounded-lg">
+            <h5 class="font-semibold text-yellow-800 mb-2">Supporting Family Members</h5>
+            <ul class="text-yellow-700 text-sm space-y-1 ml-4">
+              <li>• Help them understand what's happening</li>
+              <li>• Encourage them to spend time and talk with their loved one</li>
+              <li>• Give them permission to take breaks when needed</li>
+              <li>• Connect them with spiritual care if desired</li>
+              <li>• Provide practical support like meals or rest spaces</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <h4 class="text-xl font-semibold text-gray-900 mb-4">After Death Occurs</h4>
+        <div class="bg-purple-50 p-4 rounded-lg">
+          <h5 class="font-semibold text-purple-800 mb-2">Immediate Steps</h5>
+          <ul class="text-purple-700 text-sm space-y-1 ml-4">
+            <li>• Allow family time to be with their loved one</li>
+            <li>• Contact the healthcare team or doctor</li>
+            <li>• Help with any immediate practical needs</li>
+            <li>• Provide information about next steps for the family</li>
+            <li>• Connect them with bereavement support services</li>
+            <li>• Document the care provided and time of death</li>
+          </ul>
+        </div>
+      </div>
+    `
+  }
+];
+
+export { roleSpecificModules };
