@@ -1,15 +1,18 @@
 import { modules } from "@/data/modules";
+import { roleModules } from "@/data/roleSpecificModules";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, Stethoscope, Heart } from "lucide-react";
 
 interface ModuleContentProps {
   moduleId: number;
+  learnerRole: 'clinician' | 'carer';
   onBack: () => void;
   onComplete: (moduleId: number) => void;
 }
 
-export default function ModuleContent({ moduleId, onBack, onComplete }: ModuleContentProps) {
+export default function ModuleContent({ moduleId, learnerRole, onBack, onComplete }: ModuleContentProps) {
   const module = modules.find(m => m.id === moduleId);
+  const roleModule = roleModules.find(m => m.id === moduleId);
   
   if (!module) {
     return (

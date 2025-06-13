@@ -161,6 +161,7 @@ export function useProgress() {
       
       const progress = {
         learnerName,
+        learnerRole,
         completedModules,
         quizAnswers,
         currentQuestion: newQuestion,
@@ -193,6 +194,7 @@ export function useProgress() {
     
     const progress = {
       learnerName,
+      learnerRole,
       completedModules,
       quizAnswers: answers,
       currentQuestion,
@@ -208,6 +210,7 @@ export function useProgress() {
 
   return {
     learnerName,
+    learnerRole,
     setLearnerName,
     completedModules,
     quizAnswers,
