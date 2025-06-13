@@ -175,24 +175,23 @@ export default function Admin() {
         {/* Detailed Progress Table */}
         <Card>
           <CardHeader>
-            <CardTitle>Learner Progress Details</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-lg sm:text-xl">Learner Progress Details</CardTitle>
+            <CardDescription className="text-sm">
               Comprehensive view of all learner progress and attempts
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="overflow-x-auto">
+          <CardContent className="p-3 sm:p-6">
+            <div className="overflow-x-auto -mx-3 sm:mx-0">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Learner Name</TableHead>
-                    <TableHead>Modules Completed</TableHead>
-                    <TableHead>Quiz Score</TableHead>
-                    <TableHead>Quiz Attempts</TableHead>
-                    <TableHead>Last Attempt</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Started</TableHead>
-                    <TableHead>Last Updated</TableHead>
+                    <TableHead className="min-w-[120px]">Learner Name</TableHead>
+                    <TableHead className="min-w-[100px]">Modules</TableHead>
+                    <TableHead className="min-w-[80px]">Score</TableHead>
+                    <TableHead className="min-w-[80px] hidden sm:table-cell">Attempts</TableHead>
+                    <TableHead className="min-w-[100px] hidden md:table-cell">Last Attempt</TableHead>
+                    <TableHead className="min-w-[80px]">Status</TableHead>
+                    <TableHead className="min-w-[80px] hidden lg:table-cell">Started</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
