@@ -107,40 +107,46 @@ export default function Home() {
     <div className="bg-gray-50 min-h-screen">
       {/* Navigation Header */}
       <nav className="bg-white shadow-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-14 sm:h-16">
+            <div className="flex items-center space-x-2 sm:space-x-3">
               <div className="hidden sm:block">
-                <img src={livawareLogo} alt="Livaware" className="h-8" />
+                <img src={livawareLogo} alt="Livaware" className="h-6 sm:h-8" />
               </div>
-              <div className="sm:hidden w-10 h-10">
+              <div className="sm:hidden w-8 h-8">
                 <img src={livaware_marque} alt="Livaware" className="w-full h-full" />
               </div>
               <div className="sm:hidden">
-                <h1 className="text-xl font-semibold text-gray-900">Training</h1>
-                <p className="text-sm text-gray-500">World Class Care</p>
+                <h1 className="text-lg font-semibold text-gray-900">Training</h1>
+                <p className="text-xs text-gray-500">World Class Care</p>
               </div>
             </div>
-            <div className="flex items-center space-x-4">
-              <div className="text-right">
+            <div className="flex items-center space-x-1 sm:space-x-3">
+              <div className="text-right hidden sm:block">
                 <p className="text-sm font-medium text-gray-900">
                   {learnerName ? `Welcome, ${learnerName}` : 'Welcome, New Starter'}
                 </p>
                 <p className="text-xs text-gray-500">Training Progress: {overallProgress}%</p>
               </div>
+              <div className="sm:hidden text-right">
+                <p className="text-xs font-medium text-gray-900 truncate max-w-20">
+                  {learnerName || 'New Starter'}
+                </p>
+                <p className="text-xs text-gray-500">{overallProgress}%</p>
+              </div>
               <Button 
                 variant="outline" 
                 size="sm" 
                 onClick={handleShowTutorial}
-                className="flex items-center gap-2"
+                className="flex items-center gap-1 px-2 sm:px-3"
               >
-                <HelpCircle className="w-4 h-4" />
-                Help
+                <HelpCircle className="w-3 h-3 sm:w-4 sm:h-4" />
+                <span className="hidden sm:inline">Help</span>
               </Button>
               <Link href="/admin">
-                <Button variant="outline" size="sm" className="flex items-center gap-2">
-                  <Settings className="w-4 h-4" />
-                  Admin
+                <Button variant="outline" size="sm" className="flex items-center gap-1 px-2 sm:px-3">
+                  <Settings className="w-3 h-3 sm:w-4 sm:h-4" />
+                  <span className="hidden sm:inline">Admin</span>
                 </Button>
               </Link>
             </div>
@@ -149,7 +155,7 @@ export default function Home() {
       </nav>
 
       {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
         {currentView === 'welcome' && (
           <WelcomeSection onStartLearning={handleStartLearning} />
         )}
