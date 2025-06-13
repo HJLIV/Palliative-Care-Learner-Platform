@@ -16,7 +16,7 @@ export default function ModuleContent({ moduleId, learnerRole, onBack, onComplet
   
   if (!module) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
+      <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6 lg:p-8 text-center">
         <p className="text-gray-600">Module not found</p>
         <Button onClick={onBack} className="mt-4">Back to Modules</Button>
       </div>
@@ -24,52 +24,54 @@ export default function ModuleContent({ moduleId, learnerRole, onBack, onComplet
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-      <div className="p-6 border-b border-gray-200">
-        <div className="flex items-center justify-between">
-          <Button variant="ghost" onClick={onBack} className="text-blue-600 hover:text-blue-700">
+    <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200">
+      <div className="p-4 sm:p-6 border-b border-gray-200">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <Button variant="ghost" onClick={onBack} className="text-blue-600 hover:text-blue-700 self-start">
             <ArrowLeft className="mr-2" size={16} />
             Back to Modules
           </Button>
-          <div className="flex items-center gap-4">
-            <div className={`flex items-center px-3 py-1 rounded-full text-sm font-medium ${
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <div className={`flex items-center px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium ${
               learnerRole === 'clinician' 
                 ? 'bg-blue-100 text-blue-800' 
                 : 'bg-pink-100 text-pink-800'
             }`}>
               {learnerRole === 'clinician' ? (
                 <>
-                  <Stethoscope size={14} className="mr-1" />
-                  Healthcare Professional
+                  <Stethoscope size={12} className="mr-1" />
+                  <span className="hidden sm:inline">Healthcare Professional</span>
+                  <span className="sm:hidden">Clinician</span>
                 </>
               ) : (
                 <>
-                  <Heart size={14} className="mr-1" />
-                  Care Provider
+                  <Heart size={12} className="mr-1" />
+                  <span className="hidden sm:inline">Care Provider</span>
+                  <span className="sm:hidden">Carer</span>
                 </>
               )}
             </div>
-            <div className="text-sm text-gray-500">
+            <div className="text-xs sm:text-sm text-gray-500">
               Module {moduleId} of 8
             </div>
           </div>
         </div>
       </div>
-      <div className="p-8">
+      <div className="p-4 sm:p-6 lg:p-8">
         <div 
-          className="prose prose-lg max-w-none"
+          className="prose prose-sm sm:prose-base lg:prose-lg max-w-none"
           dangerouslySetInnerHTML={{ 
             __html: roleModule && (learnerRole === 'clinician' || learnerRole === 'carer') 
               ? (learnerRole === 'clinician' ? roleModule.clinicianContent : roleModule.carerContent)
               : module.content 
           }}
         />
-        <div className="mt-8 pt-6 border-t border-gray-200 flex justify-between">
-          <Button variant="outline" onClick={onBack}>
+        <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200 flex flex-col sm:flex-row gap-3 sm:gap-0 sm:justify-between">
+          <Button variant="outline" onClick={onBack} className="order-2 sm:order-1">
             <ArrowLeft className="mr-2" size={16} />
             Back to Modules
           </Button>
-          <Button onClick={() => onComplete(moduleId)} className="bg-green-500 hover:bg-green-600">
+          <Button onClick={() => onComplete(moduleId)} className="bg-green-500 hover:bg-green-600 order-1 sm:order-2">
             <Check className="mr-2" size={16} />
             Complete Module
           </Button>

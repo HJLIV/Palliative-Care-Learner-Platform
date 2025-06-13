@@ -57,17 +57,17 @@ export default function QuizSection({
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-      <div className="p-6 border-b border-gray-200">
+    <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200">
+      <div className="p-4 sm:p-6 border-b border-gray-200">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-gray-900">Final Assessment</h2>
-          <div className="text-sm text-gray-500">
-            Question {currentQuestion + 1} of {quizQuestions.length}
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">Final Assessment</h2>
+          <div className="text-xs sm:text-sm text-gray-500">
+            {currentQuestion + 1}/{quizQuestions.length}
           </div>
         </div>
       </div>
-      <div className="p-8">
-        <div className="mb-6">
+      <div className="p-4 sm:p-6 lg:p-8">
+        <div className="mb-4 sm:mb-6">
           <div className="w-full bg-gray-200 rounded-full h-2">
             <div 
               className="bg-blue-600 h-2 rounded-full transition-all duration-300" 
@@ -76,19 +76,19 @@ export default function QuizSection({
           </div>
         </div>
         <div>
-          <div className="mb-8">
-            <div className="text-sm text-blue-600 font-medium mb-3">
+          <div className="mb-6 sm:mb-8">
+            <div className="text-xs sm:text-sm text-blue-600 font-medium mb-2 sm:mb-3">
               Related to: {question.principle}
             </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-6">
+            <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-gray-900 mb-4 sm:mb-6 leading-relaxed">
               {question.question}
             </h3>
             <RadioGroup value={selectedAnswer} onValueChange={setSelectedAnswer}>
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 {question.options.map((option, index) => (
-                  <div key={index} className="flex items-start space-x-3 p-4 border-2 border-gray-200 rounded-lg hover:border-blue-600 transition-colors">
-                    <RadioGroupItem value={index.toString()} id={`option-${index}`} className="mt-1" />
-                    <Label htmlFor={`option-${index}`} className="text-gray-700 cursor-pointer flex-1">
+                  <div key={index} className="flex items-start space-x-3 p-3 sm:p-4 border-2 border-gray-200 rounded-lg hover:border-blue-600 transition-colors">
+                    <RadioGroupItem value={index.toString()} id={`option-${index}`} className="mt-1 flex-shrink-0" />
+                    <Label htmlFor={`option-${index}`} className="text-sm sm:text-base text-gray-700 cursor-pointer flex-1 leading-relaxed">
                       {option}
                     </Label>
                   </div>
@@ -96,16 +96,17 @@ export default function QuizSection({
               </div>
             </RadioGroup>
           </div>
-          <div className="flex justify-between">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 sm:justify-between">
             <Button 
               variant="outline"
               onClick={handlePrevious}
               disabled={currentQuestion === 0}
+              className="w-full sm:w-auto order-2 sm:order-1"
             >
               <ArrowLeft className="mr-2" size={16} />
               Previous
             </Button>
-            <Button onClick={handleNext} className="bg-blue-600 hover:bg-blue-700">
+            <Button onClick={handleNext} className="bg-blue-600 hover:bg-blue-700 w-full sm:w-auto order-1 sm:order-2">
               {isLastQuestion ? 'Finish Quiz' : 'Next'}
               <ArrowRight className="ml-2" size={16} />
             </Button>
