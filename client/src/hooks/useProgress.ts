@@ -31,6 +31,7 @@ export function useProgress() {
       try {
         const progress = JSON.parse(saved);
         setLearnerNameState(progress.learnerName || "");
+        setLearnerRole(progress.learnerRole || 'clinician');
         setCompletedModules(progress.completedModules || []);
         setQuizAnswers(progress.quizAnswers || []);
         setCurrentQuestion(progress.currentQuestion || 0);
@@ -68,10 +69,12 @@ export function useProgress() {
     }
   });
 
-  const setLearnerName = (name: string) => {
+  const setLearnerName = (name: string, role: 'clinician' | 'carer') => {
     setLearnerNameState(name);
+    setLearnerRole(role);
     const progress = {
       learnerName: name,
+      learnerRole: role,
       completedModules,
       quizAnswers,
       currentQuestion,
@@ -88,6 +91,7 @@ export function useProgress() {
       
       const progress = {
         learnerName,
+        learnerRole,
         completedModules: newCompleted,
         quizAnswers,
         currentQuestion,
@@ -108,6 +112,7 @@ export function useProgress() {
     setQuizAnswers([]);
     const progress = {
       learnerName,
+      learnerRole,
       completedModules,
       quizAnswers: [],
       currentQuestion: 0,
@@ -123,6 +128,7 @@ export function useProgress() {
     
     const progress = {
       learnerName,
+      learnerRole,
       completedModules,
       quizAnswers: newAnswers,
       currentQuestion,
@@ -138,6 +144,7 @@ export function useProgress() {
       
       const progress = {
         learnerName,
+        learnerRole,
         completedModules,
         quizAnswers,
         currentQuestion: newQuestion,
