@@ -1,0 +1,207 @@
+import { useState, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { quizQuestions } from "@/data/quizQuestions";
+import { useToast } from "@/hooks/use-toast";
+
+interface LearningProgress {
+  learnerName: string;
+  completedModules: number[];
+  quizAnswers: number[];
+  currentQuestion: number;
+  quizScore?: number;
+}
+
+export function useProgress() {
+  const [learnerName, setLearnerNameState] = useState("");
+  const [completedModules, setCompletedModules] = useState<number[]>([]);
+  const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  // Load progress from local storage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem('livaware-training-progress');
+    if (saved) {
+      try {
+        const progress = JSON.parse(saved);
+        setLearnerNameState(progress.learnerName || "");
+        setCompletedModules(progress.completedModules || []);
+        setQuizAnswers(progress.quizAnswers || []);
+        setCurrentQuestion(progress.currentQuestion || 0);
+        setScore(progress.quizScore || 0);
+      } catch (error) {
+        console.error('Failed to load progress from localStorage:', error);
+      }
+    }
+  }, []);
+
+  // Save progress to local storage whenever state changes
+  const saveToLocalStorage = (progress: LearningProgress) => {
+    localStorage.setItem('livaware-training-progress', JSON.stringify(progress));
+  };
+
+  // Query to fetch progress from server
+  const { data: serverProgress } = useQuery({
+    queryKey: ['/api/progress', learnerName],
+    enabled: !!learnerName,
+    staleTime: Infinity,
+  });
+
+  // Mutation to save progress to server
+  const progressMutation = useMutation({
+    mutationFn: async (progress: LearningProgress) => {
+      const response = await apiRequest('POST', '/api/progress', progress);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/progress'] });
+    },
+    onError: (error) => {
+      console.error('Failed to save progress to server:', error);
+      // Continue with local storage even if server fails
+    }
+  });
+
+  const setLearnerName = (name: string) => {
+    setLearnerNameState(name);
+    const progress = {
+      learnerName: name,
+      completedModules,
+      quizAnswers,
+      currentQuestion,
+      quizScore: score
+    };
+    saveToLocalStorage(progress);
+    progressMutation.mutate(progress);
+  };
+
+  const completeModule = (moduleId: number) => {
+    if (!completedModules.includes(moduleId)) {
+      const newCompleted = [...completedModules, moduleId];
+      setCompletedModules(newCompleted);
+      
+      const progress = {
+        learnerName,
+        completedModules: newCompleted,
+        quizAnswers,
+        currentQuestion,
+        quizScore: score
+      };
+      saveToLocalStorage(progress);
+      progressMutation.mutate(progress);
+      
+      toast({
+        title: "Module Completed!",
+        description: "Great job! You've successfully completed this module.",
+      });
+    }
+  };
+
+  const startQuiz = () => {
+    setCurrentQuestion(0);
+    setQuizAnswers([]);
+    const progress = {
+      learnerName,
+      completedModules,
+      quizAnswers: [],
+      currentQuestion: 0,
+      quizScore: score
+    };
+    saveToLocalStorage(progress);
+  };
+
+  const answerQuestion = (questionIndex: number, answer: number) => {
+    const newAnswers = [...quizAnswers];
+    newAnswers[questionIndex] = answer;
+    setQuizAnswers(newAnswers);
+    
+    const progress = {
+      learnerName,
+      completedModules,
+      quizAnswers: newAnswers,
+      currentQuestion,
+      quizScore: score
+    };
+    saveToLocalStorage(progress);
+  };
+
+  const nextQuestion = () => {
+    if (currentQuestion < quizQuestions.length - 1) {
+      const newQuestion = currentQuestion + 1;
+      setCurrentQuestion(newQuestion);
+      
+      const progress = {
+        learnerName,
+        completedModules,
+        quizAnswers,
+        currentQuestion: newQuestion,
+        quizScore: score
+      };
+      saveToLocalStorage(progress);
+    }
+  };
+
+  const previousQuestion = () => {
+    if (currentQuestion > 0) {
+      const newQuestion = currentQuestion - 1;
+      setCurrentQuestion(newQuestion);
+      
+      const progress = {
+        learnerName,
+        completedModules,
+        quizAnswers,
+        currentQuestion: newQuestion,
+        quizScore: score
+      };
+      saveToLocalStorage(progress);
+    }
+  };
+
+  const finishQuiz = (answers: number[]): number => {
+    let correctAnswers = 0;
+    quizQuestions.forEach((question, index) => {
+      if (answers[index] === question.correct) {
+        correctAnswers++;
+      }
+    });
+    
+    const finalScore = Math.round((correctAnswers / quizQuestions.length) * 100);
+    setScore(finalScore);
+    setQuizAnswers(answers);
+    
+    const progress = {
+      learnerName,
+      completedModules,
+      quizAnswers: answers,
+      currentQuestion,
+      quizScore: finalScore
+    };
+    saveToLocalStorage(progress);
+    progressMutation.mutate(progress);
+    
+    return finalScore;
+  };
+
+  const overallProgress = Math.round((completedModules.length / 10) * 100);
+
+  return {
+    learnerName,
+    setLearnerName,
+    completedModules,
+    quizAnswers,
+    currentQuestion,
+    score,
+    completeModule,
+    startQuiz,
+    answerQuestion,
+    nextQuestion,
+    previousQuestion,
+    finishQuiz,
+    overallProgress,
+    isLoading: progressMutation.isPending
+  };
+}

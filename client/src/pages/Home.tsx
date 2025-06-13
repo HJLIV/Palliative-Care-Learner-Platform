@@ -1,0 +1,158 @@
+import { useState } from "react";
+import WelcomeSection from "@/components/WelcomeSection";
+import ProgressSection from "@/components/ProgressSection";
+import ModulesGrid from "@/components/ModulesGrid";
+import ModuleContent from "@/components/ModuleContent";
+import QuizSection from "@/components/QuizSection";
+import QuizResults from "@/components/QuizResults";
+import CertificateModal from "@/components/CertificateModal";
+import { useProgress } from "@/hooks/useProgress";
+import { Heart } from "lucide-react";
+
+export default function Home() {
+  const [currentView, setCurrentView] = useState<'welcome' | 'modules' | 'module-content' | 'quiz' | 'results'>('welcome');
+  const [currentModuleId, setCurrentModuleId] = useState<number | null>(null);
+  const [showCertificateModal, setShowCertificateModal] = useState(false);
+  
+  const {
+    learnerName,
+    setLearnerName,
+    completedModules,
+    quizAnswers,
+    currentQuestion,
+    score,
+    completeModule,
+    startQuiz,
+    answerQuestion,
+    nextQuestion,
+    previousQuestion,
+    finishQuiz,
+    overallProgress
+  } = useProgress();
+
+  const handleStartLearning = (name: string) => {
+    setLearnerName(name);
+    setCurrentView('modules');
+  };
+
+  const handleOpenModule = (moduleId: number) => {
+    setCurrentModuleId(moduleId);
+    setCurrentView('module-content');
+  };
+
+  const handleCompleteModule = (moduleId: number) => {
+    completeModule(moduleId);
+    if (completedModules.length + 1 === 10) {
+      setTimeout(() => {
+        if (confirm('Congratulations! You\'ve completed all modules. Would you like to take the final assessment?')) {
+          handleStartQuiz();
+        } else {
+          setCurrentView('modules');
+        }
+      }, 1000);
+    } else {
+      setTimeout(() => {
+        setCurrentView('modules');
+      }, 1500);
+    }
+  };
+
+  const handleStartQuiz = () => {
+    startQuiz();
+    setCurrentView('quiz');
+  };
+
+  const handleFinishQuiz = (answers: number[]) => {
+    const finalScore = finishQuiz(answers);
+    setCurrentView('results');
+  };
+
+  const handleBackToModules = () => {
+    setCurrentView('modules');
+    setCurrentModuleId(null);
+  };
+
+  return (
+    <div className="bg-gray-50 min-h-screen">
+      {/* Navigation Header */}
+      <nav className="bg-white shadow-md sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                <Heart className="text-white" size={20} />
+              </div>
+              <div>
+                <h1 className="text-xl font-semibold text-gray-900">Livaware Training</h1>
+                <p className="text-sm text-gray-500">World Class Care Principles</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <div className="text-right">
+                <p className="text-sm font-medium text-gray-900">
+                  {learnerName ? `Welcome, ${learnerName}` : 'Welcome, New Starter'}
+                </p>
+                <p className="text-xs text-gray-500">Training Progress: {overallProgress}%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Container */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {currentView === 'welcome' && (
+          <WelcomeSection onStartLearning={handleStartLearning} />
+        )}
+
+        {currentView === 'modules' && (
+          <>
+            <ProgressSection 
+              completedModules={completedModules}
+              overallProgress={overallProgress}
+            />
+            <ModulesGrid 
+              completedModules={completedModules}
+              onOpenModule={handleOpenModule}
+              onStartQuiz={handleStartQuiz}
+            />
+          </>
+        )}
+
+        {currentView === 'module-content' && currentModuleId && (
+          <ModuleContent
+            moduleId={currentModuleId}
+            onBack={handleBackToModules}
+            onComplete={handleCompleteModule}
+          />
+        )}
+
+        {currentView === 'quiz' && (
+          <QuizSection
+            currentQuestion={currentQuestion}
+            answers={quizAnswers}
+            onAnswer={answerQuestion}
+            onNext={nextQuestion}
+            onPrevious={previousQuestion}
+            onFinish={handleFinishQuiz}
+          />
+        )}
+
+        {currentView === 'results' && (
+          <QuizResults
+            score={score}
+            learnerName={learnerName}
+            onGenerateCertificate={() => setShowCertificateModal(true)}
+          />
+        )}
+
+        <CertificateModal
+          isOpen={showCertificateModal}
+          onClose={() => setShowCertificateModal(false)}
+          learnerName={learnerName}
+          score={score}
+        />
+      </div>
+    </div>
+  );
+}
