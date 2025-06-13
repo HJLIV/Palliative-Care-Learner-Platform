@@ -29,13 +29,13 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
               <GraduationCap className="text-white" size={32} />
             </div>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">World Class Care Training</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Palliative Care Training Platform</h2>
           <p className="text-lg text-gray-600 mb-6 max-w-3xl mx-auto">
-            Welcome to your guided learning journey through Livaware's 10 non-negotiable core principles for excellence in healthcare delivery. Master these principles to deliver exceptional care experiences.
+            Comprehensive training in palliative and end of life care principles. Master evidence-based approaches to pain management, symptom control, advance care planning, and compassionate care delivery.
           </p>
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 max-w-2xl mx-auto">
             <p className="text-amber-800 font-medium text-sm">
-              📋 Assessment Requirements: You need to score 90% or higher on the final assessment to receive your certificate.
+              Assessment Requirements: You need to score 80% or higher on the final assessment to receive your certificate.
             </p>
           </div>
           <div className="bg-blue-50 rounded-lg p-6 mb-6">
@@ -43,19 +43,23 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
             <ul className="text-sm text-blue-700 space-y-1 text-left max-w-2xl mx-auto">
               <li className="flex items-center">
                 <Check className="text-green-500 mr-2" size={16} />
-                10 core principles for exceptional healthcare delivery
+                End of life care fundamentals and early identification
               </li>
               <li className="flex items-center">
                 <Check className="text-green-500 mr-2" size={16} />
-                Real-world scenarios and practical applications
+                Pain assessment and WHO analgesic ladder
               </li>
               <li className="flex items-center">
                 <Check className="text-green-500 mr-2" size={16} />
-                Professional standards and best practices
+                Advance care planning and ethical considerations
               </li>
               <li className="flex items-center">
                 <Check className="text-green-500 mr-2" size={16} />
-                Assessment and certification upon completion
+                Symptom management and care of the dying
+              </li>
+              <li className="flex items-center">
+                <Check className="text-green-500 mr-2" size={16} />
+                Communication skills and bereavement support
               </li>
             </ul>
           </div>

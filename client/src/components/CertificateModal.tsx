@@ -31,11 +31,11 @@ export default function CertificateModal({ isOpen, onClose, learnerName, score }
       // IdCard content
       pdf.setFontSize(24);
       pdf.setTextColor(25, 118, 210); // Blue color
-      pdf.text('Livaware Healthcare', 148, 40, { align: 'center' });
+      pdf.text('Palliative Care Training Platform', 148, 40, { align: 'center' });
       
       pdf.setFontSize(18);
       pdf.setTextColor(100, 100, 100);
-      pdf.text('IdCard of Completion', 148, 55, { align: 'center' });
+      pdf.text('Certificate of Completion', 148, 55, { align: 'center' });
       
       pdf.setFontSize(14);
       pdf.setTextColor(80, 80, 80);
@@ -51,17 +51,17 @@ export default function CertificateModal({ isOpen, onClose, learnerName, score }
       
       pdf.setFontSize(20);
       pdf.setTextColor(25, 118, 210);
-      pdf.text('World Class Care Core Principles Training', 148, 140, { align: 'center' });
+      pdf.text('Comprehensive Palliative and End of Life Care Training', 148, 140, { align: 'center' });
       
       pdf.setFontSize(12);
       pdf.setTextColor(100, 100, 100);
-      const description = 'This comprehensive training covers all 10 non-negotiable principles for excellence\nin healthcare delivery and demonstrates mastery of professional standards\nrequired for exceptional patient care.';
+      const description = 'This evidence-based training covers pain management, symptom control,\nadvance care planning, communication skills, and end of life care principles\nwith competency demonstrated through 80% assessment achievement.';
       pdf.text(description, 148, 160, { align: 'center' });
       
       pdf.setFontSize(12);
       pdf.setTextColor(80, 80, 80);
       pdf.text('Training Coordinator', 50, 185);
-      pdf.text('Livaware Healthcare', 50, 195);
+      pdf.text('Palliative Care Education', 50, 195);
       
       pdf.text(`Score: ${score}%`, 148, 185, { align: 'center' });
       pdf.text('Final Assessment', 148, 195, { align: 'center' });
@@ -99,10 +99,10 @@ export default function CertificateModal({ isOpen, onClose, learnerName, score }
                 <h2 className="text-4xl font-bold text-gray-900 mb-4">{learnerName}</h2>
                 <p className="text-lg text-gray-700 mb-6">has successfully completed the</p>
                 <h3 className="text-2xl font-semibold text-blue-600 mb-6">
-                  World Class Care Core Principles Training
+                  Comprehensive Palliative and End of Life Care Training
                 </h3>
                 <p className="text-gray-600 mb-8">
-                  This comprehensive training covers all 10 non-negotiable principles for excellence in healthcare delivery and demonstrates mastery of professional standards required for exceptional patient care.
+                  This evidence-based training covers pain management, symptom control, advance care planning, communication skills, and end of life care principles with competency demonstrated through 80% assessment achievement.
                 </p>
               </div>
               <div className="flex justify-between items-end">
