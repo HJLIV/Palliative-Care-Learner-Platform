@@ -7,9 +7,10 @@ interface QuizResultsProps {
   learnerName: string;
   onGenerateCertificate: () => void;
   answers: number[];
+  onRetakeAssessment: () => void;
 }
 
-export default function QuizResults({ score, learnerName, onGenerateCertificate, answers }: QuizResultsProps) {
+export default function QuizResults({ score, learnerName, onGenerateCertificate, answers, onRetakeAssessment }: QuizResultsProps) {
   const getResultMessage = (score: number) => {
     if (score >= 90) {
       return {
@@ -69,12 +70,19 @@ export default function QuizResults({ score, learnerName, onGenerateCertificate,
           </div>
         )}
         
-        {result.passed && (
-          <Button onClick={onGenerateCertificate} className="bg-blue-600 hover:bg-blue-700">
-            <Download className="mr-2" size={16} />
-            Download Certificate
-          </Button>
-        )}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          {result.passed && (
+            <Button onClick={onGenerateCertificate} className="bg-blue-600 hover:bg-blue-700">
+              <Download className="mr-2" size={16} />
+              Download Certificate
+            </Button>
+          )}
+          {!result.passed && (
+            <Button onClick={onRetakeAssessment} className="bg-amber-600 hover:bg-amber-700">
+              Retake Assessment
+            </Button>
+          )}
+        </div>
       </div>
 
       {wrongAnswers.length > 0 && (

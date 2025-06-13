@@ -149,6 +149,7 @@ export default function Home() {
             learnerName={learnerName}
             onGenerateCertificate={() => setShowCertificateModal(true)}
             answers={quizAnswers}
+            onRetakeAssessment={handleStartQuiz}
           />
         )}
 
