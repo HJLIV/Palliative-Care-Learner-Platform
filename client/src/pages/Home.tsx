@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import WelcomeSection from "@/components/WelcomeSection";
 import ProgressSection from "@/components/ProgressSection";
 import ModulesGrid from "@/components/ModulesGrid";
@@ -6,8 +6,9 @@ import ModuleContent from "@/components/ModuleContent";
 import QuizSection from "@/components/QuizSection";
 import QuizResults from "@/components/QuizResults";
 import CertificateModal from "@/components/CertificateModal";
+import OnboardingTutorial from "@/components/OnboardingTutorial";
 import { useProgress } from "@/hooks/useProgress";
-import { Heart, Settings } from "lucide-react";
+import { Heart, Settings, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import livawareLogo from "@/assets/livaware-logo.png";
@@ -17,6 +18,17 @@ export default function Home() {
   const [currentView, setCurrentView] = useState<'welcome' | 'modules' | 'module-content' | 'quiz' | 'results'>('welcome');
   const [currentModuleId, setCurrentModuleId] = useState<number | null>(null);
   const [showCertificateModal, setShowCertificateModal] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
+
+  // Check if user is first-time visitor
+  useEffect(() => {
+    const hasSeenOnboarding = localStorage.getItem('livaware-onboarding-completed');
+    const hasLearnerName = localStorage.getItem('livaware-training-progress');
+    
+    if (!hasSeenOnboarding && !hasLearnerName) {
+      setShowOnboarding(true);
+    }
+  }, []);
   
   const {
     learnerName,
@@ -37,6 +49,20 @@ export default function Home() {
   const handleStartLearning = (name: string) => {
     setLearnerName(name);
     setCurrentView('modules');
+  };
+
+  const handleOnboardingComplete = () => {
+    localStorage.setItem('livaware-onboarding-completed', 'true');
+    setShowOnboarding(false);
+  };
+
+  const handleOnboardingSkip = () => {
+    localStorage.setItem('livaware-onboarding-completed', 'true');
+    setShowOnboarding(false);
+  };
+
+  const handleShowTutorial = () => {
+    setShowOnboarding(true);
   };
 
   const handleOpenModule = (moduleId: number) => {
@@ -101,6 +127,15 @@ export default function Home() {
                 </p>
                 <p className="text-xs text-gray-500">Training Progress: {overallProgress}%</p>
               </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={handleShowTutorial}
+                className="flex items-center gap-2"
+              >
+                <HelpCircle className="w-4 h-4" />
+                Help
+              </Button>
               <Link href="/admin">
                 <Button variant="outline" size="sm" className="flex items-center gap-2">
                   <Settings className="w-4 h-4" />
@@ -166,6 +201,12 @@ export default function Home() {
           onClose={() => setShowCertificateModal(false)}
           learnerName={learnerName}
           score={score}
+        />
+
+        <OnboardingTutorial
+          isVisible={showOnboarding}
+          onComplete={handleOnboardingComplete}
+          onSkip={handleOnboardingSkip}
         />
       </div>
     </div>
