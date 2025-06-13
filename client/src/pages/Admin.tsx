@@ -8,12 +8,12 @@ import { Users, BookOpen, Trophy, Calendar, RotateCcw } from "lucide-react";
 import { type LearningProgress } from "@shared/schema";
 
 export default function Admin() {
-  const { data: progressData, isLoading: progressLoading } = useQuery({
+  const { data: progressData, isLoading: progressLoading } = useQuery<LearningProgress[]>({
     queryKey: ['/api/admin/progress'],
     queryFn: async () => {
       const response = await fetch('/api/admin/progress');
       if (!response.ok) throw new Error('Failed to fetch progress data');
-      return response.json() as LearningProgress[];
+      return response.json();
     }
   });
 
@@ -42,7 +42,8 @@ export default function Admin() {
   const totalLearners = progressData?.length || 0;
   const completedLearners = progressData?.filter(p => (p.completedModules as number[])?.length === 10) || [];
   const passedQuiz = progressData?.filter(p => p.quizScore && p.quizScore >= 13) || [];
-  const averageScore = progressData?.reduce((sum, p) => sum + (p.quizScore || 0), 0) / (progressData?.filter(p => p.quizScore).length || 1);
+  const scoresArray = progressData?.filter(p => p.quizScore).map(p => p.quizScore!) || [];
+  const averageScore = scoresArray.length > 0 ? scoresArray.reduce((sum, score) => sum + score, 0) / scoresArray.length : 0;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-6">
@@ -103,7 +104,7 @@ export default function Admin() {
               <Calendar className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{Math.round(averageScore)}%</div>
+              <div className="text-2xl font-bold">{Math.round((averageScore / 15) * 100)}%</div>
               <p className="text-xs text-muted-foreground">
                 Across all quiz attempts
               </p>

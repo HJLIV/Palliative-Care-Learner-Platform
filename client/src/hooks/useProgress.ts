@@ -161,7 +161,7 @@ export function useProgress() {
     }
   };
 
-  const finishQuiz = (answers: number[]): number => {
+  const finishQuiz = async (answers: number[]): Promise<number> => {
     let correctAnswers = 0;
     quizQuestions.forEach((question, index) => {
       if (answers[index] === question.correct) {
@@ -172,6 +172,15 @@ export function useProgress() {
     const finalScore = Math.round((correctAnswers / quizQuestions.length) * 100);
     setScore(finalScore);
     setQuizAnswers(answers);
+    
+    // Increment attempt count when quiz is finished
+    try {
+      await fetch(`/api/admin/increment-attempt/${encodeURIComponent(learnerName)}`, {
+        method: 'POST',
+      });
+    } catch (error) {
+      console.error('Failed to increment attempt count:', error);
+    }
     
     const progress = {
       learnerName,

@@ -7,7 +7,9 @@ import QuizSection from "@/components/QuizSection";
 import QuizResults from "@/components/QuizResults";
 import CertificateModal from "@/components/CertificateModal";
 import { useProgress } from "@/hooks/useProgress";
-import { Heart } from "lucide-react";
+import { Heart, Settings } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import livawareLogo from "@/assets/livaware-logo.png";
 import livaware_marque from "@/assets/livaware-marque.svg";
 
@@ -99,6 +101,12 @@ export default function Home() {
                 </p>
                 <p className="text-xs text-gray-500">Training Progress: {overallProgress}%</p>
               </div>
+              <Link href="/admin">
+                <Button variant="outline" size="sm" className="flex items-center gap-2">
+                  <Settings className="w-4 h-4" />
+                  Admin
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
