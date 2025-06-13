@@ -1,6 +1,8 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Heart, IdCard, Download, X } from "lucide-react";
+import livawareLogo from "@/assets/livaware-logo.svg";
+import livaware_marque from "@/assets/livaware-marque.svg";
 
 interface CertificateModalProps {
   isOpen: boolean;
@@ -79,7 +81,7 @@ export default function CertificateModal({ isOpen, onClose, learnerName, score }
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between">
-            IdCard of Completion
+            Certificate of Completion
             <Button variant="ghost" size="sm" onClick={onClose}>
               <X size={16} />
             </Button>
@@ -89,11 +91,8 @@ export default function CertificateModal({ isOpen, onClose, learnerName, score }
           <div className="bg-gradient-to-br from-slate-50 to-slate-200 border-4 border-blue-600 rounded-xl p-12 text-center">
             <div className="border-4 border-blue-600 rounded-lg p-8">
               <div className="mb-8">
-                <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Heart className="text-white" size={24} />
-                </div>
-                <h1 className="text-3xl font-bold text-blue-600 mb-2">Livaware</h1>
-                <p className="text-gray-600">IdCard of Completion</p>
+                <img src={livawareLogo} alt="Livaware" className="h-12 mx-auto mb-4" />
+                <p className="text-gray-600">Certificate of Completion</p>
               </div>
               <div className="mb-8">
                 <p className="text-lg text-gray-700 mb-4">This certifies that</p>
@@ -114,9 +113,7 @@ export default function CertificateModal({ isOpen, onClose, learnerName, score }
                   <p className="text-sm text-gray-500">Livaware Healthcare</p>
                 </div>
                 <div className="text-center">
-                  <div className="w-20 h-20 border-2 border-blue-600 rounded-full flex items-center justify-center mb-2">
-                    <IdCard className="text-blue-600" size={32} />
-                  </div>
+                  <img src={livaware_marque} alt="Official Seal" className="w-20 h-20 mx-auto mb-2" />
                   <p className="text-xs text-gray-500">Official Seal</p>
                 </div>
                 <div className="text-right">

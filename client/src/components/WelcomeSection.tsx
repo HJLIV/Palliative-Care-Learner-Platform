@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GraduationCap, Play, Check } from "lucide-react";
+import livawareLogo from "@/assets/livaware-logo.svg";
 
 interface WelcomeSectionProps {
   onStartLearning: (name: string) => void;
@@ -22,8 +23,11 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
     <div className="mb-8 fade-in">
       <div className="bg-white rounded-xl shadow-sm p-8 border border-gray-200">
         <div className="text-center">
-          <div className="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
-            <GraduationCap className="text-white" size={32} />
+          <div className="mb-6">
+            <img src={livawareLogo} alt="Livaware" className="h-16 mx-auto mb-4" />
+            <div className="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto">
+              <GraduationCap className="text-white" size={32} />
+            </div>
           </div>
           <h2 className="text-3xl font-bold text-gray-900 mb-4">World Class Care Training</h2>
           <p className="text-lg text-gray-600 mb-6 max-w-3xl mx-auto">

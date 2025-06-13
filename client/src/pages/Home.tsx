@@ -9,7 +9,7 @@ import CertificateModal from "@/components/CertificateModal";
 import { useProgress } from "@/hooks/useProgress";
 import { Heart } from "lucide-react";
 import livawareLogo from "@/assets/livaware-logo.svg";
-import livawireMarque from "@/assets/livaware-marque.svg";
+import livaware_marque from "@/assets/livaware-marque.svg";
 
 export default function Home() {
   const [currentView, setCurrentView] = useState<'welcome' | 'modules' | 'module-content' | 'quiz' | 'results'>('welcome');
@@ -81,12 +81,15 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-                <Heart className="text-white" size={20} />
+              <div className="hidden sm:block">
+                <img src={livawareLogo} alt="Livaware" className="h-12" />
               </div>
-              <div>
-                <h1 className="text-xl font-semibold text-gray-900">Livaware Training</h1>
-                <p className="text-sm text-gray-500">World Class Care Principles</p>
+              <div className="sm:hidden w-10 h-10">
+                <img src={livaware_marque} alt="Livaware" className="w-full h-full" />
+              </div>
+              <div className="sm:hidden">
+                <h1 className="text-xl font-semibold text-gray-900">Training</h1>
+                <p className="text-sm text-gray-500">World Class Care</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
