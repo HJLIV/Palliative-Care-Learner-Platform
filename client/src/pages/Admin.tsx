@@ -1,14 +1,39 @@
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/utils";
-import { Users, BookOpen, Trophy, Calendar, RotateCcw, ArrowLeft } from "lucide-react";
+import { Users, BookOpen, Trophy, Calendar, RotateCcw, ArrowLeft, LogOut } from "lucide-react";
 import { Link } from "wouter";
 import { type LearningProgress } from "@shared/schema";
+import AdminLogin from "@/components/AdminLogin";
 
 export default function Admin() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  // Check if user is already authenticated from localStorage
+  useEffect(() => {
+    const adminAuth = localStorage.getItem('livaware-admin-auth');
+    if (adminAuth === 'true') {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  const handleLogin = () => {
+    localStorage.setItem('livaware-admin-auth', 'true');
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('livaware-admin-auth');
+    setIsAuthenticated(false);
+  };
+
+  if (!isAuthenticated) {
+    return <AdminLogin onLogin={handleLogin} />;
+  }
   const { data: progressData, isLoading: progressLoading } = useQuery<LearningProgress[]>({
     queryKey: ['/api/admin/progress'],
     queryFn: async () => {
@@ -65,7 +90,14 @@ export default function Admin() {
                 World Class Care Training Analytics
               </p>
             </div>
-            <div className="w-[140px]"></div> {/* Spacer for centered alignment */}
+            <Button 
+              variant="outline" 
+              onClick={handleLogout}
+              className="flex items-center gap-2 text-red-600 hover:text-red-700 border-red-200 hover:border-red-300"
+            >
+              <LogOut className="w-4 h-4" />
+              Logout
+            </Button>
           </div>
         </div>
 
