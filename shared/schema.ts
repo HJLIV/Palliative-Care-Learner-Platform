@@ -11,8 +11,8 @@ export const users = pgTable("users", {
 export const learningProgress = pgTable("learning_progress", {
   id: serial("id").primaryKey(),
   learnerName: text("learner_name").notNull(),
-  completedModules: jsonb("completed_modules").notNull().default([]),
-  quizAnswers: jsonb("quiz_answers").notNull().default([]),
+  completedModules: jsonb("completed_modules").notNull().default('[]'),
+  quizAnswers: jsonb("quiz_answers").notNull().default('[]'),
   quizScore: integer("quiz_score"),
   currentQuestion: integer("current_question").default(0),
   createdAt: timestamp("created_at").defaultNow(),

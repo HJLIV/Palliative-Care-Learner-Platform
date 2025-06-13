@@ -1,4 +1,6 @@
 import { users, learningProgress, type User, type InsertUser, type LearningProgress, type InsertLearningProgress } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -11,65 +13,49 @@ export interface IStorage {
   updateLearningProgress(learnerName: string, updates: Partial<InsertLearningProgress>): Promise<LearningProgress | undefined>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private learningProgressMap: Map<string, LearningProgress>;
-  private currentUserId: number;
-  private currentProgressId: number;
-
-  constructor() {
-    this.users = new Map();
-    this.learningProgressMap = new Map();
-    this.currentUserId = 1;
-    this.currentProgressId = 1;
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentUserId++;
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
     return user;
   }
 
   async getLearningProgress(learnerName: string): Promise<LearningProgress | undefined> {
-    return this.learningProgressMap.get(learnerName);
+    const [progress] = await db
+      .select()
+      .from(learningProgress)
+      .where(eq(learningProgress.learnerName, learnerName));
+    return progress || undefined;
   }
 
   async createLearningProgress(progress: InsertLearningProgress): Promise<LearningProgress> {
-    const id = this.currentProgressId++;
-    const now = new Date();
-    const learningProgress: LearningProgress = {
-      ...progress,
-      id,
-      createdAt: now,
-      updatedAt: now,
-    };
-    this.learningProgressMap.set(progress.learnerName, learningProgress);
-    return learningProgress;
+    const [created] = await db
+      .insert(learningProgress)
+      .values(progress)
+      .returning();
+    return created;
   }
 
   async updateLearningProgress(learnerName: string, updates: Partial<InsertLearningProgress>): Promise<LearningProgress | undefined> {
-    const existing = this.learningProgressMap.get(learnerName);
-    if (!existing) return undefined;
-
-    const updated: LearningProgress = {
-      ...existing,
-      ...updates,
-      updatedAt: new Date(),
-    };
-    this.learningProgressMap.set(learnerName, updated);
-    return updated;
+    const [updated] = await db
+      .update(learningProgress)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(learningProgress.learnerName, learnerName))
+      .returning();
+    return updated || undefined;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
