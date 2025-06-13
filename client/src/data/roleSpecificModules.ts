@@ -1721,4 +1721,4 @@ export const roleModules: RoleModule[] = [
   }
 ];
 
-export { roleSpecificModules };
+export { roleModules as roleSpecificModules };

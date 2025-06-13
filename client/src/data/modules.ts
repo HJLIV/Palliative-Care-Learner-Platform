@@ -233,7 +233,7 @@ export const modules: Module[] = [
                 <li>• <strong>Deafferentation pain:</strong> Peripheral nerve damage</li>
                 <li>• <strong>Central pain:</strong> Spinal cord or brain injury</li>
                 <li>• <strong>Sympathetic-maintained pain:</strong> Related to sympathetic nervous system</li>
-                <li>• <strong>Complex Regional Pain Syndrome (CRPS):</strong> Pain with temperature/color changes</li>
+                <li>• <strong>Complex Regional Pain Syndrome (CRPS):</strong> Pain with temperature/colour changes</li>
               </ul>
               <p><strong>First-line treatments:</strong> Gabapentin, pregabalin, amitriptyline, duloxetine</p>
             </div>
@@ -390,7 +390,7 @@ export const modules: Module[] = [
                 <ul class="ml-4 space-y-1">
                   <li>• NSAIDs (if no contraindications)</li>
                   <li>• Bisphosphonates (zoledronic acid)</li>
-                  <li>• Radiotherapy for localized disease</li>
+                  <li>• Radiotherapy for localised disease</li>
                   <li>• Corticosteroids for acute episodes</li>
                 </ul>
               </div>
@@ -418,7 +418,7 @@ export const modules: Module[] = [
             <p><strong>Types:</strong> Spontaneous pain, Incident pain (voluntary/involuntary movement)</p>
             <p><strong>Not breakthrough pain:</strong> End-of-dose failure (requires background dose adjustment)</p>
             <p><strong>Characteristics:</strong> Rapid onset (3-5 min), short duration (30-60 min), moderate-severe intensity</p>
-            <p><strong>Management:</strong> Individualized titration, consider rapid-acting formulations for appropriate episodes</p>
+            <p><strong>Management:</strong> Individualised titration, consider rapid-acting formulations for appropriate episodes</p>
           </div>
         </div>
       </div>
@@ -787,7 +787,7 @@ export const modules: Module[] = [
         <div class="space-y-4">
           <div class="border rounded-lg p-4">
             <h5 class="font-semibold text-gray-800">S - Setting</h5>
-            <p class="text-gray-700 text-sm">Private space, appropriate time, minimize interruptions</p>
+            <p class="text-gray-700 text-sm">Private space, appropriate time, minimise interruptions</p>
           </div>
           <div class="border rounded-lg p-4">
             <h5 class="font-semibold text-gray-800">P - Perception</h5>
@@ -1165,7 +1165,7 @@ export const modules: Module[] = [
             <p class="text-gray-700 text-sm">People can make decisions others consider unwise or irrational.</p>
           </div>
           <div class="border rounded-lg p-4">
-            <h5 class="font-semibold text-gray-800">3. Maximize Decision-Making</h5>
+            <h5 class="font-semibold text-gray-800">3. Maximise Decision-Making</h5>
             <p class="text-gray-700 text-sm">Support people to make their own decisions wherever possible.</p>
           </div>
           <div class="border rounded-lg p-4">
@@ -1247,7 +1247,7 @@ export const modules: Module[] = [
       <div class="bg-pink-50 border-l-4 border-pink-600 p-6 mb-6">
         <h4 class="text-lg font-semibold text-pink-800 mb-2">Understanding Grief</h4>
         <p class="text-pink-700">
-          Grief is a natural response to loss that affects people physically, emotionally, cognitively, behaviorally, and spiritually.
+          Grief is a natural response to loss that affects people physically, emotionally, cognitively, behaviourally, and spiritually.
         </p>
       </div>
 
@@ -1282,11 +1282,11 @@ export const modules: Module[] = [
             </ul>
           </div>
           <div class="bg-gray-50 p-4 rounded-lg">
-            <h5 class="font-semibold text-gray-800 mb-2">Behavioral</h5>
+            <h5 class="font-semibold text-gray-800 mb-2">Behavioural</h5>
             <ul class="text-gray-700 text-sm space-y-1">
               <li>• Social withdrawal</li>
               <li>• Restlessness</li>
-              <li>• Searching behaviors</li>
+              <li>• Searching behaviours</li>
               <li>• Avoiding reminders</li>
             </ul>
           </div>
