@@ -8,6 +8,8 @@ import QuizResults from "@/components/QuizResults";
 import CertificateModal from "@/components/CertificateModal";
 import { useProgress } from "@/hooks/useProgress";
 import { Heart } from "lucide-react";
+import livawareLogo from "@/assets/livaware-logo.svg";
+import livawireMarque from "@/assets/livaware-marque.svg";
 
 export default function Home() {
   const [currentView, setCurrentView] = useState<'welcome' | 'modules' | 'module-content' | 'quiz' | 'results'>('welcome');
@@ -143,6 +145,7 @@ export default function Home() {
             score={score}
             learnerName={learnerName}
             onGenerateCertificate={() => setShowCertificateModal(true)}
+            answers={quizAnswers}
           />
         )}
 

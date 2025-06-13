@@ -29,6 +29,11 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
           <p className="text-lg text-gray-600 mb-6 max-w-3xl mx-auto">
             Welcome to your guided learning journey through Livaware's 10 non-negotiable core principles for excellence in healthcare delivery. Master these principles to deliver exceptional care experiences.
           </p>
+          <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 max-w-2xl mx-auto">
+            <p className="text-amber-800 font-medium text-sm">
+              📋 Assessment Requirements: You need to score 90% or higher on the final assessment to receive your certificate.
+            </p>
+          </div>
           <div className="bg-blue-50 rounded-lg p-6 mb-6">
             <p className="text-sm text-blue-800 font-medium mb-3">What you'll learn:</p>
             <ul className="text-sm text-blue-700 space-y-1 text-left max-w-2xl mx-auto">
