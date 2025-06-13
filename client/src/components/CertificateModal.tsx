@@ -91,7 +91,7 @@ export default function CertificateModal({ isOpen, onClose, learnerName, score }
           <div className="bg-gradient-to-br from-slate-50 to-slate-200 border-4 border-blue-600 rounded-xl p-12 text-center">
             <div className="border-4 border-blue-600 rounded-lg p-8">
               <div className="mb-8">
-                <img src={livawareLogo} alt="Livaware" className="h-12 mx-auto mb-4" />
+                <img src={livawareLogo} alt="Livaware" className="h-8 mx-auto mb-4" />
                 <p className="text-gray-600">Certificate of Completion</p>
               </div>
               <div className="mb-8">

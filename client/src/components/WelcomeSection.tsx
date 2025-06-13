@@ -24,7 +24,7 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
       <div className="bg-white rounded-xl shadow-sm p-8 border border-gray-200">
         <div className="text-center">
           <div className="mb-6">
-            <img src={livawareLogo} alt="Livaware" className="h-16 mx-auto mb-4" />
+            <img src={livawareLogo} alt="Livaware" className="h-10 mx-auto mb-4" />
             <div className="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto">
               <GraduationCap className="text-white" size={32} />
             </div>

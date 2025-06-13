@@ -82,7 +82,7 @@ export default function Home() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
               <div className="hidden sm:block">
-                <img src={livawareLogo} alt="Livaware" className="h-12" />
+                <img src={livawareLogo} alt="Livaware" className="h-8" />
               </div>
               <div className="sm:hidden w-10 h-10">
                 <img src={livaware_marque} alt="Livaware" className="w-full h-full" />
