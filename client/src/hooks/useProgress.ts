@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 
 interface LearningProgress {
   learnerName: string;
+  learnerRole: 'clinician' | 'carer';
   completedModules: number[];
   quizAnswers: number[];
   currentQuestion: number;
@@ -14,6 +15,7 @@ interface LearningProgress {
 
 export function useProgress() {
   const [learnerName, setLearnerNameState] = useState("");
+  const [learnerRole, setLearnerRole] = useState<'clinician' | 'carer'>('clinician');
   const [completedModules, setCompletedModules] = useState<number[]>([]);
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
   const [currentQuestion, setCurrentQuestion] = useState(0);

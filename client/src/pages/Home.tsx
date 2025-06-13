@@ -46,8 +46,8 @@ export default function Home() {
     overallProgress
   } = useProgress();
 
-  const handleStartLearning = (name: string) => {
-    setLearnerName(name);
+  const handleStartLearning = (name: string, role: 'clinician' | 'carer') => {
+    setLearnerName(name, role);
     setCurrentView('modules');
   };
 
