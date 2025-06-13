@@ -195,7 +195,7 @@ export function useProgress() {
     return finalScore;
   };
 
-  const overallProgress = Math.round((completedModules.length / 10) * 100);
+  const overallProgress = Math.round((completedModules.length / 8) * 100);
 
   return {
     learnerName,

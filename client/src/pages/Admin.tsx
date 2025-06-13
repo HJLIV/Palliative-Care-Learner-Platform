@@ -246,11 +246,11 @@ export default function Admin() {
                           )}
                         </TableCell>
                         <TableCell>
-                          {moduleCount === 10 && isPassed ? (
+                          {moduleCount === 8 && isPassed ? (
                             <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">
                               Certified
                             </Badge>
-                          ) : moduleCount === 10 ? (
+                          ) : moduleCount === 8 ? (
                             <Badge variant="outline" className="text-yellow-600 border-yellow-600">
                               Needs Quiz
                             </Badge>
