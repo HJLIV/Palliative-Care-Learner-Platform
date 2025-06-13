@@ -23,15 +23,15 @@ interface OnboardingTutorialProps {
 const tutorialSteps: OnboardingStep[] = [
   {
     id: 1,
-    title: "Welcome to World Class Care Training",
-    description: "This interactive tutorial will guide you through our comprehensive healthcare training platform. You'll learn about the 10 core principles that define excellence in patient care.",
+    title: "Welcome to Palliative Care Training",
+    description: "This comprehensive training platform will guide you through evidence-based palliative care education. You'll master 8 essential modules covering end-of-life care fundamentals, pain management, and communication skills.",
     icon: <Play className="w-6 h-6" />,
     position: "center"
   },
   {
     id: 2,
-    title: "Learning Modules",
-    description: "Complete 10 interactive modules covering essential healthcare principles. Each module includes detailed content, examples, and practical applications to ensure deep understanding.",
+    title: "8 Comprehensive Modules",
+    description: "Complete 8 detailed modules covering palliative care fundamentals, pain assessment, advance care planning, symptom management, communication skills, care of the dying, ethics, and bereavement support.",
     icon: <BookOpen className="w-6 h-6" />,
     position: "center",
     highlight: true
@@ -39,14 +39,14 @@ const tutorialSteps: OnboardingStep[] = [
   {
     id: 3,
     title: "Progress Tracking",
-    description: "Monitor your learning journey with our progress tracking system. See which modules you've completed and track your overall advancement through the training program.",
+    description: "Monitor your learning journey through all 8 modules. Track your progress as you advance through comprehensive palliative care education based on NICE guidelines and clinical best practices.",
     icon: <CheckCircle className="w-6 h-6" />,
     position: "center"
   },
   {
     id: 4,
     title: "Assessment Quiz",
-    description: "After completing all modules, take our comprehensive 15-question assessment. You need 90% (13/15 correct) to pass and earn your certification.",
+    description: "After completing all 8 modules, take our comprehensive 20-question assessment based on clinical evidence. You need 80% (16/20 correct) to pass and earn your certification.",
     icon: <Trophy className="w-6 h-6" />,
     position: "center",
     highlight: true
@@ -54,7 +54,7 @@ const tutorialSteps: OnboardingStep[] = [
   {
     id: 5,
     title: "Certification",
-    description: "Upon successfully passing the assessment, generate and download your official World Class Care certificate. This validates your completion of the training program.",
+    description: "Upon successfully passing the assessment, generate and download your official Palliative Care Training certificate. This validates your completion of evidence-based end-of-life care education.",
     icon: <FileText className="w-6 h-6" />,
     position: "center"
   }
