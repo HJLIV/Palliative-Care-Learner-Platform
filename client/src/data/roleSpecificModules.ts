@@ -175,7 +175,7 @@ export const roleModules: RoleModule[] = [
         <div class="bg-amber-50 p-4 rounded-lg">
           <h5 class="font-semibold text-amber-800 mb-2">Self-Care Strategies:</h5>
           <ul class="text-amber-700 text-sm space-y-1 ml-4">
-            <li>• Recognize that caring for someone at end of life can be emotionally challenging</li>
+            <li>• Recognise that caring for someone at end of life can be emotionally challenging</li>
             <li>• Take regular breaks and ask for support when you need it</li>
             <li>• Talk to colleagues, supervisors, or counselors about your feelings</li>
             <li>• Remember that feeling sad or overwhelmed is normal and okay</li>
@@ -433,7 +433,7 @@ export const roleModules: RoleModule[] = [
           <h5 class="font-semibold text-blue-800 mb-2">Five Statutory Principles (Mental Capacity Act 2005)</h5>
           <ol class="text-blue-700 text-sm space-y-2 ml-4">
             <li><strong>1. Presumption of capacity:</strong> Adult has capacity unless proven otherwise</li>
-            <li><strong>2. Maximize decision-making:</strong> Support person to make their own decisions</li>
+            <li><strong>2. Maximise decision-making:</strong> Support person to make their own decisions</li>
             <li><strong>3. Unwise decisions:</strong> Person has right to make decisions others consider unwise</li>
             <li><strong>4. Best interests:</strong> Decisions for incapacitous person must be in their best interests</li>
             <li><strong>5. Least restrictive:</strong> Consider less restrictive alternatives</li>
@@ -475,7 +475,7 @@ export const roleModules: RoleModule[] = [
             <h5 class="font-semibold text-green-800 mb-2">Lasting Power of Attorney (LPA)</h5>
             <div class="text-green-700 text-sm space-y-2">
               <p><strong>Health and Welfare LPA:</strong> Makes decisions about care, treatment, accommodation</p>
-              <p><strong>Life-sustaining treatment:</strong> Only if specifically authorized in LPA</p>
+              <p><strong>Life-sustaining treatment:</strong> Only if specifically authorised in LPA</p>
               <p><strong>Clinical verification:</strong> Check registration with OPG, scope of authority, attorney's identity</p>
               <div class="text-xs space-y-1">
                 <p><strong>Best interests decisions:</strong> Attorney must consider person's past/present wishes, beliefs, values</p>
@@ -672,7 +672,7 @@ export const roleModules: RoleModule[] = [
       <div class="bg-blue-50 border-l-4 border-blue-600 p-6 mb-6">
         <h4 class="text-lg font-semibold text-blue-800 mb-2">Clinical Symptom Management Framework</h4>
         <p class="text-blue-700 mb-2">
-          Evidence-based symptom management requires systematic assessment, mechanism-based treatment selection, regular monitoring, and dose optimization based on clinical response.
+          Evidence-based symptom management requires systematic assessment, mechanism-based treatment selection, regular monitoring, and dose optimisation based on clinical response.
         </p>
         <p class="text-blue-600 text-sm">
           <strong>Clinical responsibility:</strong> Prescribe appropriate medications, monitor efficacy and adverse effects, adjust treatment regimens, and coordinate specialist input when required.
@@ -751,7 +751,7 @@ export const roleModules: RoleModule[] = [
                 <ul class="ml-4 space-y-1 text-xs">
                   <li>• <strong>Morphine 2.5-5mg PO 4-hourly PRN</strong> for opioid-naive patients</li>
                   <li>• If on opioids: 25% of 4-hourly dose as starting PRN dose</li>
-                  <li>• Mechanism: Central respiratory centers, anxiety reduction</li>
+                  <li>• Mechanism: Central respiratory centres, anxiety reduction</li>
                   <li>• Cochrane review: Significant benefit vs placebo</li>
                   <li>• Consider regular dosing if PRN requirements >2 doses daily</li>
                 </ul>
@@ -1097,7 +1097,7 @@ export const roleModules: RoleModule[] = [
           <div class="border-2 border-red-200 rounded-lg p-4 bg-red-50">
             <h5 class="font-semibold text-red-800 mb-2">S - Setting and Preparation</h5>
             <div class="text-red-700 text-sm space-y-2">
-              <p><strong>Physical environment:</strong> Private room, comfortable seating, adequate time, minimize interruptions</p>
+              <p><strong>Physical environment:</strong> Private room, comfortable seating, adequate time, minimise interruptions</p>
               <p><strong>Preparation:</strong> Review facts, anticipate questions, consider patient's cultural background</p>
               <p><strong>Team preparation:</strong> Key personnel present, defined roles, follow-up plans</p>
               <div class="text-xs text-red-600 space-y-1">
@@ -1220,7 +1220,7 @@ export const roleModules: RoleModule[] = [
           <ul class="text-yellow-700 text-sm space-y-1 ml-4">
             <li>• Assess cultural background and communication preferences early</li>
             <li>• Use professional interpreters, avoid family members as interpreters</li>
-            <li>• Understand decision-making hierarchies (individual vs family-centered)</li>
+            <li>• Understand decision-making hierarchies (individual vs family-centred)</li>
             <li>• Respect religious beliefs about disclosure, treatment, death</li>
             <li>• Adapt communication style to cultural norms (direct vs indirect)</li>
             <li>• Include cultural/religious leaders in care planning when appropriate</li>
@@ -1322,7 +1322,7 @@ export const roleModules: RoleModule[] = [
               <li>• Don't take it personally if someone is angry or withdrawn</li>
               <li>• Offer practical help: "Would you like me to make some tea?"</li>
               <li>• Share memories or positive thoughts about the person when appropriate</li>
-              <li>• Recognize that some days will be harder than others</li>
+              <li>• Recognise that some days will be harder than others</li>
             </ul>
           </div>
         </div>
@@ -1432,7 +1432,7 @@ export const roleModules: RoleModule[] = [
         <div class="bg-amber-50 p-4 rounded-lg">
           <h5 class="font-semibold text-amber-800 mb-2">Emotional Self-Care</h5>
           <ul class="text-amber-700 text-sm space-y-1 ml-4">
-            <li>• Recognize that these conversations can be emotionally challenging</li>
+            <li>• Recognise that these conversations can be emotionally challenging</li>
             <li>• Talk to colleagues, supervisors, or counselors about difficult situations</li>
             <li>• Remember that you can't fix everything, but your presence matters enormously</li>
             <li>• Take breaks when you need them</li>
@@ -1524,7 +1524,7 @@ export const roleModules: RoleModule[] = [
               <p><strong>Severe agitation:</strong> Haloperidol 1.5-3mg SC PRN 4-hourly + midazolam</p>
               <div class="text-xs text-blue-600 space-y-1">
                 <p><strong>Clinical assessment:</strong> Exclude reversible causes (urinary retention, constipation, uncontrolled pain)</p>
-                <p><strong>Prescription rationale:</strong> Document specific behaviors warranting medication</p>
+                <p><strong>Prescription rationale:</strong> Document specific behaviours warranting medication</p>
                 <p><strong>Family counseling:</strong> Explain terminal restlessness, medication purpose, natural dying process</p>
               </div>
             </div>
