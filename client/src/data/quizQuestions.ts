@@ -68,11 +68,11 @@ export const quizQuestions: QuizQuestion[] = [
     explanation: "The breakthrough pain dose should be 1/10 to 1/6 of the total 24-hour dose, available every 2-4 hours as required (up to hourly in severe pain)."
   },
   {
-    question: "Neuropathic pain is characterized by which of the following descriptions?",
+    question: "Neuropathic pain is characterised by which of the following descriptions?",
     options: [
-      "Dull, aching, well-localized pain",
+      "Dull, aching, well-localised pain",
       "Burning, shooting, electric shock-like pain",
-      "Cramping, poorly localized visceral pain",
+      "Cramping, poorly localised visceral pain",
       "Throbbing, pulsating headache-like pain"
     ],
     correct: 1,
@@ -125,7 +125,7 @@ export const quizQuestions: QuizQuestion[] = [
     ],
     correct: 3,
     principle: "Mental Capacity",
-    explanation: "The five principles are: presumption of capacity, right to make unwise decisions, maximize decision-making, best interests, and least restrictive option. Family involvement is not automatic."
+    explanation: "The five principles are: presumption of capacity, right to make unwise decisions, maximise decision-making, best interests, and least restrictive option. Family involvement is not automatic."
   },
   {
     question: "For anticipatory prescribing in the last days of life, what is the recommended subcutaneous dose of morphine for pain?",
@@ -221,7 +221,7 @@ export const quizQuestions: QuizQuestion[] = [
     ],
     correct: 1,
     principle: "Spiritual Assessment",
-    explanation: "HOPE is a spiritual assessment tool identifying sources of Hope, Organized religion, Personal spirituality/Practices, and Effects on medical care."
+    explanation: "HOPE is a spiritual assessment tool identifying sources of Hope, Organised religion, Personal spirituality/Practices, and Effects on medical care."
   },
   {
     question: "What is the typical onset time for analgesia with immediate-release oral morphine?",
