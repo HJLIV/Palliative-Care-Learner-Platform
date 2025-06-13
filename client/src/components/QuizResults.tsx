@@ -12,15 +12,15 @@ interface QuizResultsProps {
 
 export default function QuizResults({ score, learnerName, onGenerateCertificate, answers, onRetakeAssessment }: QuizResultsProps) {
   const getResultMessage = (score: number) => {
-    if (score >= 90) {
+    if (score >= 80) {
       return {
-        message: 'Excellent work! You have demonstrated mastery of the core principles.',
+        message: 'Excellent work! You have demonstrated competency in palliative care principles.',
         color: 'text-green-600',
         passed: true
       };
     } else {
       return {
-        message: 'You need to score 90% or higher to receive your certificate. Please review the modules and retake the assessment.',
+        message: 'You need to score 80% or higher to receive your certificate. Please review the modules and retake the assessment.',
         color: 'text-amber-600',
         passed: false
       };
@@ -136,6 +136,10 @@ export default function QuizResults({ score, learnerName, onGenerateCertificate,
                       </div>
                     </div>
                   ))}
+                </div>
+                <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <h5 className="font-semibold text-blue-800 mb-2">Explanation:</h5>
+                  <p className="text-blue-700 text-sm">{item.question.explanation}</p>
                 </div>
               </div>
             ))}

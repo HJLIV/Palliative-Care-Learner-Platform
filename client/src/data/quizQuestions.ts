@@ -3,172 +3,248 @@ export interface QuizQuestion {
   options: string[];
   correct: number;
   principle: string;
+  explanation: string;
 }
 
 export const quizQuestions: QuizQuestion[] = [
   {
-    question: "A patient mentions that the previous nurse told them something different about their medication schedule. How should you respond?",
+    question: "According to the General Medical Council definition, people are 'approaching the end of life' when they are likely to die within:",
     options: [
-      "Let me clarify the correct schedule with the clinical team and get back to you",
-      "The previous nurse was probably wrong, here's the right way",
-      "I wasn't told about any changes to your schedule",
-      "That nurse always makes mistakes with schedules"
-    ],
-    correct: 0,
-    principle: "The Team Comes First"
-  },
-  {
-    question: "You notice during your visit that the patient's prescription will run out in 3 days. What's the best approach?",
-    options: [
-      "Mention it to the patient so they can call their GP",
-      "Make a note for the next nurse to handle",
-      "Proactively contact the GP to arrange renewal before it runs out",
-      "Wait until the patient asks about it"
-    ],
-    correct: 2,
-    principle: "Anticipatory Excellence"
-  },
-  {
-    question: "You arrive at a patient's home with visible stains on your uniform from your previous visit. What should you do?",
-    options: [
-      "Apologize and explain what happened at the previous visit",
-      "Proceed normally as the patient won't notice",
-      "This should never happen - immaculate presentation is non-negotiable",
-      "Ask if you can borrow something to cover the stains"
-    ],
-    correct: 2,
-    principle: "Immaculate Presentation"
-  },
-  {
-    question: "You encounter a patient while shopping at the local grocery store. They wave and start walking towards you. What should you do?",
-    options: [
-      "Quickly turn away and pretend you didn't see them",
-      "Wave back and acknowledge them warmly since they initiated contact",
-      "Nod politely but avoid any conversation about their care",
-      "Greet them but immediately start discussing their health status"
+      "The next 6 months",
+      "The next 12 months", 
+      "The next 18 months",
+      "The next 2 years"
     ],
     correct: 1,
-    principle: "Absolute Discretion"
+    principle: "End of Life Care Definition",
+    explanation: "The GMC defines 'approaching the end of life' as likely to die within the next 12 months, including those with advanced progressive conditions or at risk of sudden deterioration."
   },
   {
-    question: "You promised to call a patient at 2 PM but an emergency at another appointment means you'll be 30 minutes late. What should you do?",
+    question: "The 'Surprise Question' used for identifying patients nearing end of life is:",
     options: [
-      "Call at 2:30 PM and apologize for the delay",
-      "Call at 1:45 PM to inform them of the delay and new time",
-      "Send a text message at 2 PM explaining you're running late",
-      "Call the next day and explain what happened"
+      "Would you be surprised if this patient lived for another year?",
+      "Would you be surprised if this patient were to die in the next few months, weeks, days?",
+      "Would you be surprised if this patient's condition improved?",
+      "Would you be surprised if this patient needed palliative care?"
     ],
     correct: 1,
-    principle: "Uncompromising Reliability"
+    principle: "Early Identification",
+    explanation: "The Surprise Question helps clinicians identify patients who may benefit from palliative care by considering their intuitive assessment of prognosis."
   },
   {
-    question: "A patient asks about their test results but seems confused by the medical terminology. How should you respond?",
+    question: "According to the WHO analgesic ladder, what is the first-line strong opioid for severe pain?",
     options: [
-      "Use the exact medical terms so they learn the proper language",
-      "Tell them to ask their doctor to explain it properly",
-      "Explain in clear, accessible language and confirm their understanding",
-      "Give them a pamphlet to read about it"
+      "Fentanyl",
+      "Oxycodone", 
+      "Morphine",
+      "Tramadol"
     ],
     correct: 2,
-    principle: "Perfect Communication"
+    principle: "Pain Management",
+    explanation: "Morphine remains the gold standard first-line strong opioid for severe pain in palliative care, with other opioids considered when morphine is not tolerated."
   },
   {
-    question: "You need to set up medical equipment in a patient's living room, but they're watching their favorite TV program. What should you do?",
+    question: "What percentage of patients experience nausea when starting morphine?",
     options: [
-      "Quietly set up around them without disturbing the program",
-      "Ask them to turn off the TV so you can concentrate",
-      "Set up in another room even if it's less convenient for the procedure",
-      "Ask if they'd prefer you to wait until the program ends or if another location works better"
+      "25%",
+      "50%",
+      "75%", 
+      "90%"
+    ],
+    correct: 1,
+    principle: "Opioid Side Effects",
+    explanation: "Approximately 50% of patients experience nausea when starting morphine, which is usually transient and improves within 5-7 days with appropriate anti-emetic therapy."
+  },
+  {
+    question: "The dose for breakthrough pain should typically be what fraction of the total 24-hour opioid dose?",
+    options: [
+      "1/12 to 1/8",
+      "1/10 to 1/6",
+      "1/8 to 1/4",
+      "1/6 to 1/3"
+    ],
+    correct: 1,
+    principle: "Breakthrough Pain Management",
+    explanation: "The breakthrough pain dose should be 1/10 to 1/6 of the total 24-hour dose, available every 2-4 hours as required (up to hourly in severe pain)."
+  },
+  {
+    question: "Neuropathic pain is characterized by which of the following descriptions?",
+    options: [
+      "Dull, aching, well-localized pain",
+      "Burning, shooting, electric shock-like pain",
+      "Cramping, poorly localized visceral pain",
+      "Throbbing, pulsating headache-like pain"
+    ],
+    correct: 1,
+    principle: "Pain Types",
+    explanation: "Neuropathic pain results from nerve damage and typically presents as burning, shooting, or electric shock-like sensations, often following dermatomal distributions."
+  },
+  {
+    question: "Which medication is first-line treatment for neuropathic pain in adults?",
+    options: [
+      "Morphine",
+      "Paracetamol",
+      "Gabapentin or pregabalin",
+      "Ibuprofen"
+    ],
+    correct: 2,
+    principle: "Neuropathic Pain Treatment",
+    explanation: "NICE guidelines recommend offering gabapentin, pregabalin, amitriptyline, or duloxetine as first-line treatments for neuropathic pain in non-specialist settings."
+  },
+  {
+    question: "What is the conversion ratio when switching from oral morphine to subcutaneous morphine?",
+    options: [
+      "2:1 (halve the dose)",
+      "1.5:1 (divide by 1.5)", 
+      "3:1 (divide by 3)",
+      "1:1 (same dose)"
+    ],
+    correct: 1,
+    principle: "Opioid Conversion",
+    explanation: "When converting from oral to subcutaneous morphine, divide the oral dose by 2 (or use a 2:1 ratio) due to improved bioavailability of the subcutaneous route."
+  },
+  {
+    question: "In the SPIKES framework for breaking bad news, what does the 'P' stand for?",
+    options: [
+      "Permission",
+      "Perception",
+      "Preparation", 
+      "Prognosis"
+    ],
+    correct: 1,
+    principle: "Communication Skills",
+    explanation: "In SPIKES, 'P' stands for Perception - finding out what the patient already knows or suspects about their condition before sharing new information."
+  },
+  {
+    question: "Which of the following is NOT one of the five principles of the Mental Capacity Act?",
+    options: [
+      "Presumption of capacity",
+      "Right to make unwise decisions",
+      "Best interests if lacking capacity",
+      "Always involve family in decisions"
     ],
     correct: 3,
-    principle: "Sovereign Territory Respect"
+    principle: "Mental Capacity",
+    explanation: "The five principles are: presumption of capacity, right to make unwise decisions, maximize decision-making, best interests, and least restrictive option. Family involvement is not automatic."
   },
   {
-    question: "A patient is upset because the pharmacy didn't deliver their medication as expected. How should you respond?",
+    question: "For anticipatory prescribing in the last days of life, what is the recommended subcutaneous dose of morphine for pain?",
     options: [
-      "That's really frustrating, pharmacies can be unreliable sometimes",
-      "You'll need to call them yourself to sort this out",
-      "I'll contact the pharmacy directly and resolve this for you",
-      "This isn't really our responsibility, but I can give you the pharmacy number"
+      "1-2.5mg PRN 1-hourly",
+      "2.5-5mg PRN 1-hourly",
+      "5-10mg PRN 1-hourly",
+      "10-15mg PRN 1-hourly"
+    ],
+    correct: 1,
+    principle: "End of Life Prescribing",
+    explanation: "Anticipatory prescribing guidelines recommend morphine 2.5-5mg subcutaneously PRN 1-hourly for pain in the last days of life."
+  },
+  {
+    question: "Which medication is recommended for respiratory secretions in dying patients?",
+    options: [
+      "Morphine",
+      "Midazolam",
+      "Hyoscine butylbromide",
+      "Haloperidol"
     ],
     correct: 2,
-    principle: "Ownership of Outcomes"
+    principle: "Respiratory Secretions",
+    explanation: "Hyoscine butylbromide 20mg subcutaneously PRN 1-hourly is the recommended first-line treatment for respiratory secretions in dying patients."
   },
   {
-    question: "You're taking over care from a colleague who has been working with this patient for months. The patient mentions they really miss how the previous nurse used to bring them tea. What should you do?",
+    question: "What is the recommended first-line laxative to prescribe with opioids?",
     options: [
-      "Explain that every nurse has their own approach",
-      "Note this preference and continue bringing tea in the same way",
-      "Ask the patient to understand that you do things differently",
-      "Tell them the previous nurse probably shouldn't have been doing that"
-    ],
-    correct: 1,
-    principle: "Flawless Transitions"
-  },
-  {
-    question: "During a routine visit, you notice the patient seems particularly down and mentions today would have been their late spouse's birthday. What's the best response?",
-    options: [
-      "Focus on the medical tasks and avoid personal topics",
-      "Acknowledge the significance of the day and spend a few extra minutes listening",
-      "Suggest they call a family member to talk about it",
-      "Quickly change the subject to something more positive"
-    ],
-    correct: 1,
-    principle: "Beyond Expectations"
-  },
-  {
-    question: "Which statement best represents the 'Team Comes First' principle?",
-    options: [
-      "Always support your colleagues even when they make mistakes",
-      "Present a unified front while addressing issues privately",
-      "Never admit when you don't know something",
-      "Put team needs before patient needs"
-    ],
-    correct: 1,
-    principle: "The Team Comes First"
-  },
-  {
-    question: "What does 'Anticipatory Excellence' primarily focus on?",
-    options: [
-      "Responding quickly when problems arise",
-      "Following protocols exactly as written",
-      "Identifying and addressing needs before they become requests",
-      "Anticipating when your shift will end"
+      "Lactulose",
+      "Movicol",
+      "Senna",
+      "Docusate"
     ],
     correct: 2,
-    principle: "Anticipatory Excellence"
+    principle: "Constipation Prevention",
+    explanation: "Senna (stimulant laxative) is typically recommended as first-line prevention for opioid-induced constipation, often combined with a softener like docusate."
   },
   {
-    question: "In the context of 'Absolute Discretion', what should you consider when parking your car for a home visit?",
+    question: "In advance care planning, what does DNACPR stand for?",
     options: [
-      "Only where it's most convenient for you",
-      "The privacy implications of where you park",
-      "Whether the patient has a good view of your car",
-      "If the car is blocking traffic"
+      "Do Not Allow Cardiopulmonary Resuscitation",
+      "Do Not Attempt Cardiopulmonary Resuscitation",
+      "Do Not Apply Cardiopulmonary Resuscitation",
+      "Do Not Activate Cardiopulmonary Resuscitation"
     ],
     correct: 1,
-    principle: "Absolute Discretion"
+    principle: "Advance Care Planning",
+    explanation: "DNACPR stands for 'Do Not Attempt Cardiopulmonary Resuscitation' - a specific medical decision about CPR, not a blanket treatment limitation."
   },
   {
-    question: "What is the key difference between basic reliability and 'Uncompromising Reliability'?",
+    question: "Which of the following is a normal grief response that does NOT typically require professional intervention?",
     options: [
-      "Basic reliability is about being on time, uncompromising reliability includes proactive communication",
-      "There is no difference, they mean the same thing",
-      "Uncompromising reliability only applies to clinical tasks",
-      "Basic reliability is sufficient for healthcare"
-    ],
-    correct: 0,
-    principle: "Uncompromising Reliability"
-  },
-  {
-    question: "A patient's family member overhears you discussing care details. According to 'Absolute Discretion', what should you consider?",
-    options: [
-      "Family members can hear anything about the patient",
-      "Only discuss care when you're certain the patient has consented to family involvement",
-      "Family members should leave the room during all care discussions",
-      "It doesn't matter as long as you're in the patient's home"
+      "Intense grief persisting beyond 18 months",
+      "Sadness and difficulty concentrating for 6 months after bereavement",
+      "Suicidal ideation 3 months after loss",
+      "Complete inability to accept the death after 12 months"
     ],
     correct: 1,
-    principle: "Absolute Discretion"
+    principle: "Normal Grief",
+    explanation: "Sadness, difficulty concentrating, and other grief symptoms for 6 months are part of normal grief. Concern arises when intense grief persists beyond 12 months with significant functional impairment."
+  },
+  {
+    question: "What is the minimum pass mark for this palliative care competency assessment?",
+    options: [
+      "70%",
+      "75%",
+      "80%",
+      "85%"
+    ],
+    correct: 2,
+    principle: "Assessment Standards",
+    explanation: "The competency assessment requires an 80% pass mark to ensure healthcare providers have comprehensive understanding of palliative care principles before certification."
+  },
+  {
+    question: "When should breakthrough pain medication typically be available for administration?",
+    options: [
+      "Every 6 hours as required",
+      "Every 4 hours as required", 
+      "Every 2-4 hours as required",
+      "Once daily as required"
+    ],
+    correct: 2,
+    principle: "Pain Management Timing",
+    explanation: "Breakthrough pain medication should typically be available every 2-4 hours as required, or up to hourly in severe pain or last days of life."
+  },
+  {
+    question: "Which assessment tool can be used to evaluate spiritual needs in palliative care?",
+    options: [
+      "PQRST",
+      "HOPE",
+      "SPIKES",
+      "MUST"
+    ],
+    correct: 1,
+    principle: "Spiritual Assessment",
+    explanation: "HOPE is a spiritual assessment tool identifying sources of Hope, Organized religion, Personal spirituality/Practices, and Effects on medical care."
+  },
+  {
+    question: "What is the typical onset time for analgesia with immediate-release oral morphine?",
+    options: [
+      "5-10 minutes",
+      "20-30 minutes",
+      "45-60 minutes",
+      "90-120 minutes"
+    ],
+    correct: 1,
+    principle: "Morphine Pharmacokinetics",
+    explanation: "Immediate-release oral morphine typically has an onset of analgesia within 20-30 minutes, with peak effects at 60-90 minutes and duration of 3-6 hours."
+  },
+  {
+    question: "Which of the following represents the correct approach to total pain in palliative care?",
+    options: [
+      "Focus only on physical pain relief",
+      "Address physical, psychological, social, and spiritual dimensions",
+      "Prioritize psychological support over pain medication",
+      "Treat only the primary disease causing pain"
+    ],
+    correct: 1,
+    principle: "Holistic Pain Management",
+    explanation: "Total pain encompasses physical, psychological, social, and spiritual dimensions of suffering, requiring comprehensive multi-professional assessment and intervention."
   }
 ];
