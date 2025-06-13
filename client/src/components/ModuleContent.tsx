@@ -31,15 +31,38 @@ export default function ModuleContent({ moduleId, learnerRole, onBack, onComplet
             <ArrowLeft className="mr-2" size={16} />
             Back to Modules
           </Button>
-          <div className="text-sm text-gray-500">
-            Module {moduleId} of 10
+          <div className="flex items-center gap-4">
+            <div className={`flex items-center px-3 py-1 rounded-full text-sm font-medium ${
+              learnerRole === 'clinician' 
+                ? 'bg-blue-100 text-blue-800' 
+                : 'bg-pink-100 text-pink-800'
+            }`}>
+              {learnerRole === 'clinician' ? (
+                <>
+                  <Stethoscope size={14} className="mr-1" />
+                  Healthcare Professional
+                </>
+              ) : (
+                <>
+                  <Heart size={14} className="mr-1" />
+                  Care Provider
+                </>
+              )}
+            </div>
+            <div className="text-sm text-gray-500">
+              Module {moduleId} of 8
+            </div>
           </div>
         </div>
       </div>
       <div className="p-8">
         <div 
           className="prose prose-lg max-w-none"
-          dangerouslySetInnerHTML={{ __html: module.content }}
+          dangerouslySetInnerHTML={{ 
+            __html: roleModule && (learnerRole === 'clinician' || learnerRole === 'carer') 
+              ? (learnerRole === 'clinician' ? roleModule.clinicianContent : roleModule.carerContent)
+              : module.content 
+          }}
         />
         <div className="mt-8 pt-6 border-t border-gray-200 flex justify-between">
           <Button variant="outline" onClick={onBack}>

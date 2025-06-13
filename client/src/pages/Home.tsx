@@ -32,6 +32,7 @@ export default function Home() {
   
   const {
     learnerName,
+    learnerRole,
     setLearnerName,
     completedModules,
     quizAnswers,
@@ -170,6 +171,7 @@ export default function Home() {
         {currentView === 'module-content' && currentModuleId && (
           <ModuleContent
             moduleId={currentModuleId}
+            learnerRole={learnerRole}
             onBack={handleBackToModules}
             onComplete={handleCompleteModule}
           />
