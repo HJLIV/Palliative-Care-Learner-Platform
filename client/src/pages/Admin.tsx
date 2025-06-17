@@ -6,16 +6,19 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { formatDate } from "@/lib/utils";
-import { Users, BookOpen, Trophy, Calendar, RotateCcw, ArrowLeft, LogOut, Eye, CheckCircle, XCircle } from "lucide-react";
+import { Users, BookOpen, Trophy, Calendar, RotateCcw, ArrowLeft, LogOut, Eye, CheckCircle, XCircle, Download, Award } from "lucide-react";
 import { Link } from "wouter";
 import { type LearningProgress } from "@shared/schema";
 import { quizQuestions } from "@/data/quizQuestions";
 import AdminLogin from "@/components/AdminLogin";
+import CertificateModal from "@/components/CertificateModal";
 
 export default function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [selectedLearner, setSelectedLearner] = useState<LearningProgress | null>(null);
   const [showAssessmentModal, setShowAssessmentModal] = useState(false);
+  const [showCertificateModal, setShowCertificateModal] = useState(false);
+  const [certificateLearner, setCertificateLearner] = useState<{name: string, score: number} | null>(null);
 
   // Check if user is already authenticated from localStorage
   useEffect(() => {
@@ -168,7 +171,7 @@ export default function Admin() {
               <Calendar className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-lg sm:text-2xl font-bold">{Math.round((averageScore / 15) * 100)}%</div>
+              <div className="text-lg sm:text-2xl font-bold">{Math.round((averageScore / 20) * 100)}%</div>
               <p className="text-xs text-muted-foreground">
                 All attempts
               </p>
@@ -275,18 +278,37 @@ export default function Admin() {
                           {progress.createdAt ? formatDate(new Date(progress.createdAt)) : '-'}
                         </TableCell>
                         <TableCell>
-                          <Button 
-                            size="sm" 
-                            variant="outline"
-                            onClick={() => {
-                              setSelectedLearner(progress);
-                              setShowAssessmentModal(true);
-                            }}
-                            className="flex items-center gap-1"
-                          >
-                            <Eye size={14} />
-                            <span className="hidden sm:inline">View</span>
-                          </Button>
+                          <div className="flex gap-1">
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => {
+                                setSelectedLearner(progress);
+                                setShowAssessmentModal(true);
+                              }}
+                              className="flex items-center gap-1"
+                            >
+                              <Eye size={14} />
+                              <span className="hidden sm:inline">View</span>
+                            </Button>
+                            {moduleCount === 8 && isPassed && (
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                onClick={() => {
+                                  setCertificateLearner({
+                                    name: progress.learnerName || 'Anonymous',
+                                    score: Math.round((quizScore / 20) * 100)
+                                  });
+                                  setShowCertificateModal(true);
+                                }}
+                                className="flex items-center gap-1 text-green-600 border-green-300 hover:bg-green-50"
+                              >
+                                <Award size={14} />
+                                <span className="hidden sm:inline">Cert</span>
+                              </Button>
+                            )}
+                          </div>
                         </TableCell>
                       </TableRow>
                     );
@@ -299,48 +321,48 @@ export default function Admin() {
 
         {/* Assessment Details Modal */}
         <Dialog open={showAssessmentModal} onOpenChange={setShowAssessmentModal}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-auto">
-            <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                <Trophy className="w-5 h-5" />
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-auto bg-white">
+            <DialogHeader className="bg-white">
+              <DialogTitle className="flex items-center gap-2 text-gray-900">
+                <Trophy className="w-5 h-5 text-blue-600" />
                 Assessment Details - {selectedLearner?.learnerName}
               </DialogTitle>
             </DialogHeader>
             
             {selectedLearner && (
-              <div className="space-y-6">
+              <div className="space-y-6 bg-white p-4">
                 {/* Summary Section */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <Card>
+                  <Card className="bg-white border border-gray-200">
                     <CardContent className="pt-4">
-                      <div className="text-2xl font-bold text-center">
+                      <div className="text-2xl font-bold text-center text-gray-900">
                         {selectedLearner.quizScore ? Math.round((selectedLearner.quizScore / 20) * 100) : 0}%
                       </div>
-                      <p className="text-sm text-center text-muted-foreground">Final Score</p>
+                      <p className="text-sm text-center text-gray-600">Final Score</p>
                     </CardContent>
                   </Card>
-                  <Card>
+                  <Card className="bg-white border border-gray-200">
                     <CardContent className="pt-4">
-                      <div className="text-2xl font-bold text-center">
+                      <div className="text-2xl font-bold text-center text-gray-900">
                         {selectedLearner.attemptCount || 0}
                       </div>
-                      <p className="text-sm text-center text-muted-foreground">Attempts</p>
+                      <p className="text-sm text-center text-gray-600">Attempts</p>
                     </CardContent>
                   </Card>
-                  <Card>
+                  <Card className="bg-white border border-gray-200">
                     <CardContent className="pt-4">
-                      <div className="text-2xl font-bold text-center capitalize">
+                      <div className="text-2xl font-bold text-center capitalize text-gray-900">
                         {selectedLearner.learnerRole}
                       </div>
-                      <p className="text-sm text-center text-muted-foreground">Role</p>
+                      <p className="text-sm text-center text-gray-600">Role</p>
                     </CardContent>
                   </Card>
                 </div>
 
                 {/* Module Progress */}
-                <Card>
+                <Card className="bg-white border border-gray-200">
                   <CardHeader>
-                    <CardTitle className="text-lg">Module Progress</CardTitle>
+                    <CardTitle className="text-lg text-gray-900">Module Progress</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-4 md:grid-cols-8 gap-2">
@@ -354,7 +376,7 @@ export default function Admin() {
                             }`}>
                               {isCompleted ? <CheckCircle size={16} /> : moduleId}
                             </div>
-                            <p className="text-xs mt-1">Module {moduleId}</p>
+                            <p className="text-xs mt-1 text-gray-700">Module {moduleId}</p>
                           </div>
                         );
                       })}
@@ -364,10 +386,10 @@ export default function Admin() {
 
                 {/* Quiz Questions and Answers */}
                 {selectedLearner.quizAnswers && (selectedLearner.quizAnswers as number[]).length > 0 && (
-                  <Card>
+                  <Card className="bg-white border border-gray-200">
                     <CardHeader>
-                      <CardTitle className="text-lg">Quiz Assessment Results</CardTitle>
-                      <CardDescription>
+                      <CardTitle className="text-lg text-gray-900">Quiz Assessment Results</CardTitle>
+                      <CardDescription className="text-gray-600">
                         Detailed breakdown of quiz performance with questions and answers
                       </CardDescription>
                     </CardHeader>
@@ -378,7 +400,7 @@ export default function Admin() {
                           const isCorrect = userAnswer === question.correct;
                           
                           return (
-                            <div key={index} className="border rounded-lg p-4">
+                            <div key={index} className="border border-gray-200 rounded-lg p-4 bg-white">
                               <div className="flex items-start gap-3">
                                 <div className="flex-shrink-0 mt-1">
                                   {isCorrect ? (
@@ -389,13 +411,13 @@ export default function Admin() {
                                 </div>
                                 <div className="flex-1">
                                   <div className="flex items-center gap-2 mb-2">
-                                    <span className="font-medium text-sm">Question {index + 1}</span>
+                                    <span className="font-medium text-sm text-gray-900">Question {index + 1}</span>
                                     <Badge variant={isCorrect ? "default" : "destructive"}>
                                       {isCorrect ? "Correct" : "Incorrect"}
                                     </Badge>
                                   </div>
                                   
-                                  <p className="text-sm mb-3">{question.question}</p>
+                                  <p className="text-sm mb-3 text-gray-800">{question.question}</p>
                                   
                                   <div className="grid gap-2">
                                     {question.options.map((option, optionIndex) => {
@@ -410,7 +432,7 @@ export default function Admin() {
                                               ? 'bg-green-100 text-green-800 border border-green-300'
                                               : isUserAnswer
                                               ? 'bg-red-100 text-red-800 border border-red-300'
-                                              : 'bg-gray-50 text-gray-700'
+                                              : 'bg-gray-50 text-gray-700 border border-gray-200'
                                           }`}
                                         >
                                           <div className="flex items-center gap-2">
@@ -443,9 +465,9 @@ export default function Admin() {
 
                 {/* No Quiz Taken */}
                 {(!selectedLearner.quizAnswers || (selectedLearner.quizAnswers as number[]).length === 0) && (
-                  <Card>
+                  <Card className="bg-white border border-gray-200">
                     <CardContent className="pt-6">
-                      <div className="text-center text-muted-foreground">
+                      <div className="text-center text-gray-500">
                         <BookOpen className="w-12 h-12 mx-auto mb-2 opacity-50" />
                         <p>This learner has not taken the assessment yet.</p>
                       </div>
@@ -456,6 +478,19 @@ export default function Admin() {
             )}
           </DialogContent>
         </Dialog>
+
+        {/* Certificate Modal */}
+        {certificateLearner && (
+          <CertificateModal
+            isOpen={showCertificateModal}
+            onClose={() => {
+              setShowCertificateModal(false);
+              setCertificateLearner(null);
+            }}
+            learnerName={certificateLearner.name}
+            score={certificateLearner.score}
+          />
+        )}
       </div>
     </div>
   );
