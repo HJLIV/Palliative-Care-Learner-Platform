@@ -1,12 +1,15 @@
 import { modules } from "@/data/modules";
 import { Check } from "lucide-react";
+import AudioPlayer from "@/components/AudioPlayer";
+import MandatoryAudioPlayer from "@/components/MandatoryAudioPlayer";
 
 interface ProgressSectionProps {
   completedModules: number[];
   overallProgress: number;
+  learnerRole: 'clinician' | 'carer';
 }
 
-export default function ProgressSection({ completedModules, overallProgress }: ProgressSectionProps) {
+export default function ProgressSection({ completedModules, overallProgress, learnerRole }: ProgressSectionProps) {
   return (
     <div className="mb-4 sm:mb-6 lg:mb-8">
       <div className="bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6 border border-gray-200">
@@ -52,6 +55,23 @@ export default function ProgressSection({ completedModules, overallProgress }: P
               </div>
             );
           })}
+        </div>
+        
+        {/* Audio Content Section */}
+        <div className="mt-6 pt-6 border-t border-gray-200">
+          <h4 className="text-lg font-semibold text-gray-900 mb-4">Training Audio Content</h4>
+          <div className="space-y-4">
+            <MandatoryAudioPlayer 
+              role={learnerRole}
+              title="Nurse Supportive Care Guide"
+              description={`Required listening for ${learnerRole === 'clinician' ? 'healthcare professionals' : 'care providers'}`}
+            />
+            
+            <AudioPlayer 
+              title="Compassionate Nursing: Guiding Palliative and End-of-Life Care"
+              description="Optional audio guide to enhance your learning experience"
+            />
+          </div>
         </div>
       </div>
     </div>

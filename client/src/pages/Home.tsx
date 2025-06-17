@@ -167,6 +167,7 @@ export default function Home() {
             <ProgressSection 
               completedModules={completedModules}
               overallProgress={overallProgress}
+              learnerRole={learnerRole}
             />
             <ModulesGrid 
               completedModules={completedModules}

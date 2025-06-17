@@ -109,8 +109,8 @@ The application is configured for Replit deployment with:
 ## Recent Changes
 
 - June 17, 2025: Added audio player components for enhanced learning experience
-- June 17, 2025: Removed audio players from landing page per user request
-- June 17, 2025: Positioned audio players in training modules after content, with mandatory audio first
+- June 17, 2025: Removed audio players from landing page and training modules per user request
+- June 17, 2025: Positioned audio players on "Your Learning Progress" page for one-time listening
 - June 17, 2025: Updated database schema to track mandatory audio completion
 - June 17, 2025: Integrated audio completion tracking with progress system
 
