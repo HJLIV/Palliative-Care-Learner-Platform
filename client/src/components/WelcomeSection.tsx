@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GraduationCap, Play, Check, Stethoscope, Heart } from "lucide-react";
 import livawareLogo from "@/assets/livaware-logo.png";
+import AudioPlayer from "@/components/AudioPlayer";
 
 interface WelcomeSectionProps {
   onStartLearning: (name: string, role: 'clinician' | 'carer') => void;
@@ -38,6 +39,8 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
           <p className="text-sm sm:text-base lg:text-lg text-gray-600 mb-4 sm:mb-6 max-w-3xl mx-auto px-2">
             Comprehensive training in palliative and end of life care principles. Master evidence-based approaches to pain management, symptom control, advance care planning, and compassionate care delivery.
           </p>
+          
+          <AudioPlayer />
           
           <div className="mb-4 sm:mb-6 max-w-2xl mx-auto">
             <p className="text-sm font-medium text-gray-800 mb-3">Select your role:</p>
