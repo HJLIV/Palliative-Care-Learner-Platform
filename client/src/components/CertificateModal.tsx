@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Heart, IdCard, Download, X } from "lucide-react";
+import { Download, X } from "lucide-react";
 import livawareLogo from "@/assets/livaware-logo.png";
 import livaware_marque from "@/assets/livaware-marque.svg";
 
@@ -27,27 +27,60 @@ export default function CertificateModal({ isOpen, onClose, learnerName, score }
         unit: 'mm',
         format: 'a4'
       });
+
+      // Set background gradient effect with rectangles
+      pdf.setFillColor(240, 248, 255); // Light blue background
+      pdf.rect(0, 0, 297, 210, 'F');
       
-      // IdCard content
-      pdf.setFontSize(24);
-      pdf.setTextColor(25, 118, 210); // Blue color
-      pdf.text('Palliative Care Training Platform', 148, 40, { align: 'center' });
+      // Header decoration
+      pdf.setFillColor(37, 99, 235); // Blue header
+      pdf.rect(0, 0, 297, 35, 'F');
       
+      // White title area
+      pdf.setFillColor(255, 255, 255);
+      pdf.roundedRect(20, 10, 257, 15, 3, 3, 'F');
+      
+      // Certificate border
+      pdf.setDrawColor(37, 99, 235);
+      pdf.setLineWidth(0.5);
+      pdf.roundedRect(10, 45, 277, 155, 5, 5, 'S');
+      
+      // Inner decorative border
+      pdf.setDrawColor(147, 197, 253);
+      pdf.setLineWidth(0.3);
+      pdf.roundedRect(15, 50, 267, 145, 3, 3, 'S');
+
+      // Title
       pdf.setFontSize(18);
-      pdf.setTextColor(100, 100, 100);
-      pdf.text('Certificate of Completion', 148, 55, { align: 'center' });
+      pdf.setTextColor(255, 255, 255);
+      pdf.text('LIVAWARE TRAINING CERTIFICATION', 148, 20, { align: 'center' });
       
+      // Certificate header
+      pdf.setFontSize(32);
+      pdf.setTextColor(37, 99, 235);
+      pdf.text('Certificate of Completion', 148, 75, { align: 'center' });
+      
+      // Decorative line
+      pdf.setDrawColor(37, 99, 235);
+      pdf.setLineWidth(1);
+      pdf.line(80, 85, 217, 85);
+      
+      // Achievement statement
+      pdf.setFontSize(16);
+      pdf.setTextColor(75, 85, 99);
+      pdf.text('This certifies that', 148, 105, { align: 'center' });
+      
+      // Learner name with decorative background
+      pdf.setFillColor(254, 249, 195); // Light yellow background for name
+      pdf.roundedRect(70, 112, 157, 15, 2, 2, 'F');
+      pdf.setFontSize(24);
+      pdf.setTextColor(37, 99, 235);
+      pdf.text(learnerName, 148, 122, { align: 'center' });
+      
+      // Achievement details
       pdf.setFontSize(14);
-      pdf.setTextColor(80, 80, 80);
-      pdf.text('This certifies that', 148, 80, { align: 'center' });
-      
-      pdf.setFontSize(28);
-      pdf.setTextColor(50, 50, 50);
-      pdf.text(learnerName, 148, 100, { align: 'center' });
-      
-      pdf.setFontSize(14);
-      pdf.setTextColor(80, 80, 80);
-      pdf.text('has successfully completed the', 148, 120, { align: 'center' });
+      pdf.setTextColor(75, 85, 99);
+      pdf.text('has successfully completed the comprehensive', 148, 140, { align: 'center' });
       
       pdf.setFontSize(18);
       pdf.setTextColor(37, 99, 235);
