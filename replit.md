@@ -112,6 +112,7 @@ The application is configured for Replit deployment with:
 - June 17, 2025: Added mandatory audio player component with "Nurse Supportive Care Guide" required for both clinician and carer roles
 - June 17, 2025: Updated database schema to track mandatory audio completion
 - June 17, 2025: Integrated audio completion tracking with progress system
+- June 17, 2025: Added both audio players to all training modules for enhanced learning experience
 
 ## Changelog
 

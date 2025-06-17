@@ -2,6 +2,8 @@ import { modules } from "@/data/modules";
 import { roleModules } from "@/data/roleSpecificModules";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Check, Stethoscope, Heart } from "lucide-react";
+import AudioPlayer from "@/components/AudioPlayer";
+import MandatoryAudioPlayer from "@/components/MandatoryAudioPlayer";
 
 interface ModuleContentProps {
   moduleId: number;
@@ -58,6 +60,20 @@ export default function ModuleContent({ moduleId, learnerRole, onBack, onComplet
         </div>
       </div>
       <div className="p-4 sm:p-6 lg:p-8">
+        {/* Audio Players Section */}
+        <div className="mb-6 space-y-4">
+          <AudioPlayer 
+            title="Compassionate Nursing: Guiding Palliative and End-of-Life Care"
+            description="Optional audio guide to enhance your learning experience"
+          />
+          
+          <MandatoryAudioPlayer 
+            role={learnerRole}
+            title="Nurse Supportive Care Guide"
+            description={`Required audio for ${learnerRole === 'clinician' ? 'healthcare professionals' : 'care providers'} - Module ${moduleId}`}
+          />
+        </div>
+
         <div 
           className="prose prose-sm sm:prose-base lg:prose-lg max-w-none"
           dangerouslySetInnerHTML={{ 
