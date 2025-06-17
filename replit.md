@@ -106,10 +106,18 @@ The application is configured for Replit deployment with:
 - Local storage caching for offline progress
 - Responsive design for mobile compatibility
 
+## Recent Changes
+
+- June 17, 2025: Added streamlined audio player to landing page for optional "Compassionate Nursing" guide
+- June 17, 2025: Added mandatory audio player component with "Nurse Supportive Care Guide" required for both clinician and carer roles
+- June 17, 2025: Updated database schema to track mandatory audio completion
+- June 17, 2025: Integrated audio completion tracking with progress system
+
 ## Changelog
 
 Changelog:
 - June 17, 2025. Initial setup
+- June 17, 2025. Added audio players for enhanced learning experience
 
 ## User Preferences
 
