@@ -204,19 +204,24 @@ export default function Admin() {
                     const completedModules = (progress.completedModules as number[]) || [];
                     const moduleCount = completedModules.length;
                     const quizScore = progress.quizScore || 0;
-                    const isPassed = quizScore >= 13;
+                    const isPassed = quizScore >= 16; // 80% of 20 questions
                     const attemptCount = progress.attemptCount || 0;
                     
                     return (
                       <TableRow key={progress.id}>
                         <TableCell className="font-medium">
-                          {progress.learnerName}
+                          <div className="flex flex-col">
+                            <span className="text-sm font-semibold">{progress.learnerName || 'Anonymous'}</span>
+                            <Badge variant="secondary" className="text-xs w-fit mt-1 capitalize">
+                              {progress.learnerRole}
+                            </Badge>
+                          </div>
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">
-                            <span>{moduleCount}/10</span>
-                            {moduleCount === 10 && (
-                              <Badge variant="secondary" className="text-xs">
+                            <span className="text-sm">{moduleCount}/8</span>
+                            {moduleCount === 8 && (
+                              <Badge variant="outline" className="text-green-600 border-green-600 text-xs">
                                 Complete
                               </Badge>
                             )}
@@ -226,7 +231,7 @@ export default function Admin() {
                           <div className="flex items-center gap-2">
                             {progress.quizScore ? (
                               <>
-                                <span>{Math.round((quizScore / 15) * 100)}%</span>
+                                <span>{Math.round((quizScore / 20) * 100)}%</span>
                                 <Badge variant={isPassed ? "default" : "destructive"} className="text-xs">
                                   {isPassed ? "Passed" : "Failed"}
                                 </Badge>
@@ -236,7 +241,7 @@ export default function Admin() {
                             )}
                           </div>
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="hidden sm:table-cell">
                           <div className="flex items-center gap-2">
                             <span>{attemptCount}</span>
                             {attemptCount > 1 && (
@@ -244,7 +249,7 @@ export default function Admin() {
                             )}
                           </div>
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="hidden md:table-cell">
                           {progress.lastAttemptDate ? (
                             formatDate(new Date(progress.lastAttemptDate))
                           ) : (
@@ -266,11 +271,22 @@ export default function Admin() {
                             </Badge>
                           )}
                         </TableCell>
-                        <TableCell className="text-sm text-muted-foreground">
-                          {progress.createdAt ? formatDate(new Date(progress.createdAt)) : 'Unknown'}
+                        <TableCell className="hidden lg:table-cell">
+                          {progress.createdAt ? formatDate(new Date(progress.createdAt)) : '-'}
                         </TableCell>
-                        <TableCell className="text-sm text-muted-foreground">
-                          {progress.updatedAt ? formatDate(new Date(progress.updatedAt)) : 'Unknown'}
+                        <TableCell>
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => {
+                              setSelectedLearner(progress);
+                              setShowAssessmentModal(true);
+                            }}
+                            className="flex items-center gap-1"
+                          >
+                            <Eye size={14} />
+                            <span className="hidden sm:inline">View</span>
+                          </Button>
                         </TableCell>
                       </TableRow>
                     );
