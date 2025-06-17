@@ -8,9 +8,11 @@ import MandatoryAudioPlayer from "@/components/MandatoryAudioPlayer";
 
 interface WelcomeSectionProps {
   onStartLearning: (name: string, role: 'clinician' | 'carer') => void;
+  onCompleteMandatoryAudio?: () => void;
+  mandatoryAudioCompleted?: boolean;
 }
 
-export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps) {
+export default function WelcomeSection({ onStartLearning, onCompleteMandatoryAudio, mandatoryAudioCompleted }: WelcomeSectionProps) {
   const [name, setName] = useState("");
   const [selectedRole, setSelectedRole] = useState<'clinician' | 'carer' | null>(null);
 
@@ -149,6 +151,7 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
                 role={selectedRole}
                 title="Nurse Supportive Care Guide"
                 description="Required listening before starting your training modules"
+                onComplete={onCompleteMandatoryAudio}
               />
             </>
           )}

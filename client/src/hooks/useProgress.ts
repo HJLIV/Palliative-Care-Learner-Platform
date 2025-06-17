@@ -135,9 +135,30 @@ export function useProgress() {
       completedModules,
       quizAnswers: newAnswers,
       currentQuestion,
-      quizScore: score
+      quizScore: score,
+      mandatoryAudioCompleted
     };
     saveToLocalStorage(progress);
+  };
+
+  const completeMandatoryAudio = () => {
+    setMandatoryAudioCompleted(true);
+    const progress = {
+      learnerName,
+      learnerRole,
+      completedModules,
+      quizAnswers,
+      currentQuestion,
+      quizScore: score,
+      mandatoryAudioCompleted: true
+    };
+    saveToLocalStorage(progress);
+    progressMutation.mutate(progress);
+    
+    toast({
+      title: "Audio Complete!",
+      description: "You can now proceed with the training modules.",
+    });
   };
 
   const nextQuestion = () => {
@@ -219,12 +240,14 @@ export function useProgress() {
     quizAnswers,
     currentQuestion,
     score,
+    mandatoryAudioCompleted,
     completeModule,
     startQuiz,
     answerQuestion,
     nextQuestion,
     previousQuestion,
     finishQuiz,
+    completeMandatoryAudio,
     overallProgress,
     isLoading: progressMutation.isPending
   };

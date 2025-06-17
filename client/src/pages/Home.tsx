@@ -38,12 +38,14 @@ export default function Home() {
     quizAnswers,
     currentQuestion,
     score,
+    mandatoryAudioCompleted,
     completeModule,
     startQuiz,
     answerQuestion,
     nextQuestion,
     previousQuestion,
     finishQuiz,
+    completeMandatoryAudio,
     overallProgress
   } = useProgress();
 
