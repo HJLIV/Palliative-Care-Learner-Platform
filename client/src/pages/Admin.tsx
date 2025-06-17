@@ -4,14 +4,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { formatDate } from "@/lib/utils";
-import { Users, BookOpen, Trophy, Calendar, RotateCcw, ArrowLeft, LogOut } from "lucide-react";
+import { Users, BookOpen, Trophy, Calendar, RotateCcw, ArrowLeft, LogOut, Eye, CheckCircle, XCircle } from "lucide-react";
 import { Link } from "wouter";
 import { type LearningProgress } from "@shared/schema";
+import { quizQuestions } from "@/data/quizQuestions";
 import AdminLogin from "@/components/AdminLogin";
 
 export default function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [selectedLearner, setSelectedLearner] = useState<LearningProgress | null>(null);
+  const [showAssessmentModal, setShowAssessmentModal] = useState(false);
 
   // Check if user is already authenticated from localStorage
   useEffect(() => {
@@ -192,6 +196,7 @@ export default function Admin() {
                     <TableHead className="min-w-[100px] hidden md:table-cell">Last Attempt</TableHead>
                     <TableHead className="min-w-[80px]">Status</TableHead>
                     <TableHead className="min-w-[80px] hidden lg:table-cell">Started</TableHead>
+                    <TableHead className="min-w-[100px]">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -275,6 +280,166 @@ export default function Admin() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Assessment Details Modal */}
+        <Dialog open={showAssessmentModal} onOpenChange={setShowAssessmentModal}>
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <Trophy className="w-5 h-5" />
+                Assessment Details - {selectedLearner?.learnerName}
+              </DialogTitle>
+            </DialogHeader>
+            
+            {selectedLearner && (
+              <div className="space-y-6">
+                {/* Summary Section */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <Card>
+                    <CardContent className="pt-4">
+                      <div className="text-2xl font-bold text-center">
+                        {selectedLearner.quizScore ? Math.round((selectedLearner.quizScore / 20) * 100) : 0}%
+                      </div>
+                      <p className="text-sm text-center text-muted-foreground">Final Score</p>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardContent className="pt-4">
+                      <div className="text-2xl font-bold text-center">
+                        {selectedLearner.attemptCount || 0}
+                      </div>
+                      <p className="text-sm text-center text-muted-foreground">Attempts</p>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardContent className="pt-4">
+                      <div className="text-2xl font-bold text-center capitalize">
+                        {selectedLearner.learnerRole}
+                      </div>
+                      <p className="text-sm text-center text-muted-foreground">Role</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Module Progress */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Module Progress</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-4 md:grid-cols-8 gap-2">
+                      {Array.from({ length: 8 }, (_, i) => {
+                        const moduleId = i + 1;
+                        const isCompleted = (selectedLearner.completedModules as number[] || []).includes(moduleId);
+                        return (
+                          <div key={moduleId} className="text-center">
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium ${
+                              isCompleted ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-600'
+                            }`}>
+                              {isCompleted ? <CheckCircle size={16} /> : moduleId}
+                            </div>
+                            <p className="text-xs mt-1">Module {moduleId}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Quiz Questions and Answers */}
+                {selectedLearner.quizAnswers && (selectedLearner.quizAnswers as number[]).length > 0 && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Quiz Assessment Results</CardTitle>
+                      <CardDescription>
+                        Detailed breakdown of quiz performance with questions and answers
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        {quizQuestions.map((question, index) => {
+                          const userAnswer = (selectedLearner.quizAnswers as number[])[index];
+                          const isCorrect = userAnswer === question.correct;
+                          
+                          return (
+                            <div key={index} className="border rounded-lg p-4">
+                              <div className="flex items-start gap-3">
+                                <div className="flex-shrink-0 mt-1">
+                                  {isCorrect ? (
+                                    <CheckCircle className="w-5 h-5 text-green-500" />
+                                  ) : (
+                                    <XCircle className="w-5 h-5 text-red-500" />
+                                  )}
+                                </div>
+                                <div className="flex-1">
+                                  <div className="flex items-center gap-2 mb-2">
+                                    <span className="font-medium text-sm">Question {index + 1}</span>
+                                    <Badge variant={isCorrect ? "default" : "destructive"}>
+                                      {isCorrect ? "Correct" : "Incorrect"}
+                                    </Badge>
+                                  </div>
+                                  
+                                  <p className="text-sm mb-3">{question.question}</p>
+                                  
+                                  <div className="grid gap-2">
+                                    {question.options.map((option, optionIndex) => {
+                                      const isUserAnswer = userAnswer === optionIndex;
+                                      const isCorrectAnswer = question.correct === optionIndex;
+                                      
+                                      return (
+                                        <div
+                                          key={optionIndex}
+                                          className={`p-2 rounded text-sm ${
+                                            isCorrectAnswer
+                                              ? 'bg-green-100 text-green-800 border border-green-300'
+                                              : isUserAnswer
+                                              ? 'bg-red-100 text-red-800 border border-red-300'
+                                              : 'bg-gray-50 text-gray-700'
+                                          }`}
+                                        >
+                                          <div className="flex items-center gap-2">
+                                            <span className="font-medium">{String.fromCharCode(65 + optionIndex)}.</span>
+                                            <span>{option}</span>
+                                            {isCorrectAnswer && <CheckCircle size={14} className="text-green-600" />}
+                                            {isUserAnswer && !isCorrectAnswer && <XCircle size={14} className="text-red-600" />}
+                                          </div>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                  
+                                  {!isCorrect && (
+                                    <div className="mt-3 p-3 bg-blue-50 rounded border border-blue-200">
+                                      <p className="text-sm text-blue-800">
+                                        <strong>Explanation:</strong> {question.explanation}
+                                      </p>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* No Quiz Taken */}
+                {(!selectedLearner.quizAnswers || (selectedLearner.quizAnswers as number[]).length === 0) && (
+                  <Card>
+                    <CardContent className="pt-6">
+                      <div className="text-center text-muted-foreground">
+                        <BookOpen className="w-12 h-12 mx-auto mb-2 opacity-50" />
+                        <p>This learner has not taken the assessment yet.</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );

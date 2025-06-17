@@ -108,11 +108,11 @@ The application is configured for Replit deployment with:
 
 ## Recent Changes
 
-- June 17, 2025: Moved long "Compassionate Nursing" audio back to landing page
-- June 17, 2025: Kept only mandatory "Nurse Supportive Care Guide" on progress page
-- June 17, 2025: Enhanced certificate design with unique layout and proper PDF generation
+- June 17, 2025: Enhanced admin dashboard with detailed assessment viewing
+- June 17, 2025: Added quiz questions and answers display for each learner
+- June 17, 2025: Added module progress visualization in admin panel
+- June 17, 2025: Improved certificate design with unique layout and proper PDF generation
 - June 17, 2025: Admin password is "Admin123" for accessing admin dashboard
-- June 17, 2025: Fixed certificate modal with downloadable PDF functionality
 
 ## Changelog
 
