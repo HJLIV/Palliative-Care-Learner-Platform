@@ -108,11 +108,11 @@ The application is configured for Replit deployment with:
 
 ## Recent Changes
 
-- June 17, 2025: Added audio player components for enhanced learning experience
-- June 17, 2025: Removed audio players from landing page and training modules per user request
-- June 17, 2025: Positioned audio players on "Your Learning Progress" page for one-time listening
-- June 17, 2025: Updated database schema to track mandatory audio completion
-- June 17, 2025: Integrated audio completion tracking with progress system
+- June 17, 2025: Moved long "Compassionate Nursing" audio back to landing page
+- June 17, 2025: Kept only mandatory "Nurse Supportive Care Guide" on progress page
+- June 17, 2025: Enhanced certificate design with unique layout and proper PDF generation
+- June 17, 2025: Admin password is "Admin123" for accessing admin dashboard
+- June 17, 2025: Fixed certificate modal with downloadable PDF functionality
 
 ## Changelog
 

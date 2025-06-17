@@ -66,11 +66,6 @@ export default function ProgressSection({ completedModules, overallProgress, lea
               title="Nurse Supportive Care Guide"
               description={`Required listening for ${learnerRole === 'clinician' ? 'healthcare professionals' : 'care providers'}`}
             />
-            
-            <AudioPlayer 
-              title="Compassionate Nursing: Guiding Palliative and End-of-Life Care"
-              description="Optional audio guide to enhance your learning experience"
-            />
           </div>
         </div>
       </div>
