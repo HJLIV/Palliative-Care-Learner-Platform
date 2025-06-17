@@ -159,11 +159,7 @@ export default function Home() {
       {/* Main Container */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
         {currentView === 'welcome' && (
-          <WelcomeSection 
-            onStartLearning={handleStartLearning}
-            onCompleteMandatoryAudio={completeMandatoryAudio}
-            mandatoryAudioCompleted={mandatoryAudioCompleted}
-          />
+          <WelcomeSection onStartLearning={handleStartLearning} />
         )}
 
         {currentView === 'modules' && (

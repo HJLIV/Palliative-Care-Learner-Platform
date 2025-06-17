@@ -108,11 +108,11 @@ The application is configured for Replit deployment with:
 
 ## Recent Changes
 
-- June 17, 2025: Added streamlined audio player to landing page for optional "Compassionate Nursing" guide
-- June 17, 2025: Added mandatory audio player component with "Nurse Supportive Care Guide" required for both clinician and carer roles
+- June 17, 2025: Added audio player components for enhanced learning experience
+- June 17, 2025: Removed audio players from landing page per user request
+- June 17, 2025: Positioned audio players in training modules after content, with mandatory audio first
 - June 17, 2025: Updated database schema to track mandatory audio completion
 - June 17, 2025: Integrated audio completion tracking with progress system
-- June 17, 2025: Added both audio players to all training modules for enhanced learning experience
 
 ## Changelog
 

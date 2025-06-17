@@ -3,16 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GraduationCap, Play, Check, Stethoscope, Heart } from "lucide-react";
 import livawareLogo from "@/assets/livaware-logo.png";
-import AudioPlayer from "@/components/AudioPlayer";
-import MandatoryAudioPlayer from "@/components/MandatoryAudioPlayer";
 
 interface WelcomeSectionProps {
   onStartLearning: (name: string, role: 'clinician' | 'carer') => void;
-  onCompleteMandatoryAudio?: () => void;
-  mandatoryAudioCompleted?: boolean;
 }
 
-export default function WelcomeSection({ onStartLearning, onCompleteMandatoryAudio, mandatoryAudioCompleted }: WelcomeSectionProps) {
+export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps) {
   const [name, setName] = useState("");
   const [selectedRole, setSelectedRole] = useState<'clinician' | 'carer' | null>(null);
 
@@ -42,8 +38,6 @@ export default function WelcomeSection({ onStartLearning, onCompleteMandatoryAud
           <p className="text-sm sm:text-base lg:text-lg text-gray-600 mb-4 sm:mb-6 max-w-3xl mx-auto px-2">
             Comprehensive training in palliative and end of life care principles. Master evidence-based approaches to pain management, symptom control, advance care planning, and compassionate care delivery.
           </p>
-          
-          <AudioPlayer />
           
           <div className="mb-4 sm:mb-6 max-w-2xl mx-auto">
             <p className="text-sm font-medium text-gray-800 mb-3">Select your role:</p>
@@ -91,69 +85,60 @@ export default function WelcomeSection({ onStartLearning, onCompleteMandatoryAud
           </div>
           
           {selectedRole && (
-            <>
-              <div className="bg-blue-50 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6">
-                <p className="text-xs sm:text-sm text-blue-800 font-medium mb-3">
-                  {selectedRole === 'clinician' ? 'Clinical learning objectives:' : 'Care learning objectives:'}
-                </p>
-                <ul className="text-xs sm:text-sm text-blue-700 space-y-1 text-left max-w-2xl mx-auto">
-                  {selectedRole === 'clinician' ? (
-                    <>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Advanced pain assessment and pharmacological management</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Clinical decision-making and prescribing protocols</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Legal frameworks and ethical considerations</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Complex symptom management and anticipatory prescribing</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Leadership in multidisciplinary team care</span>
-                      </li>
-                    </>
-                  ) : (
-                    <>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Recognising and responding to comfort needs</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Practical pain relief and comfort measures</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Communication with families and loved ones</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Understanding when to seek professional help</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                        <span>Emotional support and self-care strategies</span>
-                      </li>
-                    </>
-                  )}
-                </ul>
-              </div>
-              
-              <MandatoryAudioPlayer 
-                role={selectedRole}
-                title="Nurse Supportive Care Guide"
-                description="Required listening before starting your training modules"
-                onComplete={onCompleteMandatoryAudio}
-              />
-            </>
+            <div className="bg-blue-50 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6">
+              <p className="text-xs sm:text-sm text-blue-800 font-medium mb-3">
+                {selectedRole === 'clinician' ? 'Clinical learning objectives:' : 'Care learning objectives:'}
+              </p>
+              <ul className="text-xs sm:text-sm text-blue-700 space-y-1 text-left max-w-2xl mx-auto">
+                {selectedRole === 'clinician' ? (
+                  <>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Advanced pain assessment and pharmacological management</span>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Clinical decision-making and prescribing protocols</span>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Legal frameworks and ethical considerations</span>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Complex symptom management and anticipatory prescribing</span>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Leadership in multidisciplinary team care</span>
+                    </li>
+                  </>
+                ) : (
+                  <>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Recognising and responding to comfort needs</span>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Practical pain relief and comfort measures</span>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Communication with families and loved ones</span>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Understanding when to seek professional help</span>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
+                      <span>Emotional support and self-care strategies</span>
+                    </li>
+                  </>
+                )}
+              </ul>
+            </div>
           )}
           
           <div className="flex flex-col gap-3 sm:gap-4 justify-center items-center max-w-md mx-auto">
