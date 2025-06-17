@@ -20,6 +20,7 @@ export const learningProgress = pgTable("learning_progress", {
   lastAttemptDate: timestamp("last_attempt_date"),
   wrongAnswers: jsonb("wrong_answers").notNull().default('[]'),
   passedQuiz: boolean("passed_quiz").default(false),
+  mandatoryAudioCompleted: boolean("mandatory_audio_completed").default(false),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

@@ -11,6 +11,7 @@ interface LearningProgress {
   quizAnswers: number[];
   currentQuestion: number;
   quizScore?: number;
+  mandatoryAudioCompleted?: boolean;
 }
 
 export function useProgress() {
@@ -20,6 +21,7 @@ export function useProgress() {
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
+  const [mandatoryAudioCompleted, setMandatoryAudioCompleted] = useState(false);
   
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -36,6 +38,7 @@ export function useProgress() {
         setQuizAnswers(progress.quizAnswers || []);
         setCurrentQuestion(progress.currentQuestion || 0);
         setScore(progress.quizScore || 0);
+        setMandatoryAudioCompleted(progress.mandatoryAudioCompleted || false);
       } catch (error) {
         console.error('Failed to load progress from localStorage:', error);
       }
