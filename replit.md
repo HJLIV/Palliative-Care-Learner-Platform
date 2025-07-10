@@ -121,9 +121,11 @@ The application is configured for Replit deployment with:
 
 ## Changelog
 
-Changelog:
-- June 17, 2025. Initial setup
-- June 17, 2025. Added audio players for enhanced learning experience
+- June 17, 2025: Initial setup
+- June 17, 2025: Added audio players for enhanced learning experience  
+- January 10, 2025: Enhanced content with nursing-focused approach and Macmillan-style guidance
+- January 10, 2025: Implemented AI-powered content generation with dual model validation
+- January 10, 2025: Ready for deployment with cleared training data and verified PDF generation
 
 ## User Preferences
 
