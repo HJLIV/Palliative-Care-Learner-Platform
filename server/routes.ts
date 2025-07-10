@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertLearningProgressSchema } from "@shared/schema";
 import { z } from "zod";
+import { enhanceContentWithAI, enhanceQuizQuestions } from "./ai-content-generator";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get learning progress for a learner
@@ -91,6 +92,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Attempt count incremented successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to increment attempt count" });
+    }
+  });
+
+  // AI Content Enhancement endpoints
+  app.post("/api/enhance-content", async (req, res) => {
+    try {
+      const { originalContent, targetAudience, module, style } = req.body;
+      
+      if (!originalContent || !targetAudience || !module) {
+        return res.status(400).json({ message: "Missing required fields" });
+      }
+
+      const enhanced = await enhanceContentWithAI({
+        originalContent,
+        targetAudience,
+        module,
+        style: style || 'macmillan'
+      });
+
+      res.json(enhanced);
+    } catch (error) {
+      console.error('Content enhancement error:', error);
+      res.status(500).json({ message: "Failed to enhance content", error: error.message });
+    }
+  });
+
+  app.post("/api/enhance-quiz", async (req, res) => {
+    try {
+      const { questions } = req.body;
+      
+      if (!questions || !Array.isArray(questions)) {
+        return res.status(400).json({ message: "Invalid questions data" });
+      }
+
+      const enhanced = await enhanceQuizQuestions(questions);
+      res.json({ questions: enhanced });
+    } catch (error) {
+      console.error('Quiz enhancement error:', error);
+      res.status(500).json({ message: "Failed to enhance quiz questions", error: error.message });
     }
   });
 

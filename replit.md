@@ -108,6 +108,11 @@ The application is configured for Replit deployment with:
 
 ## Recent Changes
 
+- January 10, 2025: Enhanced content to be more nursing-focused and Macmillan-style using AI models
+- January 10, 2025: Implemented dual AI content generation using both Anthropic Claude and OpenAI GPT-4o
+- January 10, 2025: Updated End of Life Care and Pain Management modules with nursing-specific approaches
+- January 10, 2025: Added comprehensive nursing assessment frameworks (COMFORT and NOURISH models)
+- January 10, 2025: Enhanced carer content with practical, compassionate guidance following Macmillan approach
 - June 17, 2025: Enhanced admin dashboard with detailed assessment viewing
 - June 17, 2025: Added quiz questions and answers display for each learner
 - June 17, 2025: Added module progress visualization in admin panel
