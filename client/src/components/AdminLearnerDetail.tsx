@@ -10,6 +10,9 @@ interface AdminLearnerDetailProps {
 }
 
 export default memo(function AdminLearnerDetail({ learner }: AdminLearnerDetailProps) {
+  const quizAnswers: number[] = Array.isArray(learner.quizAnswers) ? learner.quizAnswers as number[] : [];
+  const completedModules: number[] = Array.isArray(learner.completedModules) ? learner.completedModules as number[] : [];
+
   return (
     <div className="space-y-6 bg-white p-4">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -47,7 +50,7 @@ export default memo(function AdminLearnerDetail({ learner }: AdminLearnerDetailP
           <div className="grid grid-cols-4 md:grid-cols-8 gap-2">
             {Array.from({ length: 8 }, (_, i) => {
               const moduleId = i + 1;
-              const isCompleted = (learner.completedModules as number[] || []).includes(moduleId);
+              const isCompleted = completedModules.includes(moduleId);
               return (
                 <div key={moduleId} className="text-center">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium ${
@@ -63,7 +66,7 @@ export default memo(function AdminLearnerDetail({ learner }: AdminLearnerDetailP
         </CardContent>
       </Card>
 
-      {learner.quizAnswers && Array.isArray(learner.quizAnswers) && (learner.quizAnswers as number[]).length > 0 && (
+      {quizAnswers.length > 0 && (
         <Card className="bg-white border border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg text-gray-900">Quiz Assessment Results</CardTitle>
@@ -74,7 +77,7 @@ export default memo(function AdminLearnerDetail({ learner }: AdminLearnerDetailP
           <CardContent>
             <div className="space-y-4">
               {quizQuestions.map((question, index) => {
-                const userAnswer = (learner.quizAnswers as number[])[index];
+                const userAnswer = quizAnswers[index];
                 const isCorrect = userAnswer === question.correct;
                 
                 return (
@@ -141,7 +144,7 @@ export default memo(function AdminLearnerDetail({ learner }: AdminLearnerDetailP
         </Card>
       )}
 
-      {(!learner.quizAnswers || !Array.isArray(learner.quizAnswers) || (learner.quizAnswers as number[]).length === 0) && (
+      {quizAnswers.length === 0 && (
         <Card className="bg-white border border-gray-200">
           <CardContent className="pt-6">
             <div className="text-center text-gray-500">

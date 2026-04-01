@@ -30,7 +30,7 @@ export default memo(function AdminLearnerTable({ progressData, onViewLearner, on
         </TableHeader>
         <TableBody>
           {progressData.map((progress) => {
-            const completedModules = (progress.completedModules as number[]) || [];
+            const completedModules: number[] = Array.isArray(progress.completedModules) ? progress.completedModules as number[] : [];
             const moduleCount = completedModules.length;
             const quizScore = progress.quizScore || 0;
             const isPassed = quizScore >= 16;
