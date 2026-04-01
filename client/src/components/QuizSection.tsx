@@ -61,7 +61,8 @@ export default function QuizSection({
   const answeredCount = answers.filter(a => a !== undefined && a !== null).length + (selectedAnswer !== null && answers[currentQuestion] === undefined ? 1 : 0);
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-100/80 overflow-hidden relative">
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-400" />
       <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-4">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
@@ -106,7 +107,7 @@ export default function QuizSection({
                 key={index}
                 type="button"
                 onClick={() => setSelectedAnswer(index)}
-                className={`w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all duration-150 ${
+                className={`w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all duration-150 btn-press ${
                   isSelected
                     ? 'border-teal-500 bg-teal-50/50 shadow-sm shadow-teal-500/10'
                     : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50/50'
@@ -145,7 +146,7 @@ export default function QuizSection({
           </Button>
           <Button 
             onClick={handleNext} 
-            className="bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-600/20 px-6 rounded-lg"
+            className="bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-600/20 px-6 rounded-lg btn-press"
           >
             {isLastQuestion ? 'Submit Assessment' : 'Next'}
             <ArrowRight className="ml-1.5" size={16} />

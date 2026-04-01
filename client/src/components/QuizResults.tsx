@@ -25,13 +25,14 @@ export default function QuizResults({ score, learnerName, onGenerateCertificate,
 
   return (
     <div className="space-y-5">
-      <div className={`rounded-2xl shadow-sm border overflow-hidden ${
-        passed ? 'bg-gradient-to-br from-teal-50 via-white to-emerald-50 border-teal-100' : 'bg-white border-gray-100'
+      <div className={`rounded-2xl shadow-sm border overflow-hidden relative ${
+        passed ? 'bg-gradient-to-br from-teal-50/80 via-white to-emerald-50/80 backdrop-blur-sm border-teal-100/80' : 'bg-white/90 backdrop-blur-sm border-gray-100/80'
       }`}>
-        <div className="p-6 sm:p-8 text-center">
+        {passed && <div className="absolute inset-0 dot-pattern opacity-20 pointer-events-none" />}
+        <div className="p-6 sm:p-8 text-center relative">
           <div className={`inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl mb-5 ${
             passed 
-              ? 'bg-gradient-to-br from-amber-400 to-amber-500 shadow-lg shadow-amber-400/20' 
+              ? 'bg-gradient-to-br from-amber-400 to-amber-500 shadow-lg shadow-amber-400/20 float' 
               : 'bg-gray-100'
           }`}>
             {passed ? <Sparkles className="text-white" size={28} /> : <Trophy className="text-gray-400" size={28} />}
@@ -62,7 +63,7 @@ export default function QuizResults({ score, learnerName, onGenerateCertificate,
             {passed && (
               <Button 
                 onClick={onGenerateCertificate} 
-                className="bg-teal-600 hover:bg-teal-700 shadow-md shadow-teal-600/20 h-11 px-6 rounded-lg"
+                className="bg-teal-600 hover:bg-teal-700 shadow-md shadow-teal-600/20 h-11 px-6 rounded-lg btn-press"
               >
                 <Download className="mr-2" size={16} />
                 Download Certificate
@@ -71,7 +72,7 @@ export default function QuizResults({ score, learnerName, onGenerateCertificate,
             {!passed && (
               <Button 
                 onClick={onRetakeAssessment} 
-                className="bg-amber-500 hover:bg-amber-600 shadow-md shadow-amber-500/20 h-11 px-6 rounded-lg"
+                className="bg-amber-500 hover:bg-amber-600 shadow-md shadow-amber-500/20 h-11 px-6 rounded-lg btn-press"
               >
                 <RotateCcw className="mr-2" size={16} />
                 Retake Assessment
@@ -82,7 +83,7 @@ export default function QuizResults({ score, learnerName, onGenerateCertificate,
       </div>
 
       {wrongAnswers.length > 0 && (
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-100/80 overflow-hidden">
           <div className="px-5 sm:px-6 py-4 border-b border-gray-50">
             <h3 className="text-lg text-gray-900 flex items-center gap-2 font-sans font-semibold">
               <AlertCircle size={18} className="text-amber-500" />

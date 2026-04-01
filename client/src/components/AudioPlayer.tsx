@@ -81,7 +81,7 @@ export default function AudioPlayer({
   if (hasError) return null;
 
   return (
-    <div className="bg-white border border-gray-100 rounded-xl p-4 max-w-2xl mx-auto shadow-sm">
+    <div className="bg-white/90 backdrop-blur-sm border border-gray-100/80 rounded-xl p-4 max-w-2xl mx-auto shadow-sm">
       <audio ref={audioRef} src={audioFile} preload="metadata" />
       
       <div className="flex items-center gap-3 mb-3">

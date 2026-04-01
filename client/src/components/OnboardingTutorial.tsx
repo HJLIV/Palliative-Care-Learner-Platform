@@ -71,7 +71,8 @@ export default function OnboardingTutorial({ isVisible, onComplete, onSkip }: On
           </button>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-2xl overflow-hidden scale-in">
+        <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden scale-in relative">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-400" />
           <div className="p-6 sm:p-8">
             <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
               {step.icon}
@@ -93,7 +94,7 @@ export default function OnboardingTutorial({ isVisible, onComplete, onSkip }: On
             </Button>
             <Button
               onClick={() => isLast ? onComplete() : setCurrentStep(s => s + 1)}
-              className="bg-teal-600 hover:bg-teal-700 rounded-lg px-5"
+              className="bg-teal-600 hover:bg-teal-700 rounded-lg px-5 btn-press"
               size="sm"
             >
               {isLast ? 'Get Started' : 'Next'}

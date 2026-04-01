@@ -30,7 +30,7 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6" style={{ background: 'linear-gradient(135deg, hsl(40, 20%, 97%) 0%, hsl(174, 20%, 96%) 50%, hsl(40, 20%, 97%) 100%)' }}>
+    <div className="min-h-screen flex items-center justify-center p-6 grain" style={{ background: 'linear-gradient(160deg, hsl(40, 20%, 97%) 0%, hsl(174, 18%, 96%) 40%, hsl(40, 18%, 96%) 70%, hsl(174, 15%, 97%) 100%)' }}>
       <div className="w-full max-w-sm">
         <div className="mb-6">
           <Link href="/">
@@ -41,7 +41,8 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
           </Link>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+        <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-100/80 p-6 sm:p-8 relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-400" />
           <div className="text-center mb-6">
             <img src={livawareLogo} alt="Livaware" className="h-6 mx-auto mb-4 opacity-80" />
             <div className="mx-auto w-12 h-12 bg-teal-50 rounded-xl flex items-center justify-center mb-4">
@@ -73,7 +74,7 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
 
             <Button 
               type="submit" 
-              className="w-full h-11 bg-teal-600 hover:bg-teal-700 rounded-lg shadow-sm shadow-teal-600/20" 
+              className="w-full h-11 bg-teal-600 hover:bg-teal-700 rounded-lg shadow-sm shadow-teal-600/20 btn-press" 
               disabled={isLoading}
             >
               {isLoading ? "Verifying..." : "Access Dashboard"}
