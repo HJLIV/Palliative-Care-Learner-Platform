@@ -106,13 +106,23 @@ The application is configured for Replit deployment with:
 - Local storage caching for offline progress
 - Responsive design for mobile compatibility
 
+## Design System
+
+- **Typography**: DM Serif Display (headings) + DM Sans (body text)
+- **Primary Color**: Teal (hsl 174, 62%, 32%) - trust, healing, calm
+- **Accent Color**: Amber/gold - achievement, warmth
+- **Secondary**: Rose (carer role), Teal (clinician role)
+- **Background**: Warm gradient (cream to light teal)
+- **Border Radius**: 0.625rem (rounded-xl for cards)
+- **Animations**: fadeIn, fadeInUp, scaleIn, slideInRight with staggered delays
+
 ## Recent Changes
 
-- January 10, 2025: Enhanced content to be more nursing-focused and Macmillan-style using AI models
-- January 10, 2025: Implemented dual AI content generation using both Anthropic Claude and OpenAI GPT-4o
-- January 10, 2025: Updated End of Life Care and Pain Management modules with nursing-specific approaches
-- January 10, 2025: Added comprehensive nursing assessment frameworks (COMFORT and NOURISH models)
-- January 10, 2025: Enhanced carer content with practical, compassionate guidance following Macmillan approach
+- April 1, 2026: Comprehensive UI/UX redesign - new color scheme (teal/warm neutrals), DM Serif Display + DM Sans typography, polished all components
+- April 1, 2026: Replaced alert() and confirm() dialogs with toast notifications and smoother transitions
+- April 1, 2026: Enhanced audio players with error handling and loading states for production reliability
+- April 1, 2026: Cleaned up all redundant files from attached_assets (removed duplicate audio files and reference PDFs)
+- April 1, 2026: Fixed audio file paths for production builds
 - June 17, 2025: Enhanced admin dashboard with detailed assessment viewing
 - June 17, 2025: Added quiz questions and answers display for each learner
 - June 17, 2025: Added module progress visualization in admin panel
@@ -121,6 +131,7 @@ The application is configured for Replit deployment with:
 
 ## Changelog
 
+- April 1, 2026: Major UI/UX overhaul with professional healthcare aesthetic
 - June 17, 2025: Initial setup
 - June 17, 2025: Added audio players for enhanced learning experience  
 - January 10, 2025: Enhanced content with nursing-focused approach and Macmillan-style guidance

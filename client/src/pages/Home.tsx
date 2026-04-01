@@ -8,7 +8,7 @@ import QuizResults from "@/components/QuizResults";
 import CertificateModal from "@/components/CertificateModal";
 import OnboardingTutorial from "@/components/OnboardingTutorial";
 import { useProgress } from "@/hooks/useProgress";
-import { Heart, Settings, HelpCircle } from "lucide-react";
+import { Settings, HelpCircle, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import livawareLogo from "@/assets/livaware-logo.png";
@@ -20,7 +20,6 @@ export default function Home() {
   const [showCertificateModal, setShowCertificateModal] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
 
-  // Check if user is first-time visitor
   useEffect(() => {
     const hasSeenOnboarding = localStorage.getItem('livaware-onboarding-completed');
     const hasLearnerName = localStorage.getItem('livaware-training-progress');
@@ -75,19 +74,9 @@ export default function Home() {
 
   const handleCompleteModule = (moduleId: number) => {
     completeModule(moduleId);
-    if (completedModules.length + 1 === 10) {
-      setTimeout(() => {
-        if (confirm('Congratulations! You\'ve completed all modules. Would you like to take the final assessment?')) {
-          handleStartQuiz();
-        } else {
-          setCurrentView('modules');
-        }
-      }, 1000);
-    } else {
-      setTimeout(() => {
-        setCurrentView('modules');
-      }, 1500);
-    }
+    setTimeout(() => {
+      setCurrentView('modules');
+    }, 800);
   };
 
   const handleStartQuiz = () => {
@@ -106,49 +95,52 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen">
-      {/* Navigation Header */}
-      <nav className="bg-white shadow-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div className="min-h-screen" style={{ background: 'linear-gradient(135deg, hsl(40, 20%, 97%) 0%, hsl(174, 20%, 96%) 50%, hsl(40, 20%, 97%) 100%)' }}>
+      <nav className="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-14 sm:h-16">
-            <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <div className="hidden sm:block">
-                <img src={livawareLogo} alt="Livaware" className="h-6 sm:h-8" />
+                <img src={livawareLogo} alt="Livaware" className="h-6 sm:h-7" />
               </div>
-              <div className="sm:hidden w-8 h-8">
+              <div className="sm:hidden w-7 h-7">
                 <img src={livaware_marque} alt="Livaware" className="w-full h-full" />
               </div>
-              <div className="sm:hidden">
-                <h1 className="text-lg font-semibold text-gray-900">Training</h1>
-                <p className="text-xs text-gray-500">World Class Care</p>
-              </div>
+              {currentView !== 'welcome' && (
+                <div className="h-5 w-px bg-gray-200 mx-1 hidden sm:block" />
+              )}
+              {currentView !== 'welcome' && (
+                <span className="text-xs sm:text-sm text-gray-500 hidden sm:inline">World Class Care Training</span>
+              )}
             </div>
-            <div className="flex items-center space-x-1 sm:space-x-3">
-              <div className="text-right hidden sm:block">
-                <p className="text-sm font-medium text-gray-900">
-                  {learnerName ? `Welcome, ${learnerName}` : 'Welcome, New Starter'}
-                </p>
-                <p className="text-xs text-gray-500">Training Progress: {overallProgress}%</p>
-              </div>
-              <div className="sm:hidden text-right">
-                <p className="text-xs font-medium text-gray-900 truncate max-w-20">
-                  {learnerName || 'New Starter'}
-                </p>
-                <p className="text-xs text-gray-500">{overallProgress}%</p>
-              </div>
+            <div className="flex items-center gap-2 sm:gap-3">
+              {learnerName && currentView !== 'welcome' && (
+                <div className="text-right mr-1 sm:mr-2">
+                  <p className="text-xs sm:text-sm font-medium text-gray-800 truncate max-w-[100px] sm:max-w-none">
+                    {learnerName}
+                  </p>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-12 sm:w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                      <div 
+                        className="h-full bg-teal-500 rounded-full transition-all duration-700"
+                        style={{ width: `${overallProgress}%` }}
+                      />
+                    </div>
+                    <span className="text-[10px] sm:text-xs text-gray-400">{overallProgress}%</span>
+                  </div>
+                </div>
+              )}
               <Button 
-                variant="outline" 
+                variant="ghost" 
                 size="sm" 
                 onClick={handleShowTutorial}
-                className="flex items-center gap-1 px-2 sm:px-3"
+                className="text-gray-400 hover:text-gray-600 px-2"
               >
-                <HelpCircle className="w-3 h-3 sm:w-4 sm:h-4" />
-                <span className="hidden sm:inline">Help</span>
+                <HelpCircle className="w-4 h-4" />
               </Button>
               <Link href="/admin">
-                <Button variant="outline" size="sm" className="flex items-center gap-1 px-2 sm:px-3">
-                  <Settings className="w-3 h-3 sm:w-4 sm:h-4" />
-                  <span className="hidden sm:inline">Admin</span>
+                <Button variant="ghost" size="sm" className="text-gray-400 hover:text-gray-600 px-2">
+                  <BarChart3 className="w-4 h-4" />
                 </Button>
               </Link>
             </div>
@@ -156,14 +148,13 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
         {currentView === 'welcome' && (
           <WelcomeSection onStartLearning={handleStartLearning} />
         )}
 
         {currentView === 'modules' && (
-          <>
+          <div className="fade-in">
             <ProgressSection 
               completedModules={completedModules}
               overallProgress={overallProgress}
@@ -174,37 +165,43 @@ export default function Home() {
               onOpenModule={handleOpenModule}
               onStartQuiz={handleStartQuiz}
             />
-          </>
+          </div>
         )}
 
         {currentView === 'module-content' && currentModuleId && (
-          <ModuleContent
-            moduleId={currentModuleId}
-            learnerRole={learnerRole}
-            onBack={handleBackToModules}
-            onComplete={handleCompleteModule}
-          />
+          <div className="fade-in">
+            <ModuleContent
+              moduleId={currentModuleId}
+              learnerRole={learnerRole}
+              onBack={handleBackToModules}
+              onComplete={handleCompleteModule}
+            />
+          </div>
         )}
 
         {currentView === 'quiz' && (
-          <QuizSection
-            currentQuestion={currentQuestion}
-            answers={quizAnswers}
-            onAnswer={answerQuestion}
-            onNext={nextQuestion}
-            onPrevious={previousQuestion}
-            onFinish={handleFinishQuiz}
-          />
+          <div className="fade-in max-w-3xl mx-auto">
+            <QuizSection
+              currentQuestion={currentQuestion}
+              answers={quizAnswers}
+              onAnswer={answerQuestion}
+              onNext={nextQuestion}
+              onPrevious={previousQuestion}
+              onFinish={handleFinishQuiz}
+            />
+          </div>
         )}
 
         {currentView === 'results' && (
-          <QuizResults
-            score={score}
-            learnerName={learnerName}
-            onGenerateCertificate={() => setShowCertificateModal(true)}
-            answers={quizAnswers}
-            onRetakeAssessment={handleStartQuiz}
-          />
+          <div className="fade-in max-w-3xl mx-auto">
+            <QuizResults
+              score={score}
+              learnerName={learnerName}
+              onGenerateCertificate={() => setShowCertificateModal(true)}
+              answers={quizAnswers}
+              onRetakeAssessment={handleStartQuiz}
+            />
+          </div>
         )}
 
         <CertificateModal

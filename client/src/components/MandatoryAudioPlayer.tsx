@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Play, Pause, Volume2, VolumeX, AlertCircle } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, AlertCircle, CheckCircle } from "lucide-react";
 import audioFile from "@assets/Nurse Supportive Care Guide_1750187970988.wav";
 
 interface MandatoryAudioPlayerProps {
@@ -20,9 +20,10 @@ export default function MandatoryAudioPlayer({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
-  const [volume, setVolume] = useState(1);
   const [hasCompleted, setHasCompleted] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -36,24 +37,39 @@ export default function MandatoryAudioPlayer({
       }
     };
     
-    const updateDuration = () => setDuration(audio.duration);
+    const updateDuration = () => {
+      setDuration(audio.duration);
+      setIsLoading(false);
+    };
     
     const handleEnded = () => {
       setIsPlaying(false);
       setHasCompleted(true);
-      if (onComplete) {
-        onComplete();
-      }
+      if (onComplete) onComplete();
     };
+
+    const handleError = () => {
+      setHasError(true);
+      setIsLoading(false);
+    };
+
+    const handleWaiting = () => setIsLoading(true);
+    const handleCanPlay = () => setIsLoading(false);
 
     audio.addEventListener('timeupdate', updateTime);
     audio.addEventListener('loadedmetadata', updateDuration);
     audio.addEventListener('ended', handleEnded);
+    audio.addEventListener('error', handleError);
+    audio.addEventListener('waiting', handleWaiting);
+    audio.addEventListener('canplay', handleCanPlay);
 
     return () => {
       audio.removeEventListener('timeupdate', updateTime);
       audio.removeEventListener('loadedmetadata', updateDuration);
       audio.removeEventListener('ended', handleEnded);
+      audio.removeEventListener('error', handleError);
+      audio.removeEventListener('waiting', handleWaiting);
+      audio.removeEventListener('canplay', handleCanPlay);
     };
   }, [onComplete, hasStarted]);
 
@@ -63,161 +79,142 @@ export default function MandatoryAudioPlayer({
 
     if (isPlaying) {
       audio.pause();
+      setIsPlaying(false);
     } else {
-      audio.play();
+      setIsLoading(true);
+      audio.play().then(() => {
+        setIsPlaying(true);
+        setIsLoading(false);
+      }).catch(() => {
+        setHasError(true);
+        setIsLoading(false);
+      });
     }
-    setIsPlaying(!isPlaying);
   };
 
   const toggleMute = () => {
     const audio = audioRef.current;
     if (!audio) return;
-
     audio.muted = !isMuted;
     setIsMuted(!isMuted);
-  };
-
-  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newVolume = parseFloat(e.target.value);
-    setVolume(newVolume);
-    if (audioRef.current) {
-      audioRef.current.volume = newVolume;
-    }
   };
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const audio = audioRef.current;
     if (!audio) return;
-
     const newTime = (parseFloat(e.target.value) / 100) * duration;
     audio.currentTime = newTime;
     setCurrentTime(newTime);
   };
 
   const formatTime = (time: number) => {
+    if (!isFinite(time)) return '0:00';
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   };
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
-  const completionPercentage = Math.floor(progress);
+
+  if (hasError) {
+    return (
+      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 max-w-2xl mx-auto">
+        <div className="flex items-center gap-2 text-amber-700 text-sm">
+          <AlertCircle size={16} />
+          <span>Audio content is temporarily unavailable. You may continue with your training.</span>
+        </div>
+      </div>
+    );
+  }
+
+  const accentColor = hasCompleted ? 'teal' : hasStarted ? 'amber' : 'rose';
 
   return (
-    <div className={`border-2 rounded-lg p-4 mb-6 max-w-2xl mx-auto ${
+    <div className={`rounded-xl p-4 max-w-2xl mx-auto border-2 transition-colors duration-300 ${
       hasCompleted 
-        ? 'bg-green-50 border-green-300' 
+        ? 'bg-teal-50/50 border-teal-200' 
         : hasStarted 
-        ? 'bg-amber-50 border-amber-300' 
-        : 'bg-red-50 border-red-300'
+        ? 'bg-amber-50/50 border-amber-200' 
+        : 'bg-rose-50/50 border-rose-200'
     }`}>
       <audio ref={audioRef} src={audioFile} preload="metadata" />
       
-      <div className="flex items-start gap-3 mb-3">
-        <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
-          hasCompleted 
-            ? 'bg-green-600' 
-            : hasStarted 
-            ? 'bg-amber-600' 
-            : 'bg-red-600'
+      <div className="flex items-center gap-3 mb-3">
+        <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${
+          hasCompleted ? 'bg-teal-500 text-white' : hasStarted ? 'bg-amber-500 text-white' : 'bg-rose-500 text-white'
         }`}>
-          {hasCompleted ? (
-            <Volume2 className="text-white" size={20} />
-          ) : (
-            <AlertCircle className="text-white" size={20} />
-          )}
+          {hasCompleted ? <CheckCircle size={16} /> : <AlertCircle size={16} />}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <h3 className="font-semibold text-gray-900 text-sm leading-tight">{title}</h3>
-            <span className="text-xs font-medium px-2 py-1 rounded bg-red-100 text-red-800">
-              MANDATORY
+          <div className="flex items-center gap-2 mb-0.5">
+            <h4 className="font-medium text-gray-900 text-xs font-sans truncate">{title}</h4>
+            <span className={`text-[9px] font-semibold px-1.5 py-0.5 rounded uppercase tracking-wide ${
+              hasCompleted ? 'bg-teal-100 text-teal-700' : 'bg-rose-100 text-rose-700'
+            }`}>
+              {hasCompleted ? 'Done' : 'Required'}
             </span>
           </div>
-          <p className="text-xs text-gray-700 mb-1">{description}</p>
-          <p className="text-xs text-gray-600">
+          <p className="text-[10px] text-gray-500">
             {role === 'clinician' ? 'Required for Healthcare Professionals' : 'Required for Care Providers'}
-            {hasCompleted && ' - ✓ Completed'}
-            {hasStarted && !hasCompleted && ` - ${completionPercentage}% listened`}
+            {hasStarted && !hasCompleted && ` \u2022 ${Math.floor(progress)}% listened`}
           </p>
         </div>
       </div>
 
-      <div className="space-y-3">
-        {/* Progress Bar */}
-        <div className="flex items-center gap-2 text-xs text-gray-600">
-          <span className="w-10 text-right">{formatTime(currentTime)}</span>
-          <div className="flex-1 relative">
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={progress}
-              onChange={handleSeek}
-              className="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-              style={{
-                background: `linear-gradient(to right, ${
-                  hasCompleted ? '#16a34a' : hasStarted ? '#d97706' : '#dc2626'
-                } 0%, ${
-                  hasCompleted ? '#16a34a' : hasStarted ? '#d97706' : '#dc2626'
-                } ${progress}%, #e5e7eb ${progress}%, #e5e7eb 100%)`
-              }}
-            />
-          </div>
-          <span className="w-10">{formatTime(duration)}</span>
+      <div className="flex items-center gap-2">
+        <Button
+          onClick={togglePlay}
+          size="sm"
+          variant="ghost"
+          disabled={isLoading}
+          className={`w-8 h-8 p-0 rounded-full ${
+            hasCompleted 
+              ? 'hover:bg-teal-100 text-teal-600' 
+              : hasStarted 
+              ? 'hover:bg-amber-100 text-amber-600' 
+              : 'hover:bg-rose-100 text-rose-600'
+          }`}
+        >
+          {isLoading ? (
+            <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
+          ) : isPlaying ? (
+            <Pause size={14} />
+          ) : (
+            <Play size={14} />
+          )}
+        </Button>
+
+        <span className="text-[10px] text-gray-400 w-8 text-right tabular-nums">{formatTime(currentTime)}</span>
+
+        <div className="flex-1">
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={progress}
+            onChange={handleSeek}
+            className="w-full h-1 rounded-lg appearance-none cursor-pointer"
+            style={{
+              background: `linear-gradient(to right, ${
+                hasCompleted ? 'hsl(174, 60%, 40%)' : hasStarted ? 'hsl(38, 90%, 50%)' : 'hsl(350, 60%, 55%)'
+              } 0%, ${
+                hasCompleted ? 'hsl(174, 60%, 40%)' : hasStarted ? 'hsl(38, 90%, 50%)' : 'hsl(350, 60%, 55%)'
+              } ${progress}%, hsl(0, 0%, 88%) ${progress}%, hsl(0, 0%, 88%) 100%)`
+            }}
+          />
         </div>
 
-        {/* Controls */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Button
-              onClick={togglePlay}
-              size="sm"
-              className={`h-8 w-8 rounded-full p-0 ${
-                hasCompleted 
-                  ? 'bg-green-600 hover:bg-green-700' 
-                  : hasStarted 
-                  ? 'bg-amber-600 hover:bg-amber-700' 
-                  : 'bg-red-600 hover:bg-red-700'
-              }`}
-            >
-              {isPlaying ? <Pause size={14} /> : <Play size={14} />}
-            </Button>
-            
-            <div className="flex items-center gap-1">
-              <Button
-                onClick={toggleMute}
-                variant="ghost"
-                size="sm"
-                className="h-6 w-6 p-0 text-gray-600 hover:text-gray-800"
-              >
-                {isMuted ? <VolumeX size={12} /> : <Volume2 size={12} />}
-              </Button>
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={isMuted ? 0 : volume}
-                onChange={handleVolumeChange}
-                className="w-16 h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-                style={{
-                  background: `linear-gradient(to right, #6b7280 0%, #6b7280 ${(isMuted ? 0 : volume) * 100}%, #e5e7eb ${(isMuted ? 0 : volume) * 100}%, #e5e7eb 100%)`
-                }}
-              />
-            </div>
-          </div>
-          
-          <div className="text-xs text-gray-600">
-            {hasCompleted ? 'Training Complete' : 'Required Training'}
-          </div>
-        </div>
+        <span className="text-[10px] text-gray-400 w-8 tabular-nums">{formatTime(duration)}</span>
+
+        <button onClick={toggleMute} className="text-gray-400 hover:text-gray-600 transition-colors">
+          {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+        </button>
       </div>
 
-      {!hasStarted && (
-        <div className="mt-3 p-2 bg-red-100 border border-red-200 rounded text-xs text-red-800">
-          <AlertCircle size={12} className="inline mr-1" />
-          You must listen to this audio content to proceed with your training.
+      {!hasStarted && !hasCompleted && (
+        <div className="mt-3 flex items-center gap-1.5 text-rose-600">
+          <AlertCircle size={12} />
+          <span className="text-[10px] font-medium">You must listen to this audio to proceed with your training.</span>
         </div>
       )}
     </div>

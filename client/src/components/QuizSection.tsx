@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { quizQuestions } from "@/data/quizQuestions";
 import { Button } from "@/components/ui/button";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface QuizSectionProps {
   currentQuestion: number;
@@ -22,95 +21,135 @@ export default function QuizSection({
   onPrevious, 
   onFinish 
 }: QuizSectionProps) {
-  const [selectedAnswer, setSelectedAnswer] = useState<string>(
-    answers[currentQuestion]?.toString() || ""
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(
+    answers[currentQuestion] ?? null
   );
   const question = quizQuestions[currentQuestion];
   const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
   const isLastQuestion = currentQuestion === quizQuestions.length - 1;
+  const { toast } = useToast();
 
   const handleNext = () => {
-    if (!selectedAnswer) {
-      alert('Please select an answer before continuing.');
+    if (selectedAnswer === null) {
+      toast({
+        title: "Please select an answer",
+        description: "Choose one of the options before continuing.",
+        variant: "destructive",
+      });
       return;
     }
     
-    onAnswer(currentQuestion, parseInt(selectedAnswer));
+    onAnswer(currentQuestion, selectedAnswer);
     
     if (isLastQuestion) {
       const finalAnswers = [...answers];
-      finalAnswers[currentQuestion] = parseInt(selectedAnswer);
+      finalAnswers[currentQuestion] = selectedAnswer;
       onFinish(finalAnswers);
     } else {
       onNext();
-      // Set selected answer for next question if it exists
       const nextAnswer = answers[currentQuestion + 1];
-      setSelectedAnswer(nextAnswer?.toString() || "");
+      setSelectedAnswer(nextAnswer ?? null);
     }
   };
 
   const handlePrevious = () => {
     onPrevious();
-    // Set selected answer for previous question
     const prevAnswer = answers[currentQuestion - 1];
-    setSelectedAnswer(prevAnswer?.toString() || "");
+    setSelectedAnswer(prevAnswer ?? null);
   };
 
+  const answeredCount = answers.filter(a => a !== undefined && a !== null).length + (selectedAnswer !== null && answers[currentQuestion] === undefined ? 1 : 0);
+
   return (
-    <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200">
-      <div className="p-4 sm:p-6 border-b border-gray-200">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">Final Assessment</h2>
-          <div className="text-xs sm:text-sm text-gray-500">
-            {currentQuestion + 1}/{quizQuestions.length}
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-4">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <ClipboardCheck size={18} className="text-teal-600" />
+            <h2 className="text-lg sm:text-xl text-gray-900">Final Assessment</h2>
           </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-gray-400">
+              {answeredCount}/{quizQuestions.length} answered
+            </span>
+            <span className="text-sm font-medium text-gray-600 bg-gray-50 px-2.5 py-0.5 rounded-full font-sans">
+              {currentQuestion + 1}/{quizQuestions.length}
+            </span>
+          </div>
+        </div>
+        <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
+          <div 
+            className="h-full rounded-full transition-all duration-500 ease-out"
+            style={{ 
+              width: `${progress}%`,
+              background: 'linear-gradient(90deg, hsl(174, 62%, 38%) 0%, hsl(150, 50%, 45%) 100%)'
+            }}
+          />
         </div>
       </div>
-      <div className="p-4 sm:p-6 lg:p-8">
-        <div className="mb-4 sm:mb-6">
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div 
-              className="bg-blue-600 h-2 rounded-full transition-all duration-300" 
-              style={{ width: `${progress}%` }}
-            />
+
+      <div className="px-5 sm:px-6 pb-5 sm:pb-6">
+        <div className="mb-6">
+          <div className="inline-block text-xs font-medium text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full mb-3">
+            {question.principle}
           </div>
+          <h3 className="text-base sm:text-lg font-semibold text-gray-900 leading-relaxed font-sans">
+            {question.question}
+          </h3>
         </div>
-        <div>
-          <div className="mb-6 sm:mb-8">
-            <div className="text-xs sm:text-sm text-blue-600 font-medium mb-2 sm:mb-3">
-              Related to: {question.principle}
-            </div>
-            <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-gray-900 mb-4 sm:mb-6 leading-relaxed">
-              {question.question}
-            </h3>
-            <RadioGroup value={selectedAnswer} onValueChange={setSelectedAnswer}>
-              <div className="space-y-2 sm:space-y-3">
-                {question.options.map((option, index) => (
-                  <div key={index} className="flex items-start space-x-3 p-3 sm:p-4 border-2 border-gray-200 rounded-lg hover:border-blue-600 transition-colors">
-                    <RadioGroupItem value={index.toString()} id={`option-${index}`} className="mt-1 flex-shrink-0" />
-                    <Label htmlFor={`option-${index}`} className="text-sm sm:text-base text-gray-700 cursor-pointer flex-1 leading-relaxed">
-                      {option}
-                    </Label>
+
+        <div className="space-y-2.5">
+          {question.options.map((option, index) => {
+            const isSelected = selectedAnswer === index;
+            return (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setSelectedAnswer(index)}
+                className={`w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all duration-150 ${
+                  isSelected
+                    ? 'border-teal-500 bg-teal-50/50 shadow-sm shadow-teal-500/10'
+                    : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50/50'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors ${
+                    isSelected
+                      ? 'border-teal-500 bg-teal-500'
+                      : 'border-gray-300'
+                  }`}>
+                    {isSelected && (
+                      <div className="w-2 h-2 rounded-full bg-white" />
+                    )}
                   </div>
-                ))}
-              </div>
-            </RadioGroup>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-0 sm:justify-between">
-            <Button 
-              variant="outline"
-              onClick={handlePrevious}
-              disabled={currentQuestion === 0}
-              className="w-full sm:w-auto order-2 sm:order-1"
-            >
-              <ArrowLeft className="mr-2" size={16} />
-              Previous
-            </Button>
-            <Button onClick={handleNext} className="bg-blue-600 hover:bg-blue-700 w-full sm:w-auto order-1 sm:order-2">
-              {isLastQuestion ? 'Finish Quiz' : 'Next'}
-              <ArrowRight className="ml-2" size={16} />
-            </Button>
-          </div>
+                  <span className={`text-sm leading-relaxed ${
+                    isSelected ? 'text-gray-900 font-medium' : 'text-gray-600'
+                  }`}>
+                    {option}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex justify-between mt-6 pt-4 border-t border-gray-50">
+          <Button 
+            variant="ghost"
+            onClick={handlePrevious}
+            disabled={currentQuestion === 0}
+            className="text-gray-500 hover:text-gray-700"
+          >
+            <ArrowLeft className="mr-1.5" size={16} />
+            Back
+          </Button>
+          <Button 
+            onClick={handleNext} 
+            className="bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-600/20 px-6 rounded-lg"
+          >
+            {isLastQuestion ? 'Submit Assessment' : 'Next'}
+            <ArrowRight className="ml-1.5" size={16} />
+          </Button>
         </div>
       </div>
     </div>

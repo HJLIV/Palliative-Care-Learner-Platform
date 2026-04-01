@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { GraduationCap, Play, Check, Stethoscope, Heart } from "lucide-react";
+import { GraduationCap, ArrowRight, Stethoscope, Heart, BookOpen, Award, Clock } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 import livawareLogo from "@/assets/livaware-logo.png";
 import AudioPlayer from "@/components/AudioPlayer";
 
@@ -12,164 +13,158 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps) {
   const [name, setName] = useState("");
   const [selectedRole, setSelectedRole] = useState<'clinician' | 'carer' | null>(null);
+  const { toast } = useToast();
 
   const handleStart = () => {
     if (!name.trim()) {
-      alert('Please enter your name to start the training.');
+      toast({
+        title: "Name required",
+        description: "Please enter your full name to begin the training.",
+        variant: "destructive",
+      });
       return;
     }
     if (!selectedRole) {
-      alert('Please select your role to continue.');
+      toast({
+        title: "Role required",
+        description: "Please select your role before continuing.",
+        variant: "destructive",
+      });
       return;
     }
     onStartLearning(name.trim(), selectedRole);
   };
 
   return (
-    <div className="mb-4 sm:mb-8 fade-in">
-      <div className="bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-200">
-        <div className="text-center">
-          <div className="mb-4 sm:mb-6">
-            <img src={livawareLogo} alt="Livaware" className="h-8 sm:h-10 mx-auto mb-3 sm:mb-4" />
-            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto">
-              <GraduationCap className="text-white" size={24} />
-            </div>
-          </div>
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">Palliative Care E-Learning Platform</h2>
-          <p className="text-sm sm:text-base lg:text-lg text-gray-600 mb-4 sm:mb-6 max-w-3xl mx-auto px-2">
-            Comprehensive training in palliative and end of life care principles. Master evidence-based approaches to pain management, symptom control, advance care planning, and compassionate care delivery.
-          </p>
-          
-          <AudioPlayer 
-            title="Compassionate Nursing: Guiding Palliative and End-of-Life Care"
-            description="Optional audio guide to enhance your learning experience"
-          />
-          
-          <div className="mb-4 sm:mb-6 max-w-2xl mx-auto">
-            <p className="text-sm font-medium text-gray-800 mb-3">Select your role:</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              <div 
-                className={`border-2 rounded-lg p-3 sm:p-4 cursor-pointer transition-all duration-300 ${
-                  selectedRole === 'clinician' 
-                    ? 'border-blue-500 bg-blue-50' 
-                    : 'border-gray-200 hover:border-blue-300'
-                }`}
-                onClick={() => setSelectedRole('clinician')}
-              >
-                <div className="flex items-center mb-2">
-                  <Stethoscope className="text-blue-600 mr-2 flex-shrink-0" size={18} />
-                  <h3 className="font-semibold text-gray-900 text-sm sm:text-base">Healthcare Professional</h3>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-600">
-                  Doctors, nurses, and other healthcare providers seeking advanced clinical knowledge in palliative care
-                </p>
-              </div>
-              
-              <div 
-                className={`border-2 rounded-lg p-3 sm:p-4 cursor-pointer transition-all duration-300 ${
-                  selectedRole === 'carer' 
-                    ? 'border-pink-500 bg-pink-50' 
-                    : 'border-gray-200 hover:border-pink-300'
-                }`}
-                onClick={() => setSelectedRole('carer')}
-              >
-                <div className="flex items-center mb-2">
-                  <Heart className="text-pink-600 mr-2 flex-shrink-0" size={18} />
-                  <h3 className="font-semibold text-gray-900 text-sm sm:text-base">Care Provider</h3>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-600">
-                  Care home staff, support workers, family carers, and volunteers providing compassionate care
-                </p>
-              </div>
-            </div>
-          </div>
+    <div className="fade-in max-w-4xl mx-auto">
+      <div className="text-center mb-8 sm:mb-10">
+        <img src={livawareLogo} alt="Livaware" className="h-8 sm:h-10 mx-auto mb-6 opacity-90" />
+        <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 shadow-lg shadow-teal-500/20 mb-5">
+          <GraduationCap className="text-white" size={28} />
+        </div>
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl text-gray-900 mb-3">
+          Palliative Care Training
+        </h2>
+        <p className="text-sm sm:text-base lg:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          Comprehensive, evidence-based training in palliative and end of life care.
+          Master pain management, symptom control, advance care planning, and compassionate care delivery.
+        </p>
+      </div>
 
-          <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6 max-w-2xl mx-auto">
-            <p className="text-amber-800 font-medium text-xs sm:text-sm">
-              Assessment Requirements: You need to score 80% or higher on the final assessment to receive your certificate.
-            </p>
-          </div>
-          
-          {selectedRole && (
-            <div className="bg-blue-50 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6">
-              <p className="text-xs sm:text-sm text-blue-800 font-medium mb-3">
-                {selectedRole === 'clinician' ? 'Clinical learning objectives:' : 'Care learning objectives:'}
-              </p>
-              <ul className="text-xs sm:text-sm text-blue-700 space-y-1 text-left max-w-2xl mx-auto">
-                {selectedRole === 'clinician' ? (
-                  <>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Advanced pain assessment and pharmacological management</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Clinical decision-making and prescribing protocols</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Legal frameworks and ethical considerations</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Complex symptom management and anticipatory prescribing</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Leadership in multidisciplinary team care</span>
-                    </li>
-                  </>
-                ) : (
-                  <>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Recognising and responding to comfort needs</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Practical pain relief and comfort measures</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Communication with families and loved ones</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Understanding when to seek professional help</span>
-                    </li>
-                    <li className="flex items-start">
-                      <Check className="text-green-500 mr-2 mt-0.5 flex-shrink-0" size={14} />
-                      <span>Emotional support and self-care strategies</span>
-                    </li>
-                  </>
-                )}
-              </ul>
+      <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8">
+        <div className="text-center p-3 sm:p-4 rounded-xl bg-white border border-gray-100 shadow-sm fade-in-up stagger-1">
+          <BookOpen size={18} className="mx-auto mb-2 text-teal-600" />
+          <div className="text-lg sm:text-xl font-bold text-gray-900">8</div>
+          <div className="text-xs text-gray-500">Modules</div>
+        </div>
+        <div className="text-center p-3 sm:p-4 rounded-xl bg-white border border-gray-100 shadow-sm fade-in-up stagger-2">
+          <Award size={18} className="mx-auto mb-2 text-amber-500" />
+          <div className="text-lg sm:text-xl font-bold text-gray-900">80%</div>
+          <div className="text-xs text-gray-500">Pass Mark</div>
+        </div>
+        <div className="text-center p-3 sm:p-4 rounded-xl bg-white border border-gray-100 shadow-sm fade-in-up stagger-3">
+          <Clock size={18} className="mx-auto mb-2 text-blue-500" />
+          <div className="text-lg sm:text-xl font-bold text-gray-900">CPD</div>
+          <div className="text-xs text-gray-500">Certified</div>
+        </div>
+      </div>
+
+      <AudioPlayer 
+        title="Compassionate Nursing: Guiding Palliative and End-of-Life Care"
+        description="Optional audio guide to enhance your learning experience"
+      />
+
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-8 mt-6 fade-in-up stagger-4">
+        <h3 className="text-lg sm:text-xl text-gray-900 mb-1 text-center font-sans font-semibold">Choose Your Learning Path</h3>
+        <p className="text-sm text-gray-500 mb-5 text-center">Select the track that best matches your role</p>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6">
+          <button
+            type="button"
+            className={`relative text-left rounded-xl p-4 sm:p-5 transition-all duration-200 border-2 ${
+              selectedRole === 'clinician' 
+                ? 'border-teal-500 bg-teal-50/60 shadow-md shadow-teal-500/10' 
+                : 'border-gray-150 hover:border-teal-300 hover:bg-teal-50/30 bg-white'
+            }`}
+            onClick={() => setSelectedRole('clinician')}
+          >
+            {selectedRole === 'clinician' && (
+              <div className="absolute top-3 right-3 w-5 h-5 rounded-full bg-teal-500 flex items-center justify-center">
+                <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+            )}
+            <div className="flex items-center gap-3 mb-2">
+              <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                selectedRole === 'clinician' ? 'bg-teal-500 text-white' : 'bg-teal-100 text-teal-600'
+              }`}>
+                <Stethoscope size={18} />
+              </div>
+              <h4 className="font-semibold text-gray-900 text-sm sm:text-base font-sans">Healthcare Professional</h4>
             </div>
-          )}
+            <p className="text-xs sm:text-sm text-gray-500 ml-13">
+              Doctors, nurses, and clinical staff seeking advanced palliative care knowledge
+            </p>
+          </button>
           
-          <div className="flex flex-col gap-3 sm:gap-4 justify-center items-center max-w-md mx-auto">
+          <button
+            type="button"
+            className={`relative text-left rounded-xl p-4 sm:p-5 transition-all duration-200 border-2 ${
+              selectedRole === 'carer' 
+                ? 'border-rose-400 bg-rose-50/60 shadow-md shadow-rose-400/10' 
+                : 'border-gray-150 hover:border-rose-300 hover:bg-rose-50/30 bg-white'
+            }`}
+            onClick={() => setSelectedRole('carer')}
+          >
+            {selectedRole === 'carer' && (
+              <div className="absolute top-3 right-3 w-5 h-5 rounded-full bg-rose-400 flex items-center justify-center">
+                <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+            )}
+            <div className="flex items-center gap-3 mb-2">
+              <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                selectedRole === 'carer' ? 'bg-rose-400 text-white' : 'bg-rose-100 text-rose-500'
+              }`}>
+                <Heart size={18} />
+              </div>
+              <h4 className="font-semibold text-gray-900 text-sm sm:text-base font-sans">Care Provider</h4>
+            </div>
+            <p className="text-xs sm:text-sm text-gray-500 ml-13">
+              Support workers, family carers, and volunteers providing compassionate care
+            </p>
+          </button>
+        </div>
+
+        <div className="max-w-sm mx-auto space-y-3">
+          <div>
+            <label htmlFor="learner-name" className="block text-sm font-medium text-gray-700 mb-1.5">Your full name</label>
             <Input
+              id="learner-name"
               type="text"
-              placeholder="Enter your full name"
+              placeholder="e.g. Jane Smith"
               value={name}
               onChange={(e) => setName(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && handleStart()}
-              className="w-full"
-              required
+              className="h-11 rounded-lg border-gray-200 focus:border-teal-400 focus:ring-teal-400"
             />
-            <Button 
-              onClick={handleStart} 
-              className={`w-full sm:w-auto ${
-                selectedRole === 'clinician' ? 'bg-blue-600 hover:bg-blue-700' : 
-                selectedRole === 'carer' ? 'bg-pink-600 hover:bg-pink-700' : 
-                'bg-gray-400'
-              } ${!selectedRole ? 'cursor-not-allowed' : ''}`}
-              disabled={!selectedRole}
-            >
-              <Play className="mr-2" size={16} />
-              Start Learning
-            </Button>
           </div>
+          <Button 
+            onClick={handleStart} 
+            className={`w-full h-11 rounded-lg font-medium text-sm transition-all duration-200 ${
+              selectedRole && name.trim()
+                ? selectedRole === 'clinician'
+                  ? 'bg-teal-600 hover:bg-teal-700 shadow-md shadow-teal-600/20'
+                  : 'bg-rose-500 hover:bg-rose-600 shadow-md shadow-rose-500/20'
+                : 'bg-gray-300 cursor-not-allowed'
+            }`}
+            disabled={!selectedRole || !name.trim()}
+          >
+            Begin Training
+            <ArrowRight className="ml-2" size={16} />
+          </Button>
         </div>
       </div>
     </div>

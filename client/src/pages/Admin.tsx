@@ -75,11 +75,11 @@ export default function Admin() {
 
   if (progressLoading || usersLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-6">
+      <div className="min-h-screen p-6" style={{ background: 'linear-gradient(135deg, hsl(40, 20%, 97%) 0%, hsl(174, 20%, 96%) 50%, hsl(40, 20%, 97%) 100%)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-slate-600 dark:text-slate-400">Loading admin data...</p>
+            <div className="animate-spin rounded-full h-10 w-10 border-2 border-teal-200 border-t-teal-600 mx-auto"></div>
+            <p className="mt-4 text-gray-500 text-sm">Loading dashboard...</p>
           </div>
         </div>
       </div>
@@ -93,33 +93,32 @@ export default function Admin() {
   const averageScore = scoresArray.length > 0 ? scoresArray.reduce((sum, score) => sum + score, 0) / scoresArray.length : 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-3 sm:p-6">
+    <div className="min-h-screen p-3 sm:p-6" style={{ background: 'linear-gradient(135deg, hsl(40, 20%, 97%) 0%, hsl(174, 20%, 96%) 50%, hsl(40, 20%, 97%) 100%)' }}>
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-6 sm:mb-8">
+        <div className="mb-6 sm:mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-4">
             <Link href="/">
-              <Button variant="outline" className="flex items-center gap-2 w-full sm:w-auto">
-                <ArrowLeft className="w-4 h-4" />
-                <span className="hidden sm:inline">Back to Training</span>
-                <span className="sm:hidden">Back</span>
+              <Button variant="ghost" size="sm" className="text-gray-500 hover:text-gray-700">
+                <ArrowLeft className="w-4 h-4 mr-1" />
+                Back
               </Button>
             </Link>
             <div className="flex-1 text-center order-first sm:order-none">
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white mb-1 sm:mb-2">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl text-gray-900 mb-0.5">
                 Admin Dashboard
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-                World Class Care Training Analytics
+              <p className="text-sm text-gray-500">
+                Training Analytics & Learner Progress
               </p>
             </div>
             <Button 
-              variant="outline" 
+              variant="ghost" 
+              size="sm"
               onClick={handleLogout}
-              className="flex items-center gap-2 text-red-600 hover:text-red-700 border-red-200 hover:border-red-300 w-full sm:w-auto"
+              className="text-gray-400 hover:text-red-500"
             >
-              <LogOut className="w-4 h-4" />
-              <span className="hidden sm:inline">Logout</span>
-              <span className="sm:hidden">Exit</span>
+              <LogOut className="w-4 h-4 mr-1" />
+              Logout
             </Button>
           </div>
         </div>
