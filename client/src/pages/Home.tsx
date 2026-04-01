@@ -1,34 +1,26 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import WelcomeSection from "@/components/WelcomeSection";
 import ProgressSection from "@/components/ProgressSection";
 import ModulesGrid from "@/components/ModulesGrid";
 import ModuleContent from "@/components/ModuleContent";
 import QuizSection from "@/components/QuizSection";
 import QuizResults from "@/components/QuizResults";
-import CertificateModal from "@/components/CertificateModal";
 import OnboardingTutorial from "@/components/OnboardingTutorial";
-import { useProgress } from "@/hooks/useProgress";
+import { LearnerProvider, useLearner } from "@/contexts/LearnerContext";
 import { HelpCircle, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import livawareLogo from "@/assets/livaware-logo.png";
 import livaware_marque from "@/assets/livaware-marque.svg";
 
-export default function Home() {
+const CertificateModal = lazy(() => import("@/components/CertificateModal"));
+
+function HomeContent() {
   const [currentView, setCurrentView] = useState<'welcome' | 'modules' | 'module-content' | 'quiz' | 'results'>('welcome');
   const [currentModuleId, setCurrentModuleId] = useState<number | null>(null);
   const [showCertificateModal, setShowCertificateModal] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
 
-  useEffect(() => {
-    const hasSeenOnboarding = localStorage.getItem('livaware-onboarding-completed');
-    const hasLearnerName = localStorage.getItem('livaware-training-progress');
-    
-    if (!hasSeenOnboarding && !hasLearnerName) {
-      setShowOnboarding(true);
-    }
-  }, []);
-  
   const {
     learnerName,
     learnerRole,
@@ -44,7 +36,16 @@ export default function Home() {
     previousQuestion,
     finishQuiz,
     overallProgress
-  } = useProgress();
+  } = useLearner();
+
+  useEffect(() => {
+    const hasSeenOnboarding = localStorage.getItem('livaware-onboarding-completed');
+    const hasLearnerName = localStorage.getItem('livaware-training-progress');
+    
+    if (!hasSeenOnboarding && !hasLearnerName) {
+      setShowOnboarding(true);
+    }
+  }, []);
 
   const handleStartLearning = useCallback((name: string, role: 'clinician' | 'carer') => {
     setLearnerName(name, role);
@@ -101,7 +102,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen grain" style={{ background: 'linear-gradient(160deg, hsl(40, 20%, 97%) 0%, hsl(174, 18%, 96%) 40%, hsl(40, 18%, 96%) 70%, hsl(174, 15%, 97%) 100%)' }}>
+    <div className="min-h-screen grain" style={{ background: 'var(--page-gradient)' }}>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -111,10 +112,10 @@ export default function Home() {
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center gap-2 sm:gap-3">
               <div className="hidden sm:block">
-                <img src={livawareLogo} alt="Livaware" className="h-6 sm:h-7" />
+                <img src={livawareLogo} alt="Livaware - Home" className="h-6 sm:h-7" />
               </div>
               <div className="sm:hidden w-7 h-7">
-                <img src={livaware_marque} alt="Livaware" className="w-full h-full" />
+                <img src={livaware_marque} alt="Livaware - Home" className="w-full h-full" />
               </div>
               {currentView !== 'welcome' && (
                 <div className="h-5 w-px bg-gray-200 mx-1 hidden sm:block" />
@@ -132,8 +133,8 @@ export default function Home() {
                   <div className="flex items-center gap-1.5">
                     <div className="w-12 sm:w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden" role="progressbar" aria-valuenow={overallProgress} aria-valuemin={0} aria-valuemax={100} aria-label="Overall training progress">
                       <div 
-                        className="h-full bg-teal-500 rounded-full transition-all duration-700"
-                        style={{ width: `${overallProgress}%` }}
+                        className="h-full rounded-full transition-all duration-700"
+                        style={{ width: `${overallProgress}%`, background: 'var(--progress-gradient)' }}
                       />
                     </div>
                     <span className="text-[10px] sm:text-xs text-gray-400 tabular-nums">{overallProgress}%</span>
@@ -223,12 +224,16 @@ export default function Home() {
           </div>
         )}
 
-        <CertificateModal
-          isOpen={showCertificateModal}
-          onClose={handleCloseCertificate}
-          learnerName={learnerName}
-          score={score}
-        />
+        {showCertificateModal && (
+          <Suspense fallback={null}>
+            <CertificateModal
+              isOpen={showCertificateModal}
+              onClose={handleCloseCertificate}
+              learnerName={learnerName}
+              score={score}
+            />
+          </Suspense>
+        )}
 
         <OnboardingTutorial
           isVisible={showOnboarding}
@@ -237,5 +242,13 @@ export default function Home() {
         />
       </main>
     </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <LearnerProvider>
+      <HomeContent />
+    </LearnerProvider>
   );
 }

@@ -10,10 +10,29 @@ const Admin = lazy(() => import("@/pages/Admin"));
 
 function AdminFallback() {
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: 'linear-gradient(135deg, hsl(40, 20%, 97%) 0%, hsl(174, 20%, 96%) 50%, hsl(40, 20%, 97%) 100%)' }}>
-      <div className="text-center">
-        <div className="animate-spin rounded-full h-10 w-10 border-2 border-teal-200 border-t-teal-600 mx-auto" />
-        <p className="mt-4 text-gray-500 text-sm">Loading dashboard...</p>
+    <div className="min-h-screen p-3 sm:p-6" style={{ background: 'var(--page-gradient)' }}>
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-8 text-center">
+          <div className="h-8 w-48 bg-gray-200 rounded mx-auto mb-2 animate-pulse" />
+          <div className="h-4 w-64 bg-gray-100 rounded mx-auto animate-pulse" />
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-6 sm:mb-8">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="bg-white rounded-xl border border-gray-100 p-4 sm:p-6 animate-pulse">
+              <div className="h-3 w-20 bg-gray-100 rounded mb-3" />
+              <div className="h-7 w-12 bg-gray-200 rounded mb-1" />
+              <div className="h-3 w-16 bg-gray-100 rounded" />
+            </div>
+          ))}
+        </div>
+        <div className="bg-white rounded-xl border border-gray-100 p-4 sm:p-6 animate-pulse">
+          <div className="h-5 w-48 bg-gray-200 rounded mb-4" />
+          <div className="space-y-3">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="h-12 bg-gray-50 rounded" />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

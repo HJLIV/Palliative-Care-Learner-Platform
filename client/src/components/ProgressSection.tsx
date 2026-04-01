@@ -13,11 +13,11 @@ export default memo(function ProgressSection({ completedModules, overallProgress
   return (
     <div className="mb-6 sm:mb-8">
       <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm p-5 sm:p-6 border border-gray-100/80 relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-400" />
+        <div className="absolute top-0 left-0 right-0 h-1" style={{ background: 'var(--accent-gradient)' }} />
 
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-5">
           <div className="mb-3 sm:mb-0">
-            <h3 className="text-xl sm:text-2xl text-gray-900 mb-1">Your Progress</h3>
+            <h2 className="text-xl sm:text-2xl text-gray-900 mb-1">Your Progress</h2>
             <p className="text-sm text-gray-500">Complete all 8 modules, then pass the final assessment</p>
           </div>
           <div className="flex items-baseline gap-1">
@@ -31,7 +31,7 @@ export default memo(function ProgressSection({ completedModules, overallProgress
             className="h-full rounded-full transition-all duration-700 ease-out relative"
             style={{ 
               width: `${overallProgress}%`,
-              background: 'linear-gradient(90deg, hsl(174, 62%, 38%) 0%, hsl(150, 50%, 45%) 100%)'
+              background: 'var(--progress-gradient)'
             }}
           >
             {overallProgress > 5 && (

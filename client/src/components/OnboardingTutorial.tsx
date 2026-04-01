@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, memo } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, X, CheckCircle, BookOpen, Trophy, FileText, Play } from "lucide-react";
 
@@ -42,7 +42,7 @@ const tutorialSteps: OnboardingStep[] = [
   }
 ];
 
-export default function OnboardingTutorial({ isVisible, onComplete, onSkip }: OnboardingTutorialProps) {
+export default memo(function OnboardingTutorial({ isVisible, onComplete, onSkip }: OnboardingTutorialProps) {
   const [currentStep, setCurrentStep] = useState(0);
 
   if (!isVisible) return null;
@@ -52,13 +52,16 @@ export default function OnboardingTutorial({ isVisible, onComplete, onSkip }: On
   const isFirst = currentStep === 0;
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Getting started tutorial">
       <div className="w-full max-w-md">
         <div className="flex items-center justify-between mb-4">
-          <div className="flex gap-1.5">
+          <div className="flex gap-1.5" role="tablist" aria-label="Tutorial steps">
             {tutorialSteps.map((_, i) => (
               <div
                 key={i}
+                role="tab"
+                aria-selected={i === currentStep}
+                aria-label={`Step ${i + 1} of ${tutorialSteps.length}`}
                 className={`h-1 rounded-full transition-all duration-300 ${
                   i === currentStep ? 'w-6 bg-white' : 
                   i < currentStep ? 'w-2 bg-white/60' : 'w-2 bg-white/25'
@@ -66,18 +69,22 @@ export default function OnboardingTutorial({ isVisible, onComplete, onSkip }: On
               />
             ))}
           </div>
-          <button onClick={onSkip} className="text-white/50 hover:text-white/80 transition-colors">
+          <button
+            onClick={onSkip}
+            className="text-white/50 hover:text-white/80 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+            aria-label="Close tutorial"
+          >
             <X size={18} />
           </button>
         </div>
 
         <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden scale-in relative">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-400" />
+          <div className="absolute top-0 left-0 right-0 h-1" style={{ background: 'var(--accent-gradient)' }} />
           <div className="p-6 sm:p-8">
             <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
               {step.icon}
             </div>
-            <h3 className="text-xl text-gray-900 mb-2">{step.title}</h3>
+            <h2 className="text-xl text-gray-900 mb-2">{step.title}</h2>
             <p className="text-sm text-gray-500 leading-relaxed">{step.description}</p>
           </div>
 
@@ -86,16 +93,18 @@ export default function OnboardingTutorial({ isVisible, onComplete, onSkip }: On
               variant="ghost"
               onClick={() => !isFirst && setCurrentStep(s => s - 1)}
               disabled={isFirst}
-              className="text-gray-400 hover:text-gray-600"
+              className="text-gray-400 hover:text-gray-600 min-h-[44px]"
               size="sm"
+              aria-label="Previous step"
             >
               <ArrowLeft className="mr-1" size={14} />
               Back
             </Button>
             <Button
               onClick={() => isLast ? onComplete() : setCurrentStep(s => s + 1)}
-              className="bg-teal-600 hover:bg-teal-700 rounded-lg px-5 btn-press"
+              className="bg-teal-600 hover:bg-teal-700 rounded-lg px-5 btn-press min-h-[44px]"
               size="sm"
+              aria-label={isLast ? 'Finish tutorial and get started' : `Go to step ${currentStep + 2}`}
             >
               {isLast ? 'Get Started' : 'Next'}
               <ArrowRight className="ml-1" size={14} />
@@ -106,7 +115,8 @@ export default function OnboardingTutorial({ isVisible, onComplete, onSkip }: On
         <div className="text-center mt-4">
           <button
             onClick={onSkip}
-            className="text-white/50 hover:text-white/80 text-xs transition-colors"
+            className="text-white/50 hover:text-white/80 text-xs transition-colors min-h-[44px] px-4"
+            aria-label="Skip tutorial entirely"
           >
             Skip tutorial
           </button>
@@ -114,4 +124,4 @@ export default function OnboardingTutorial({ isVisible, onComplete, onSkip }: On
       </div>
     </div>
   );
-}
+});

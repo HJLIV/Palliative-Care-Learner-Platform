@@ -29,6 +29,31 @@
     --chart-4: 200 60% 50%;
     --chart-5: 340 65% 55%;
     --radius: 0.625rem;
+
+    --color-teal-primary: hsl(174, 62%, 32%);
+    --color-teal-hover: hsl(174, 62%, 28%);
+    --color-teal-light: hsl(174, 60%, 88%);
+    --color-teal-focus: hsl(174, 62%, 42%);
+    --color-amber: hsl(38, 92%, 50%);
+    --color-rose: hsl(350, 60%, 55%);
+    --color-surface: hsl(0, 0%, 100%);
+    --color-surface-glass: rgba(255, 255, 255, 0.9);
+    --color-text-primary: hsl(200, 20%, 12%);
+    --color-text-secondary: hsl(200, 10%, 45%);
+    --color-border-subtle: rgba(243, 244, 246, 0.8);
+
+    --page-gradient: linear-gradient(160deg, hsl(40, 20%, 97%) 0%, hsl(174, 18%, 96%) 40%, hsl(40, 18%, 96%) 70%, hsl(174, 15%, 97%) 100%);
+    --progress-gradient: linear-gradient(90deg, hsl(174, 62%, 38%) 0%, hsl(150, 50%, 45%) 100%);
+    --accent-gradient: linear-gradient(to right, hsl(174, 60%, 55%), hsl(174, 62%, 38%), hsl(150, 50%, 45%));
+
+    --font-heading: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+    --shadow-card-hover: 0 8px 30px -8px rgba(0, 0, 0, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+    --shadow-teal: 0 4px 14px -3px rgba(15, 118, 110, 0.2);
+
+    --touch-target-min: 44px;
   }
 
   .dark {
@@ -65,23 +90,23 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   h1, h2, h3 {
-    font-family: 'DM Serif Display', Georgia, serif;
+    font-family: var(--font-heading);
     letter-spacing: -0.01em;
   }
 
   *:focus-visible {
-    outline: 2px solid hsl(174, 62%, 42%);
+    outline: 2px solid var(--color-teal-focus);
     outline-offset: 2px;
     border-radius: 4px;
   }
 
   ::selection {
-    background: hsl(174, 60%, 88%);
+    background: var(--color-teal-light);
     color: hsl(174, 62%, 18%);
   }
 }
@@ -103,7 +128,7 @@ input[type="range"]::-webkit-slider-thumb {
   height: 14px;
   width: 14px;
   border-radius: 50%;
-  background: hsl(174, 62%, 32%);
+  background: var(--color-teal-primary);
   border: 2px solid white;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   cursor: pointer;
@@ -123,7 +148,7 @@ input[type="range"]::-moz-range-thumb {
   height: 14px;
   width: 14px;
   border-radius: 50%;
-  background: hsl(174, 62%, 32%);
+  background: var(--color-teal-primary);
   border: 2px solid white;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   cursor: pointer;
@@ -203,7 +228,7 @@ input[type="range"]::-moz-range-thumb {
 }
 .card-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px -8px rgba(0, 0, 0, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-card-hover);
 }
 .card-hover:active {
   transform: translateY(0) scale(0.99);
@@ -238,18 +263,18 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .prose h2 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  color: hsl(174, 62%, 28%);
+  font-family: var(--font-heading);
+  color: var(--color-teal-hover);
   letter-spacing: -0.01em;
 }
 
 .prose h3 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  color: hsl(200, 20%, 20%);
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
 }
 
 .prose strong {
-  color: hsl(200, 20%, 15%);
+  color: var(--color-text-primary);
 }
 
 .prose p {

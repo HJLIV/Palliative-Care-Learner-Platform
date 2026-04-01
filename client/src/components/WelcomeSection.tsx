@@ -45,9 +45,9 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
         <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 shadow-lg shadow-teal-500/20 mb-5 pulse-glow">
           <GraduationCap className="text-white" size={28} />
         </div>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl text-gray-900 mb-3">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl text-gray-900 mb-3">
           Palliative Care Training
-        </h2>
+        </h1>
         <p className="text-sm sm:text-base lg:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
           Comprehensive, evidence-based training in palliative and end of life care.
           Master pain management, symptom control, advance care planning, and compassionate care delivery.
@@ -77,9 +77,9 @@ export default function WelcomeSection({ onStartLearning }: WelcomeSectionProps)
       />
 
       <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-100/80 p-5 sm:p-8 mt-6 fade-in-up stagger-4 relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-400" />
+        <div className="absolute top-0 left-0 right-0 h-1" style={{ background: 'var(--accent-gradient)' }} />
 
-        <h3 className="text-lg sm:text-xl text-gray-900 mb-1 text-center font-sans font-semibold">Choose Your Learning Path</h3>
+        <h2 className="text-lg sm:text-xl text-gray-900 mb-1 text-center font-sans font-semibold">Choose Your Learning Path</h2>
         <p className="text-sm text-gray-500 mb-5 text-center">Select the track that best matches your role</p>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6">

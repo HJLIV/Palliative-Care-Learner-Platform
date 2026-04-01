@@ -59,7 +59,7 @@ export default memo(function ModulesGrid({ completedModules, onOpenModule, onSta
                     {index + 1}/{modules.length}
                   </span>
                 </div>
-                <h3 className="text-sm sm:text-base font-semibold text-gray-900 mb-1.5 font-sans leading-snug">{module.title}</h3>
+                <h3 className="text-sm sm:text-base font-semibold text-gray-900 mb-1.5 font-sans leading-snug" style={{ fontFamily: 'var(--font-body)' }}>{module.title}</h3>
                 <p className="text-xs text-gray-500 mb-3 line-clamp-2 leading-relaxed">{module.subtitle}</p>
                 <div className="flex items-center justify-between">
                   <span className={`text-[10px] font-medium font-sans px-2 py-0.5 rounded-full ${
@@ -87,7 +87,7 @@ export default memo(function ModulesGrid({ completedModules, onOpenModule, onSta
             <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 shadow-lg shadow-amber-400/20 mb-4 float">
               <Sparkles className="text-white" size={24} />
             </div>
-            <h3 className="text-xl sm:text-2xl text-gray-900 mb-2">Ready for Your Assessment</h3>
+            <h2 className="text-xl sm:text-2xl text-gray-900 mb-2">Ready for Your Assessment</h2>
             <p className="text-sm sm:text-base text-gray-500 mb-6 max-w-md mx-auto leading-relaxed">
               You've completed all 8 modules. Take the final assessment to earn your certification.
             </p>

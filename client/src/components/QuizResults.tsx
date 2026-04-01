@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Trophy, Download, AlertCircle, CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
 import { quizQuestions } from "@/data/quizQuestions";
@@ -14,7 +14,7 @@ interface QuizResultsProps {
 export default memo(function QuizResults({ score, learnerName, onGenerateCertificate, answers, onRetakeAssessment }: QuizResultsProps) {
   const passed = score >= 80;
   
-  const wrongAnswers = quizQuestions
+  const wrongAnswers = useMemo(() => quizQuestions
     .map((question, index) => ({
       question,
       userAnswer: answers[index],
@@ -22,7 +22,7 @@ export default memo(function QuizResults({ score, learnerName, onGenerateCertifi
       isCorrect: answers[index] === question.correct,
       index
     }))
-    .filter(item => !item.isCorrect);
+    .filter(item => !item.isCorrect), [answers]);
 
   return (
     <div className="space-y-5">

@@ -25,7 +25,7 @@ export default function ModuleContent({ moduleId, learnerRole, onBack, onComplet
 
   return (
     <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-100/80 overflow-hidden max-w-4xl mx-auto relative">
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-400" />
+      <div className="absolute top-0 left-0 right-0 h-1" style={{ background: 'var(--accent-gradient)' }} />
       <div className="px-5 sm:px-6 py-4 border-b border-gray-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <Button 
           variant="ghost" 

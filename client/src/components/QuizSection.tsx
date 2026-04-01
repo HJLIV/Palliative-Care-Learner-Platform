@@ -62,7 +62,7 @@ export default function QuizSection({
 
   return (
     <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-100/80 overflow-hidden relative">
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-400" />
+      <div className="absolute top-0 left-0 right-0 h-1" style={{ background: 'var(--accent-gradient)' }} />
       <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-4">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
@@ -83,7 +83,7 @@ export default function QuizSection({
             className="h-full rounded-full transition-all duration-500 ease-out"
             style={{ 
               width: `${progress}%`,
-              background: 'linear-gradient(90deg, hsl(174, 62%, 38%) 0%, hsl(150, 50%, 45%) 100%)'
+              background: 'var(--progress-gradient)'
             }}
           />
         </div>
