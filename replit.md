@@ -130,9 +130,9 @@ The application is configured for Replit deployment with:
 - **Animations**: fadeIn, fadeInUp, scaleIn, slideInRight with staggered delays (respects prefers-reduced-motion)
 
 ### Component Architecture
-- **LearnerContext** (`client/src/contexts/LearnerContext.tsx`): React context provider for shared learner state (available but Home.tsx uses useProgress directly for simplicity)
-- **Admin sub-components**: AdminSummaryCards, AdminLearnerDetail extracted from monolithic Admin.tsx
-- **SkeletonLoading**: Reusable skeleton components (ModulesGridSkeleton, ProgressSkeleton, AdminTableSkeleton)
+- **LearnerContext** (`client/src/contexts/LearnerContext.tsx`): React context provider for shared learner state; all child components (ProgressSection, ModulesGrid, ModuleContent, QuizSection, QuizResults) consume via `useLearner()` — no prop drilling
+- **Admin sub-components**: AdminSummaryCards, AdminLearnerTable, AdminLearnerDetail extracted from monolithic Admin.tsx
+- **SkeletonLoading**: Reusable skeleton components (ModulesGridSkeleton, ProgressSkeleton, AdminTableSkeleton) used in both Home and Admin views
 - All presentation components wrapped in React.memo for render optimization
 
 ## Recent Changes

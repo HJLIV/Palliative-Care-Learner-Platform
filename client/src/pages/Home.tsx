@@ -7,6 +7,7 @@ import QuizSection from "@/components/QuizSection";
 import QuizResults from "@/components/QuizResults";
 import OnboardingTutorial from "@/components/OnboardingTutorial";
 import { LearnerProvider, useLearner } from "@/contexts/LearnerContext";
+import { ProgressSkeleton, ModulesGridSkeleton } from "@/components/SkeletonLoading";
 import { HelpCircle, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -23,19 +24,15 @@ function HomeContent() {
 
   const {
     learnerName,
-    learnerRole,
     setLearnerName,
     completedModules,
-    quizAnswers,
     currentQuestion,
     score,
     completeModule,
     startQuiz,
-    answerQuestion,
-    nextQuestion,
-    previousQuestion,
     finishQuiz,
-    overallProgress
+    overallProgress,
+    isLoading
   } = useLearner();
 
   useEffect(() => {
@@ -175,16 +172,20 @@ function HomeContent() {
 
         {currentView === 'modules' && (
           <div className="fade-in">
-            <ProgressSection 
-              completedModules={completedModules}
-              overallProgress={overallProgress}
-              learnerRole={learnerRole}
-            />
-            <ModulesGrid 
-              completedModules={completedModules}
-              onOpenModule={handleOpenModule}
-              onStartQuiz={handleStartQuiz}
-            />
+            {isLoading ? (
+              <>
+                <ProgressSkeleton />
+                <ModulesGridSkeleton />
+              </>
+            ) : (
+              <>
+                <ProgressSection />
+                <ModulesGrid 
+                  onOpenModule={handleOpenModule}
+                  onStartQuiz={handleStartQuiz}
+                />
+              </>
+            )}
           </div>
         )}
 
@@ -192,7 +193,6 @@ function HomeContent() {
           <div className="fade-in">
             <ModuleContent
               moduleId={currentModuleId}
-              learnerRole={learnerRole}
               onBack={handleBackToModules}
               onComplete={handleCompleteModule}
             />
@@ -202,11 +202,6 @@ function HomeContent() {
         {currentView === 'quiz' && (
           <div className="fade-in max-w-3xl mx-auto">
             <QuizSection
-              currentQuestion={currentQuestion}
-              answers={quizAnswers}
-              onAnswer={answerQuestion}
-              onNext={nextQuestion}
-              onPrevious={previousQuestion}
               onFinish={handleFinishQuiz}
             />
           </div>
@@ -215,10 +210,7 @@ function HomeContent() {
         {currentView === 'results' && (
           <div className="fade-in max-w-3xl mx-auto">
             <QuizResults
-              score={score}
-              learnerName={learnerName}
               onGenerateCertificate={handleOpenCertificate}
-              answers={quizAnswers}
               onRetakeAssessment={handleStartQuiz}
             />
           </div>

@@ -2,16 +2,15 @@ import { memo, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Trophy, Download, AlertCircle, CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
 import { quizQuestions } from "@/data/quizQuestions";
+import { useLearner } from "@/contexts/LearnerContext";
 
 interface QuizResultsProps {
-  score: number;
-  learnerName: string;
   onGenerateCertificate: () => void;
-  answers: number[];
   onRetakeAssessment: () => void;
 }
 
-export default memo(function QuizResults({ score, learnerName, onGenerateCertificate, answers, onRetakeAssessment }: QuizResultsProps) {
+export default memo(function QuizResults({ onGenerateCertificate, onRetakeAssessment }: QuizResultsProps) {
+  const { score, learnerName, quizAnswers: answers } = useLearner();
   const passed = score >= 80;
   
   const wrongAnswers = useMemo(() => quizQuestions
@@ -64,7 +63,7 @@ export default memo(function QuizResults({ score, learnerName, onGenerateCertifi
             {passed && (
               <Button 
                 onClick={onGenerateCertificate} 
-                className="bg-teal-600 hover:bg-teal-700 shadow-md shadow-teal-600/20 h-11 px-6 rounded-lg btn-press"
+                className="bg-teal-600 hover:bg-teal-700 shadow-md shadow-teal-600/20 h-11 px-6 rounded-lg btn-press min-h-[44px]"
               >
                 <Download className="mr-2" size={16} />
                 Download Certificate
@@ -73,7 +72,7 @@ export default memo(function QuizResults({ score, learnerName, onGenerateCertifi
             {!passed && (
               <Button 
                 onClick={onRetakeAssessment} 
-                className="bg-amber-500 hover:bg-amber-600 shadow-md shadow-amber-500/20 h-11 px-6 rounded-lg btn-press"
+                className="bg-amber-500 hover:bg-amber-600 shadow-md shadow-amber-500/20 h-11 px-6 rounded-lg btn-press min-h-[44px]"
               >
                 <RotateCcw className="mr-2" size={16} />
                 Retake Assessment
@@ -144,4 +143,4 @@ export default memo(function QuizResults({ score, learnerName, onGenerateCertifi
       )}
     </div>
   );
-})
+});

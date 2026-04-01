@@ -2,14 +2,15 @@ import { memo } from "react";
 import { modules } from "@/data/modules";
 import { Button } from "@/components/ui/button";
 import { Check, ArrowRight, Lock, Sparkles } from "lucide-react";
+import { useLearner } from "@/contexts/LearnerContext";
 
 interface ModulesGridProps {
-  completedModules: number[];
   onOpenModule: (moduleId: number) => void;
   onStartQuiz: () => void;
 }
 
-export default memo(function ModulesGrid({ completedModules, onOpenModule, onStartQuiz }: ModulesGridProps) {
+export default memo(function ModulesGrid({ onOpenModule, onStartQuiz }: ModulesGridProps) {
+  const { completedModules } = useLearner();
   const allModulesCompleted = completedModules.length === modules.length;
 
   return (
@@ -103,4 +104,4 @@ export default memo(function ModulesGrid({ completedModules, onOpenModule, onSta
       )}
     </div>
   );
-})
+});

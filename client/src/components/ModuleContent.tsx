@@ -1,16 +1,18 @@
+import { memo } from "react";
 import { modules } from "@/data/modules";
 import { roleModules } from "@/data/roleSpecificModules";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Check, Stethoscope, Heart, BookOpen } from "lucide-react";
+import { useLearner } from "@/contexts/LearnerContext";
 
 interface ModuleContentProps {
   moduleId: number;
-  learnerRole: 'clinician' | 'carer';
   onBack: () => void;
   onComplete: (moduleId: number) => void;
 }
 
-export default function ModuleContent({ moduleId, learnerRole, onBack, onComplete }: ModuleContentProps) {
+export default memo(function ModuleContent({ moduleId, onBack, onComplete }: ModuleContentProps) {
+  const { learnerRole } = useLearner();
   const module = modules.find(m => m.id === moduleId);
   const roleModule = roleModules.find(m => m.id === moduleId);
   
@@ -30,7 +32,7 @@ export default function ModuleContent({ moduleId, learnerRole, onBack, onComplet
         <Button 
           variant="ghost" 
           onClick={onBack} 
-          className="text-gray-500 hover:text-gray-700 self-start -ml-2"
+          className="text-gray-500 hover:text-gray-700 self-start -ml-2 min-h-[44px]"
           size="sm"
         >
           <ArrowLeft className="mr-1.5" size={16} />
@@ -78,14 +80,14 @@ export default function ModuleContent({ moduleId, learnerRole, onBack, onComplet
           <Button 
             variant="ghost" 
             onClick={onBack}
-            className="text-gray-500 hover:text-gray-700 order-2 sm:order-1"
+            className="text-gray-500 hover:text-gray-700 order-2 sm:order-1 min-h-[44px]"
           >
             <ArrowLeft className="mr-1.5" size={16} />
             Back to Modules
           </Button>
           <Button 
             onClick={() => onComplete(moduleId)} 
-            className="bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-600/20 rounded-lg px-6 order-1 sm:order-2"
+            className="bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-600/20 rounded-lg px-6 order-1 sm:order-2 min-h-[44px]"
           >
             <Check className="mr-1.5" size={16} />
             Complete Module
@@ -94,4 +96,4 @@ export default function ModuleContent({ moduleId, learnerRole, onBack, onComplet
       </div>
     </div>
   );
-}
+});

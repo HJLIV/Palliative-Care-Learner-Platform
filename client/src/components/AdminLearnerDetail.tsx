@@ -63,7 +63,7 @@ export default memo(function AdminLearnerDetail({ learner }: AdminLearnerDetailP
         </CardContent>
       </Card>
 
-      {learner.quizAnswers && (learner.quizAnswers as number[]).length > 0 && (
+      {learner.quizAnswers && Array.isArray(learner.quizAnswers) && (learner.quizAnswers as number[]).length > 0 && (
         <Card className="bg-white border border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg text-gray-900">Quiz Assessment Results</CardTitle>
@@ -141,7 +141,7 @@ export default memo(function AdminLearnerDetail({ learner }: AdminLearnerDetailP
         </Card>
       )}
 
-      {(!learner.quizAnswers || (learner.quizAnswers as number[]).length === 0) && (
+      {(!learner.quizAnswers || !Array.isArray(learner.quizAnswers) || (learner.quizAnswers as number[]).length === 0) && (
         <Card className="bg-white border border-gray-200">
           <CardContent className="pt-6">
             <div className="text-center text-gray-500">

@@ -2,14 +2,11 @@ import { memo } from "react";
 import { modules } from "@/data/modules";
 import { Check, ChevronRight } from "lucide-react";
 import MandatoryAudioPlayer from "@/components/MandatoryAudioPlayer";
+import { useLearner } from "@/contexts/LearnerContext";
 
-interface ProgressSectionProps {
-  completedModules: number[];
-  overallProgress: number;
-  learnerRole: 'clinician' | 'carer';
-}
+export default memo(function ProgressSection() {
+  const { completedModules, overallProgress, learnerRole } = useLearner();
 
-export default memo(function ProgressSection({ completedModules, overallProgress, learnerRole }: ProgressSectionProps) {
   return (
     <div className="mb-6 sm:mb-8">
       <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm p-5 sm:p-6 border border-gray-100/80 relative overflow-hidden">
@@ -85,4 +82,4 @@ export default memo(function ProgressSection({ completedModules, overallProgress
       </div>
     </div>
   );
-})
+});

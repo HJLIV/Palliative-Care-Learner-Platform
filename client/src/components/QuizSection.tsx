@@ -1,26 +1,16 @@
-import { useState } from "react";
+import { useState, memo } from "react";
 import { quizQuestions } from "@/data/quizQuestions";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, ClipboardCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLearner } from "@/contexts/LearnerContext";
 
 interface QuizSectionProps {
-  currentQuestion: number;
-  answers: number[];
-  onAnswer: (questionIndex: number, answer: number) => void;
-  onNext: () => void;
-  onPrevious: () => void;
   onFinish: (answers: number[]) => void;
 }
 
-export default function QuizSection({ 
-  currentQuestion, 
-  answers, 
-  onAnswer, 
-  onNext, 
-  onPrevious, 
-  onFinish 
-}: QuizSectionProps) {
+export default memo(function QuizSection({ onFinish }: QuizSectionProps) {
+  const { currentQuestion, quizAnswers: answers, answerQuestion, nextQuestion, previousQuestion } = useLearner();
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(
     answers[currentQuestion] ?? null
   );
@@ -39,21 +29,21 @@ export default function QuizSection({
       return;
     }
     
-    onAnswer(currentQuestion, selectedAnswer);
+    answerQuestion(currentQuestion, selectedAnswer);
     
     if (isLastQuestion) {
       const finalAnswers = [...answers];
       finalAnswers[currentQuestion] = selectedAnswer;
       onFinish(finalAnswers);
     } else {
-      onNext();
+      nextQuestion();
       const nextAnswer = answers[currentQuestion + 1];
       setSelectedAnswer(nextAnswer ?? null);
     }
   };
 
   const handlePrevious = () => {
-    onPrevious();
+    previousQuestion();
     const prevAnswer = answers[currentQuestion - 1];
     setSelectedAnswer(prevAnswer ?? null);
   };
@@ -73,12 +63,12 @@ export default function QuizSection({
             <span className="text-xs text-gray-400">
               {answeredCount}/{quizQuestions.length} answered
             </span>
-            <span className="text-sm font-medium text-gray-600 bg-gray-50 px-2.5 py-0.5 rounded-full font-sans">
+            <span className="text-sm font-medium text-gray-600 bg-gray-50 px-2.5 py-0.5 rounded-full font-sans tabular-nums">
               {currentQuestion + 1}/{quizQuestions.length}
             </span>
           </div>
         </div>
-        <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
+        <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100} aria-label="Quiz progress">
           <div 
             className="h-full rounded-full transition-all duration-500 ease-out"
             style={{ 
@@ -99,15 +89,17 @@ export default function QuizSection({
           </h3>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-2.5" role="radiogroup" aria-label="Answer options">
           {question.options.map((option, index) => {
             const isSelected = selectedAnswer === index;
             return (
               <button
                 key={index}
                 type="button"
+                role="radio"
+                aria-checked={isSelected}
                 onClick={() => setSelectedAnswer(index)}
-                className={`w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all duration-150 btn-press ${
+                className={`w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all duration-150 btn-press min-h-[44px] ${
                   isSelected
                     ? 'border-teal-500 bg-teal-50/50 shadow-sm shadow-teal-500/10'
                     : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50/50'
@@ -139,14 +131,14 @@ export default function QuizSection({
             variant="ghost"
             onClick={handlePrevious}
             disabled={currentQuestion === 0}
-            className="text-gray-500 hover:text-gray-700"
+            className="text-gray-500 hover:text-gray-700 min-h-[44px]"
           >
             <ArrowLeft className="mr-1.5" size={16} />
             Back
           </Button>
           <Button 
             onClick={handleNext} 
-            className="bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-600/20 px-6 rounded-lg btn-press"
+            className="bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-600/20 px-6 rounded-lg btn-press min-h-[44px]"
           >
             {isLastQuestion ? 'Submit Assessment' : 'Next'}
             <ArrowRight className="ml-1.5" size={16} />
@@ -155,4 +147,4 @@ export default function QuizSection({
       </div>
     </div>
   );
-}
+});
