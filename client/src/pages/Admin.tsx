@@ -71,7 +71,7 @@ export default function Admin() {
     
     const totalLearners = progressData.length;
     const completedCount = progressData.filter(p => (p.completedModules as number[])?.length === 8).length;
-    const passedCount = progressData.filter(p => p.quizScore && p.quizScore >= 13).length;
+    const passedCount = progressData.filter(p => p.quizScore && p.quizScore >= 16).length;
     const scoresArray = progressData.filter(p => p.quizScore).map(p => p.quizScore!);
     const averageScore = scoresArray.length > 0 ? scoresArray.reduce((sum, score) => sum + score, 0) / scoresArray.length : 0;
     
