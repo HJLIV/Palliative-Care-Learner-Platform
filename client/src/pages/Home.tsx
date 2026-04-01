@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import WelcomeSection from "@/components/WelcomeSection";
 import ProgressSection from "@/components/ProgressSection";
 import ModulesGrid from "@/components/ModulesGrid";
@@ -8,7 +8,7 @@ import QuizResults from "@/components/QuizResults";
 import CertificateModal from "@/components/CertificateModal";
 import OnboardingTutorial from "@/components/OnboardingTutorial";
 import { useProgress } from "@/hooks/useProgress";
-import { Settings, HelpCircle, BarChart3 } from "lucide-react";
+import { HelpCircle, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import livawareLogo from "@/assets/livaware-logo.png";
@@ -37,66 +37,76 @@ export default function Home() {
     quizAnswers,
     currentQuestion,
     score,
-    mandatoryAudioCompleted,
     completeModule,
     startQuiz,
     answerQuestion,
     nextQuestion,
     previousQuestion,
     finishQuiz,
-    completeMandatoryAudio,
     overallProgress
   } = useProgress();
 
-  const handleStartLearning = (name: string, role: 'clinician' | 'carer') => {
+  const handleStartLearning = useCallback((name: string, role: 'clinician' | 'carer') => {
     setLearnerName(name, role);
     setCurrentView('modules');
-  };
+  }, [setLearnerName]);
 
-  const handleOnboardingComplete = () => {
+  const handleOnboardingComplete = useCallback(() => {
     localStorage.setItem('livaware-onboarding-completed', 'true');
     setShowOnboarding(false);
-  };
+  }, []);
 
-  const handleOnboardingSkip = () => {
+  const handleOnboardingSkip = useCallback(() => {
     localStorage.setItem('livaware-onboarding-completed', 'true');
     setShowOnboarding(false);
-  };
+  }, []);
 
-  const handleShowTutorial = () => {
+  const handleShowTutorial = useCallback(() => {
     setShowOnboarding(true);
-  };
+  }, []);
 
-  const handleOpenModule = (moduleId: number) => {
+  const handleOpenModule = useCallback((moduleId: number) => {
     setCurrentModuleId(moduleId);
     setCurrentView('module-content');
-  };
+  }, []);
 
-  const handleCompleteModule = (moduleId: number) => {
+  const handleCompleteModule = useCallback((moduleId: number) => {
     completeModule(moduleId);
     setTimeout(() => {
       setCurrentView('modules');
     }, 800);
-  };
+  }, [completeModule]);
 
-  const handleStartQuiz = () => {
+  const handleStartQuiz = useCallback(() => {
     startQuiz();
     setCurrentView('quiz');
-  };
+  }, [startQuiz]);
 
-  const handleFinishQuiz = (answers: number[]) => {
-    const finalScore = finishQuiz(answers);
+  const handleFinishQuiz = useCallback((answers: number[]) => {
+    finishQuiz(answers);
     setCurrentView('results');
-  };
+  }, [finishQuiz]);
 
-  const handleBackToModules = () => {
+  const handleBackToModules = useCallback(() => {
     setCurrentView('modules');
     setCurrentModuleId(null);
-  };
+  }, []);
+
+  const handleOpenCertificate = useCallback(() => {
+    setShowCertificateModal(true);
+  }, []);
+
+  const handleCloseCertificate = useCallback(() => {
+    setShowCertificateModal(false);
+  }, []);
 
   return (
     <div className="min-h-screen grain" style={{ background: 'linear-gradient(160deg, hsl(40, 20%, 97%) 0%, hsl(174, 18%, 96%) 40%, hsl(40, 18%, 96%) 70%, hsl(174, 15%, 97%) 100%)' }}>
-      <nav className="bg-white/80 backdrop-blur-md border-b border-gray-100/80 sticky top-0 z-50">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      <nav className="bg-white/80 backdrop-blur-md border-b border-gray-100/80 sticky top-0 z-50" role="navigation" aria-label="Main navigation">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center gap-2 sm:gap-3">
@@ -120,13 +130,13 @@ export default function Home() {
                     {learnerName}
                   </p>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-12 sm:w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div className="w-12 sm:w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden" role="progressbar" aria-valuenow={overallProgress} aria-valuemin={0} aria-valuemax={100} aria-label="Overall training progress">
                       <div 
                         className="h-full bg-teal-500 rounded-full transition-all duration-700"
                         style={{ width: `${overallProgress}%` }}
                       />
                     </div>
-                    <span className="text-[10px] sm:text-xs text-gray-400">{overallProgress}%</span>
+                    <span className="text-[10px] sm:text-xs text-gray-400 tabular-nums">{overallProgress}%</span>
                   </div>
                 </div>
               )}
@@ -134,12 +144,13 @@ export default function Home() {
                 variant="ghost" 
                 size="sm" 
                 onClick={handleShowTutorial}
-                className="text-gray-400 hover:text-gray-600 px-2"
+                className="text-gray-400 hover:text-gray-600 px-2 min-w-[44px] min-h-[44px]"
+                aria-label="Show tutorial"
               >
                 <HelpCircle className="w-4 h-4" />
               </Button>
               <Link href="/admin">
-                <Button variant="ghost" size="sm" className="text-gray-400 hover:text-gray-600 px-2">
+                <Button variant="ghost" size="sm" className="text-gray-400 hover:text-gray-600 px-2 min-w-[44px] min-h-[44px]" aria-label="Admin dashboard">
                   <BarChart3 className="w-4 h-4" />
                 </Button>
               </Link>
@@ -148,7 +159,15 @@ export default function Home() {
         </div>
       </nav>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+      <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+        <div aria-live="polite" aria-atomic="true" className="sr-only">
+          {currentView === 'welcome' && 'Welcome screen'}
+          {currentView === 'modules' && `Module overview. ${completedModules.length} of 8 modules completed.`}
+          {currentView === 'module-content' && `Reading module ${currentModuleId}`}
+          {currentView === 'quiz' && `Assessment question ${currentQuestion + 1} of 20`}
+          {currentView === 'results' && `Assessment complete. Score: ${score}%`}
+        </div>
+
         {currentView === 'welcome' && (
           <WelcomeSection onStartLearning={handleStartLearning} />
         )}
@@ -197,7 +216,7 @@ export default function Home() {
             <QuizResults
               score={score}
               learnerName={learnerName}
-              onGenerateCertificate={() => setShowCertificateModal(true)}
+              onGenerateCertificate={handleOpenCertificate}
               answers={quizAnswers}
               onRetakeAssessment={handleStartQuiz}
             />
@@ -206,7 +225,7 @@ export default function Home() {
 
         <CertificateModal
           isOpen={showCertificateModal}
-          onClose={() => setShowCertificateModal(false)}
+          onClose={handleCloseCertificate}
           learnerName={learnerName}
           score={score}
         />
@@ -216,7 +235,7 @@ export default function Home() {
           onComplete={handleOnboardingComplete}
           onSkip={handleOnboardingSkip}
         />
-      </div>
+      </main>
     </div>
   );
 }

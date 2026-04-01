@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { modules } from "@/data/modules";
 import { Button } from "@/components/ui/button";
 import { Check, ArrowRight, Lock, Sparkles } from "lucide-react";
@@ -8,7 +9,7 @@ interface ModulesGridProps {
   onStartQuiz: () => void;
 }
 
-export default function ModulesGrid({ completedModules, onOpenModule, onStartQuiz }: ModulesGridProps) {
+export default memo(function ModulesGrid({ completedModules, onOpenModule, onStartQuiz }: ModulesGridProps) {
   const allModulesCompleted = completedModules.length === modules.length;
 
   return (
@@ -102,4 +103,4 @@ export default function ModulesGrid({ completedModules, onOpenModule, onStartQui
       )}
     </div>
   );
-}
+})

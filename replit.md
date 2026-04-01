@@ -101,10 +101,23 @@ The application is configured for Replit deployment with:
 - Optimized asset serving and caching
 
 ### Performance Considerations
-- Client-side code splitting and lazy loading
+- React.lazy code splitting for Admin page (separate bundle)
+- React.memo on pure components (ModulesGrid, ProgressSection, QuizResults, AdminSummaryCards, AdminLearnerDetail)
+- useCallback for all event handlers in Home.tsx and Admin.tsx
+- useMemo for computed admin dashboard statistics
 - Database query optimization with Drizzle ORM
 - Local storage caching for offline progress
 - Responsive design for mobile compatibility
+
+### Accessibility
+- Skip-to-content link for keyboard navigation
+- prefers-reduced-motion: all animations disabled for users who prefer reduced motion
+- aria-live region announces view changes and progress to screen readers
+- role="progressbar" with aria-valuenow/min/max on progress bars
+- role="navigation" with aria-label on nav element
+- aria-label on icon-only buttons (help, admin)
+- Minimum 44px touch targets on interactive elements
+- Focus-visible outlines with teal ring
 
 ## Design System
 
@@ -114,10 +127,17 @@ The application is configured for Replit deployment with:
 - **Secondary**: Rose (carer role), Teal (clinician role)
 - **Background**: Warm gradient (cream to light teal)
 - **Border Radius**: 0.625rem (rounded-xl for cards)
-- **Animations**: fadeIn, fadeInUp, scaleIn, slideInRight with staggered delays
+- **Animations**: fadeIn, fadeInUp, scaleIn, slideInRight with staggered delays (respects prefers-reduced-motion)
+
+### Component Architecture
+- **LearnerContext** (`client/src/contexts/LearnerContext.tsx`): React context provider for shared learner state (available but Home.tsx uses useProgress directly for simplicity)
+- **Admin sub-components**: AdminSummaryCards, AdminLearnerDetail extracted from monolithic Admin.tsx
+- **SkeletonLoading**: Reusable skeleton components (ModulesGridSkeleton, ProgressSkeleton, AdminTableSkeleton)
+- All presentation components wrapped in React.memo for render optimization
 
 ## Recent Changes
 
+- April 1, 2026: Comprehensive quality upgrade - React.memo/useCallback/useMemo, lazy loading Admin, accessibility (skip link, prefers-reduced-motion, aria-live, ARIA roles), Admin sub-component extraction, skeleton loading states, 44px touch targets
 - April 1, 2026: Comprehensive UI/UX redesign - new color scheme (teal/warm neutrals), DM Serif Display + DM Sans typography, polished all components
 - April 1, 2026: Replaced alert() and confirm() dialogs with toast notifications and smoother transitions
 - April 1, 2026: Enhanced audio players with error handling and loading states for production reliability
@@ -131,6 +151,7 @@ The application is configured for Replit deployment with:
 
 ## Changelog
 
+- April 1, 2026: Quality upgrade - React performance, accessibility, component architecture
 - April 1, 2026: Major UI/UX overhaul with professional healthcare aesthetic
 - June 17, 2025: Initial setup
 - June 17, 2025: Added audio players for enhanced learning experience  

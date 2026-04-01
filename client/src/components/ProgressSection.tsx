@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { modules } from "@/data/modules";
 import { Check, ChevronRight } from "lucide-react";
 import MandatoryAudioPlayer from "@/components/MandatoryAudioPlayer";
@@ -8,7 +9,7 @@ interface ProgressSectionProps {
   learnerRole: 'clinician' | 'carer';
 }
 
-export default function ProgressSection({ completedModules, overallProgress, learnerRole }: ProgressSectionProps) {
+export default memo(function ProgressSection({ completedModules, overallProgress, learnerRole }: ProgressSectionProps) {
   return (
     <div className="mb-6 sm:mb-8">
       <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm p-5 sm:p-6 border border-gray-100/80 relative overflow-hidden">
@@ -25,7 +26,7 @@ export default function ProgressSection({ completedModules, overallProgress, lea
           </div>
         </div>
 
-        <div className="w-full bg-gray-100 rounded-full h-2.5 mb-6 overflow-hidden">
+        <div className="w-full bg-gray-100 rounded-full h-2.5 mb-6 overflow-hidden" role="progressbar" aria-valuenow={overallProgress} aria-valuemin={0} aria-valuemax={100} aria-label="Module completion progress">
           <div 
             className="h-full rounded-full transition-all duration-700 ease-out relative"
             style={{ 
@@ -84,4 +85,4 @@ export default function ProgressSection({ completedModules, overallProgress, lea
       </div>
     </div>
   );
-}
+})

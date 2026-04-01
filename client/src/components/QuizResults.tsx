@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Button } from "@/components/ui/button";
 import { Trophy, Download, AlertCircle, CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
 import { quizQuestions } from "@/data/quizQuestions";
@@ -10,7 +11,7 @@ interface QuizResultsProps {
   onRetakeAssessment: () => void;
 }
 
-export default function QuizResults({ score, learnerName, onGenerateCertificate, answers, onRetakeAssessment }: QuizResultsProps) {
+export default memo(function QuizResults({ score, learnerName, onGenerateCertificate, answers, onRetakeAssessment }: QuizResultsProps) {
   const passed = score >= 80;
   
   const wrongAnswers = quizQuestions
@@ -143,4 +144,4 @@ export default function QuizResults({ score, learnerName, onGenerateCertificate,
       )}
     </div>
   );
-}
+})
