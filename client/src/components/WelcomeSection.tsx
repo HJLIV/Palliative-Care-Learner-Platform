@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GraduationCap, ArrowRight, Stethoscope, Heart, BookOpen, Award, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import livawareLogo from "@/assets/livaware-logo.png";
+import livawareLogo from "@assets/Livaware-new-logotype-1_1775083908581.png";
 import AudioPlayer from "@/components/AudioPlayer";
 
 interface WelcomeSectionProps {

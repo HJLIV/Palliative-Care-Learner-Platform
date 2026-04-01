@@ -11,7 +11,7 @@ import { ProgressSkeleton, ModulesGridSkeleton } from "@/components/SkeletonLoad
 import { HelpCircle, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import livawareLogo from "@/assets/livaware-logo.png";
+import livawareLogo from "@assets/Livaware-new-logotype-1_1775083908581.png";
 import livaware_marque from "@/assets/livaware-marque.svg";
 
 const CertificateModal = lazy(() => import("@/components/CertificateModal"));

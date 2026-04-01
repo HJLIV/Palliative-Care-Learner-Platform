@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Lock } from "lucide-react";
 import { Link } from "wouter";
-import livawareLogo from "@/assets/livaware-logo.png";
+import livawareLogo from "@assets/Livaware-new-logotype-1_1775083908581.png";
 
 interface AdminLoginProps {
   onLogin: () => void;
